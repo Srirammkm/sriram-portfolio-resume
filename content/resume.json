@@ -12,7 +12,7 @@
   },
   "profile": {
     "name": "Sriram Manikanth",
-    "title": "MTS / Salesforce",
+    "title": "SMTS / Salesforce",
     "email": "msriram0803@gmail.com",
     "phone": "+91 7010561869",
     "location": "Bangalore, IN",
@@ -30,7 +30,7 @@
     {
       "company": "SALESFORCE",
       "location": "Bangalore Urban, Karnataka",
-      "title": "Member of Technical Staff",
+      "title": "Senior Member of Technical Staff",
       "dates": "March 2026 – Present",
       "bullets": [
         "Architected and built NextOps, a Slack-native ChatOps/self-service platform for automating production operations, featuring Temporal-backed workflows, a live Slack-administered RBAC engine, on-call automation, and AI-driven Root Cause Analysis.",

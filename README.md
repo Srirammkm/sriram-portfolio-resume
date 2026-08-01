@@ -1,6 +1,6 @@
 # Sriram Manikanth — Portfolio & Resume
 
-Interactive portfolio and ATS-friendly resume for Sriram Manikanth (MTS at Salesforce). Features live playground demos of NextOps, Cosmic AI, SSP, and Ops-Sage.
+Interactive portfolio and ATS-friendly resume for Sriram Manikanth (SMTS at Salesforce). Features live playground demos of NextOps, Cosmic AI, SSP, and Ops-Sage.
 
 **Live site:** [sriram.manikanth.info](https://sriram.manikanth.info/)
 

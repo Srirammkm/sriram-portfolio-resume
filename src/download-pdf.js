@@ -1,4 +1,4 @@
-const PDF_PATH = '/resume.pdf';
+const PDF_PATH = '/resume.pdf?v=2';
 
 export function wireResumePdfDownload(el) {
   if (!el) return;

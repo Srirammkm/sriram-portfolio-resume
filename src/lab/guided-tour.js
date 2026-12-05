@@ -23,7 +23,7 @@ export function initGuidedTour(labApi) {
       },
     },
     {
-      title: 'NextOps: Slack-native self-service',
+      title: 'RelayOps: Slack-native self-service',
       text: 'Engineers run production operations from chat with live RBAC, Temporal workflows, and a full audit trail.',
       run: () => {
         labApi.switchTab('slackops');

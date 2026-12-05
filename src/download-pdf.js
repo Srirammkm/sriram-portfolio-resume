@@ -4,6 +4,8 @@ export function wireResumePdfDownload(el) {
   if (!el) return;
 
   el.addEventListener('click', async (e) => {
+    window.dispatchEvent(new CustomEvent('resume:downloaded'));
+
     try {
       const res = await fetch(PDF_PATH, { method: 'HEAD' });
       if (res.ok) return;

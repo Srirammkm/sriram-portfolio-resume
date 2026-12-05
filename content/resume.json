@@ -33,8 +33,8 @@
       "title": "Senior Member of Technical Staff",
       "dates": "March 2026 – Present",
       "bullets": [
-        "Architected and built NextOps, a Slack-native ChatOps/self-service platform for automating production operations, featuring Temporal-backed workflows, a live Slack-administered RBAC engine, on-call automation, and AI-driven Root Cause Analysis.",
-        "Designed and implemented Cosmic AI, a manifest-driven AI agent platform that manages multi-tenant cloud infrastructure via natural-language Slack/Teams chat, leveraging YAML specs for auto-compilation into Temporal workers with LLM query generation and capability-level RBAC."
+        "Architected and built RelayOps, a Slack-native ChatOps/self-service platform for automating production operations, featuring Temporal-backed workflows, a live Slack-administered RBAC engine, on-call automation, and AI-driven Root Cause Analysis.",
+        "Designed and implemented Aether AI, a manifest-driven AI agent platform that manages multi-tenant cloud infrastructure via natural-language Slack/Teams chat, leveraging YAML specs for auto-compilation into Temporal workers with LLM query generation and capability-level RBAC."
       ]
     },
     {
@@ -44,7 +44,7 @@
       "dates": "April 2024 – March 2026",
       "bullets": [
         "Designed and developed a scalable AI Agent Orchestration Platform, incorporating dynamic task chaining, parallel execution, intelligent data flow, and a central agent knowledge layer for improved automation accuracy and accelerated multi-step workflows.",
-        "Built Ops-Sage, an on-call alert automation system that validates incoming alerts against configured runbooks and executes remediations through the governed portal, reducing pager load for repeat failure patterns.",
+        "Built Sentinel, an on-call alert automation system that validates incoming alerts against configured runbooks and executes remediations through the governed portal, reducing pager load for repeat failure patterns.",
         "Developed multiple Microsoft Teams bots to support team operations and streamline incident management processes.",
         "Created a self-service portal using Python and Temporal, enabling teams to independently run scripts and perform operational tasks, reducing reliance on DevOps/Platform support.",
         "Automated Emergency Bug Fix (EBF) deployments, optimizing the release process and minimizing manual intervention during critical releases.",
@@ -132,19 +132,19 @@
   ],
   "projects": [
     {
-      "name": "NextOps ChatOps Platform",
+      "name": "RelayOps ChatOps Platform",
       "company": "Salesforce",
       "url": "https://github.com/Srirammkm/sriram-portfolio-resume",
       "description": "Slack-native production operations self-service with Temporal workflows and live RBAC.",
       "bullets": [
         "Event-driven workflows powered by Temporal Orchestration for reliable long-running operations.",
         "Live Slack-administered RBAC engine enabling secure access directly in conversation.",
-        "Integrated on-call alert automation (Ops-Sage) and AI-assisted diagnostics to minimize MTTR."
+        "Integrated on-call alert automation (Sentinel) and AI-assisted diagnostics to minimize MTTR."
       ],
       "tech": ["temporal", "chatops", "llm", "slack", "python"]
     },
     {
-      "name": "Cosmic AI Agent Platform",
+      "name": "Aether AI Agent Platform",
       "company": "Salesforce",
       "url": "https://github.com/Srirammkm/sriram-portfolio-resume",
       "description": "Manifest-driven AI agent engine for multi-tenant cloud infrastructure via chat.",

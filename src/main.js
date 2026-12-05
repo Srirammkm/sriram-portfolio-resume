@@ -1,11 +1,20 @@
+import './styles/redesign.css';
 import { refreshIcons } from './icons.js';
 import { generateMarkdownResume, renderAtsSheet, applySiteMeta, getResumeData } from './resume.js';
 import { initHiringUx } from './hiring-ux.js';
 import { initResumePdfDownloads } from './download-pdf.js';
 import { wireMailtoLink, wireRawMailtoAnchor } from './mailto.js';
+import { initThemeCord } from './effects/theme-cord.js';
+import { initHeroCanvas } from './effects/hero-canvas.js';
+import { initCommandPalette } from './effects/command-palette.js';
+import { initMotionAndHud, initDepthToggle } from './effects/motion.js';
+import { hydrateSkillIcons } from './effects/brand-icons.js';
+import { initCoolerFX } from './effects/cooler-fx.js';
+import { initLiveMetrics } from './effects/live-metrics.js';
+import { soundFX } from './effects/sound.js';
 
 // ==========================================================================
-// CORE APP ENGINE: PORTFOLIO INTERACTION, SIMULATORS & PRINT (AI & ROI EDITION)
+// CORE APP ENGINE: ARCHITECTURAL PORTFOLIO, TELEMETRY & PRODUCTION LAB
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,23 +23,53 @@ document.addEventListener('DOMContentLoaded', () => {
   initAnalytics();
 
   refreshIcons();
+  hydrateSkillIcons();
 
-  initThemeEngine();
+  const themeCtrl = initThemeCord();
+  const depthCtrl = initDepthToggle();
+  const skillCtrl = initSkillFilters();
+
   initViewSwitcher();
-  initSkillFilters();
   initClipboardUtility();
   initResumePdfDownloads();
   initContactButton();
   initHiringUx();
-  initLabLazy();
   initLogoInteraction();
+
+  initHeroCanvas();
+  initMotionAndHud();
+  initCoolerFX();
+  initLiveMetrics();
+
+  initCommandPalette({
+    onToggleTheme: () => themeCtrl?.toggle(),
+    onToggleSkim: () => depthCtrl?.toggle(),
+    onLaunchDemo: (product) => launchLabProduct(product),
+    onApplySkill: (skill) => skillCtrl?.applyFilter(skill),
+  });
+
+  initLabLazy();
 });
 
-async function initLabLazy() {
+let labInitPromise = null;
+
+function initLabLazy() {
   const lab = document.getElementById('interactive-lab');
-  if (!lab) return;
-  const { initAutomationLab } = await import('./lab/automation-lab.js');
-  initAutomationLab();
+  if (!lab) return Promise.resolve();
+  if (!labInitPromise) {
+    labInitPromise = import('./lab/automation-lab.js').then(({ initAutomationLab }) => {
+      initAutomationLab();
+      refreshIcons();
+    });
+  }
+  return labInitPromise;
+}
+
+async function launchLabProduct(product) {
+  await initLabLazy();
+  if (typeof window.__openProductionLab === 'function') {
+    window.__openProductionLab(product);
+  }
 }
 
 function initAnalytics() {
@@ -44,38 +83,7 @@ function initAnalytics() {
 }
 
 // ==========================================================================
-// 1. THEME ENGINE: DUAL MODE WITH FOUC RESILIENCE
-// ==========================================================================
-function initThemeEngine() {
-  const themeToggle = document.getElementById('theme-toggle');
-  if (!themeToggle) return;
-
-  const setTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme', theme);
-    const metaColor = document.querySelector('meta[name="color-scheme"]');
-    if (metaColor) metaColor.content = theme;
-    localStorage.setItem('color-scheme', theme);
-  };
-
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 
-                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const target = current === 'dark' ? 'light' : 'dark';
-    setTheme(target);
-  });
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('color-scheme')) {
-      const target = e.matches ? 'dark' : 'light';
-      document.documentElement.removeAttribute('data-theme');
-      const metaColor = document.querySelector('meta[name="color-scheme"]');
-      if (metaColor) metaColor.content = target;
-    }
-  });
-}
-
-// ==========================================================================
-// 2. VIEW SWITCHER: SCREEN PREVIEW MODE TOGGLE
+// VIEW SWITCHER: PORTFOLIO <-> ATS PRINT SHEET
 // ==========================================================================
 function initViewSwitcher() {
   const viewToggle = document.getElementById('view-toggle');
@@ -86,12 +94,13 @@ function initViewSwitcher() {
 
   viewToggle.addEventListener('click', () => {
     const isPrintable = document.body.classList.contains('printable-active');
-    
+    soundFX.playTick(isPrintable ? 520 : 680, 0.03, 0.03);
+
     if (isPrintable) {
       document.body.classList.remove('printable-active');
       document.body.classList.add('dashboard-active');
-      
-      if (btnText) btnText.textContent = 'ATS Print View';
+
+      if (btnText) btnText.textContent = 'ATS View';
       if (btnIcon) {
         btnIcon.setAttribute('data-lucide', 'file-text');
         refreshIcons();
@@ -99,8 +108,8 @@ function initViewSwitcher() {
     } else {
       document.body.classList.remove('dashboard-active');
       document.body.classList.add('printable-active');
-      
-      if (btnText) btnText.textContent = 'Dashboard View';
+
+      if (btnText) btnText.textContent = 'Portfolio View';
       if (btnIcon) {
         btnIcon.setAttribute('data-lucide', 'layout-dashboard');
         refreshIcons();
@@ -111,46 +120,58 @@ function initViewSwitcher() {
 }
 
 // ==========================================================================
-// 3. SKILL FILTERING: TIMELINE HIGHLIGHTS
+// SKILL FILTERING: TIMELINE & PROJECT CROSS-HIGHLIGHTS
 // ==========================================================================
 function initSkillFilters() {
   const skillTags = document.querySelectorAll('.skill-tag');
   const resetBtn = document.getElementById('reset-skills-btn');
   const mainTimeline = document.querySelector('.timeline');
   const jobBullets = document.querySelectorAll('.job-bullets li');
-  const techTags = document.querySelectorAll('.project-tech-stack .tech-tag');
-  
+  const techTags = document.querySelectorAll('.project-tech-stack .tech-tag, .career-skill-chip[data-skill-highlight]');
+
   let activeSkill = null;
 
-  if (skillTags.length === 0) return;
+  if (skillTags.length === 0) {
+    return { applyFilter: () => {}, clearFilters: () => {} };
+  }
 
   const clearFilters = () => {
     activeSkill = null;
-    skillTags.forEach(btn => btn.classList.remove('active'));
+    skillTags.forEach((btn) => btn.classList.remove('active'));
     if (mainTimeline) mainTimeline.classList.remove('skill-filtered');
-    jobBullets.forEach(bullet => bullet.classList.remove('matching-bullet'));
-    techTags.forEach(tag => tag.classList.remove('highlighted'));
+    jobBullets.forEach((bullet) => bullet.classList.remove('matching-bullet'));
+    techTags.forEach((tag) => tag.classList.remove('highlighted'));
     if (resetBtn) resetBtn.classList.add('hidden');
   };
 
   const applyFilter = (skillName) => {
     activeSkill = skillName;
+    soundFX.playTick(640, 0.025, 0.025);
 
-    skillTags.forEach(btn => {
+    skillTags.forEach((btn) => {
       const match = btn.getAttribute('data-skill') === skillName;
       btn.classList.toggle('active', match);
     });
 
     if (mainTimeline) mainTimeline.classList.add('skill-filtered');
 
-    jobBullets.forEach(bullet => {
+    // Expand roles that have matching bullets if user is in skim mode
+    document.querySelectorAll('.timeline-item').forEach((item) => {
+      const hasMatch = Array.from(item.querySelectorAll('.job-bullets li')).some((bullet) => {
+        const skillsList = (bullet.getAttribute('data-skills') || '').split(' ');
+        return skillsList.includes(skillName);
+      });
+      if (hasMatch) item.classList.add('is-expanded');
+    });
+
+    jobBullets.forEach((bullet) => {
       const skillsAttr = bullet.getAttribute('data-skills') || '';
       const skillsList = skillsAttr.split(' ');
       const isMatch = skillsList.includes(skillName);
       bullet.classList.toggle('matching-bullet', isMatch);
     });
 
-    techTags.forEach(tag => {
+    techTags.forEach((tag) => {
       const skillRef = tag.getAttribute('data-skill-highlight') || '';
       const isMatch = skillRef === skillName;
       tag.classList.toggle('highlighted', isMatch);
@@ -159,20 +180,40 @@ function initSkillFilters() {
     if (resetBtn) resetBtn.classList.remove('hidden');
   };
 
-  skillTags.forEach(tag => {
+  skillTags.forEach((tag) => {
     tag.addEventListener('click', () => {
       const skillName = tag.getAttribute('data-skill');
       if (activeSkill === skillName) {
         clearFilters();
       } else {
         applyFilter(skillName);
+        document.getElementById('sec-experience')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  techTags.forEach((tag) => {
+    tag.style.cursor = 'pointer';
+    tag.addEventListener('click', () => {
+      const skillName = tag.getAttribute('data-skill-highlight');
+      if (!skillName) return;
+      if (activeSkill === skillName) {
+        clearFilters();
+      } else {
+        applyFilter(skillName);
+        document.getElementById('sec-experience')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
 
   if (resetBtn) {
-    resetBtn.addEventListener('click', clearFilters);
+    resetBtn.addEventListener('click', () => {
+      soundFX.playTick(480, 0.025, 0.025);
+      clearFilters();
+    });
   }
+
+  return { applyFilter, clearFilters };
 }
 
 function initContactButton() {
@@ -186,7 +227,7 @@ function initContactButton() {
 }
 
 // ==========================================================================
-// 5. CLIPBOARD EXPORTER: ATS PARSABLE PLAIN-TEXT COPY UTILITY
+// CLIPBOARD EXPORTER: ATS PARSABLE PLAIN-TEXT COPY UTILITY
 // ==========================================================================
 function initClipboardUtility() {
   const copyBtn = document.getElementById('copy-markdown-btn');
@@ -200,7 +241,8 @@ function initClipboardUtility() {
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(markdownResume);
-      
+      soundFX.playSuccess();
+
       if (btnText) btnText.textContent = 'Copied';
       if (btnIcon) {
         btnIcon.setAttribute('data-lucide', 'check');
@@ -210,7 +252,7 @@ function initClipboardUtility() {
       copyBtn.classList.add('btn-primary');
 
       setTimeout(() => {
-        if (btnText) btnText.textContent = 'Copy ATS Text';
+        if (btnText) btnText.textContent = 'Copy ATS';
         if (btnIcon) {
           btnIcon.setAttribute('data-lucide', 'copy');
           refreshIcons();
@@ -218,12 +260,12 @@ function initClipboardUtility() {
         copyBtn.classList.remove('btn-primary');
         copyBtn.classList.add('btn-secondary');
       }, 2000);
-      
     } catch (err) {
       console.error('Failed to copy text: ', err);
     }
   });
 }
+
 function initLogoInteraction() {
   const statusText = document.getElementById('logo-status-text');
   if (!statusText) return;
@@ -237,47 +279,41 @@ function initLogoInteraction() {
     { text: 'terraform', type: 'active' },
     { text: 'ai_automation', type: 'success' },
     { text: 'chatops', type: 'success' },
-    { text: 'devops_sre', type: 'success' }
+    { text: 'devops_sre', type: 'success' },
   ];
 
   let currentIndex = 0;
 
-  const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const runTypingCycle = async () => {
-    // Show initial word 'ready' for 1 second
     await sleep(1000);
 
     while (true) {
-      // 1. Determine next status
       currentIndex = (currentIndex + 1) % statuses.length;
       const targetStatus = statuses[currentIndex];
-      
-      // 2. Backspace current text
-      statusText.className = 'logo-status status-active'; // Amber color during typing
+
+      statusText.className = 'logo-status status-active';
       let currentText = statusText.textContent;
       while (currentText.length > 0) {
         currentText = currentText.slice(0, -1);
         statusText.textContent = currentText;
-        await sleep(20); // Fast delete
+        await sleep(20);
       }
 
       await sleep(80);
 
-      // 3. Type target text
-      let targetText = targetStatus.text;
+      const targetText = targetStatus.text;
       for (let i = 0; i < targetText.length; i++) {
         statusText.textContent += targetText[i];
-        await sleep(35); // Fast type
+        await sleep(35);
       }
 
-      // 4. Set final status class
       statusText.className = 'logo-status';
       if (targetStatus.type === 'active') {
         statusText.classList.add('status-active');
       }
 
-      // 5. Show for 1 second
       await sleep(1000);
     }
   };

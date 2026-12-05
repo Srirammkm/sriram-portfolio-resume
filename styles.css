@@ -15,10 +15,10 @@
   --spacing-xl: 2.5rem;
 
   /* Geometry */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-full: 9999px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-full: 0px;
 
   /* Transitions */
   --transition-fast: 0.1s ease;
@@ -247,7 +247,7 @@ video {
   gap: 10px;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   transition: background-color var(--transition-fast);
 }
 
@@ -372,7 +372,7 @@ video {
   font-weight: 500;
   font-size: 0.8rem;
   padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   cursor: pointer;
   border: 1px solid var(--border-color);
   transition: all var(--transition-fast);
@@ -437,7 +437,7 @@ video {
   letter-spacing: 0.05em;
   cursor: pointer;
   padding: 2px 6px;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   transition: all var(--transition-fast);
 }
 
@@ -450,7 +450,7 @@ video {
 #nav-controls .btn {
   font-size: 0.72rem;
   padding: 0.25rem 0.55rem;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   gap: 6px;
 }
 
@@ -484,7 +484,7 @@ video {
 .panel {
   background-color: var(--bg-panel);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-lg);
   box-shadow: none; /* No dropshadows in flat UI */
   transition: border-color var(--transition-normal);
@@ -549,7 +549,7 @@ video {
 .avatar-saas {
   width: 52px;
   height: 52px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background-color: var(--bg-widget);
   display: flex;
@@ -597,14 +597,14 @@ video {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
   padding: 0.35rem 0.6rem;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   margin-bottom: var(--spacing-md);
 }
 
 .status-dot {
   width: 6px;
   height: 6px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   background-color: var(--status-green);
   box-shadow: 0 0 8px var(--status-green);
   display: inline-block;
@@ -697,7 +697,7 @@ video {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -727,7 +727,7 @@ video {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
   padding: 0.5rem var(--spacing-sm);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
 }
 
 .stat-item .stat-label {
@@ -783,7 +783,7 @@ video {
 .lab-status-dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 0;
   background-color: var(--status-green);
   flex-shrink: 0;
 }
@@ -821,7 +821,7 @@ video {
   color: var(--text-tertiary);
   background: rgba(255, 255, 255, 0.04);
   padding: 2px 6px;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   font-weight: 500;
 }
@@ -844,7 +844,7 @@ video {
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
@@ -886,7 +886,7 @@ video {
   background-color: var(--bg-primary);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: 6px 12px;
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -988,7 +988,7 @@ video {
   font-weight: 500;
   font-size: 0.85rem;
   padding: 10px 16px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   cursor: pointer;
   text-align: left;
   transition: all var(--transition-fast);
@@ -1017,7 +1017,7 @@ video {
   background-color: rgba(255, 255, 255, 0.06);
   color: var(--text-primary);
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .lab-nav-item.active i, .lab-nav-item.active svg {
@@ -1039,7 +1039,7 @@ video {
   color: var(--text-tertiary);
   border: 1px solid var(--border-color);
   padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-full);
+  border-radius: 0;
 }
 
 .lab-main {
@@ -1174,7 +1174,7 @@ video {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   padding: 3px 8px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   background: var(--bg-widget);
@@ -1209,7 +1209,7 @@ video {
 .showcase-card {
   background: transparent;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: 14px;
   cursor: pointer;
   display: flex;
@@ -1291,7 +1291,7 @@ video {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   padding: 2px 6px;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   color: var(--text-tertiary);
 }
@@ -1418,7 +1418,7 @@ video {
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
 }
 
 .foundation-badge i {
@@ -1452,7 +1452,7 @@ video {
   font-size: 0.65rem;
   font-family: var(--font-mono);
   padding: 2px 6px;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
@@ -1509,7 +1509,7 @@ video {
   margin-left: 4px;
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--border-color-hover);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.07);
   color: var(--text-primary);
   font-weight: 600;
@@ -1567,7 +1567,7 @@ video {
 .business-impact-strip {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-md);
 }
 
@@ -1603,7 +1603,7 @@ video {
 .arch-diagram-card {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-md);
 }
 
@@ -1625,7 +1625,7 @@ video {
 .arch-step {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-sm);
   flex: 1;
   min-width: 100px;
@@ -1635,7 +1635,7 @@ video {
 .arch-step-num {
   width: 18px;
   height: 18px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   background-color: var(--accent-color);
   color: var(--text-inverse);
   display: inline-flex;
@@ -1676,7 +1676,7 @@ video {
   grid-template-columns: 48px 180px 1fr;
   height: 440px;
   background-color: #1a1d21; /* Slack dark theme base */
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid #2d3136;
   font-family: "Slack-Lato", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -1696,7 +1696,7 @@ video {
   width: 28px;
   height: 28px;
   background-color: #4f46e5;
-  border-radius: 6px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1721,7 +1721,7 @@ video {
   align-items: center;
   justify-content: center;
   color: #8c8f94;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -1899,7 +1899,7 @@ video {
 .slack-stat-card {
   background-color: #222529;
   border: 1px solid #2d3136;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -1924,7 +1924,7 @@ video {
   justify-content: flex-start;
   gap: var(--spacing-md);
   border: 1px solid #2d3136;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 0.4rem var(--spacing-md);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1935,7 +1935,7 @@ video {
   display: inline-block;
   width: 7px;
   height: 7px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
 }
 
 .health-green { background-color: var(--status-green); }
@@ -1966,7 +1966,7 @@ video {
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.4rem 0.75rem;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1996,7 +1996,7 @@ video {
 .slack-live-feed {
   background-color: #121518;
   border: 1px solid #2d3136;
-  border-radius: 6px;
+  border-radius: 0;
   flex-grow: 1;
   padding: var(--spacing-md);
   overflow-y: auto;
@@ -2038,7 +2038,7 @@ video {
 .slack-service-btn {
   background-color: #222529;
   border: 1px solid #2d3136;
-  border-radius: 6px;
+  border-radius: 0;
   padding: var(--spacing-sm);
   display: flex;
   flex-direction: column;
@@ -2075,7 +2075,7 @@ video {
 .slack-table-wrapper {
   background-color: #121518;
   border: 1px solid #2d3136;
-  border-radius: 6px;
+  border-radius: 0;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -2109,7 +2109,7 @@ video {
 .status-badge {
   display: inline-block;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 0;
   font-weight: 700;
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -2145,7 +2145,7 @@ video {
   width: 420px;
   background-color: #1a1d21;
   border: 1px solid #2d3136;
-  border-radius: 8px;
+  border-radius: 0;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
@@ -2200,7 +2200,7 @@ video {
 .slack-input {
   background-color: #222529;
   border: 1px solid #2d3136;
-  border-radius: 4px;
+  border-radius: 0;
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 0.78rem;
@@ -2237,7 +2237,7 @@ video {
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.4rem 0.8rem;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -2249,7 +2249,7 @@ video {
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.4rem 0.8rem;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -2263,7 +2263,7 @@ video {
 .slack-msg-avatar {
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
   display: flex;
@@ -2317,7 +2317,7 @@ video {
   background-color: #1a1d21;
   border: 1px solid #2d3136;
   border-left: 4px solid #4f46e5;
-  border-radius: 4px;
+  border-radius: 0;
   padding: 0.6rem;
   display: flex;
   flex-direction: column;
@@ -2351,7 +2351,7 @@ video {
   font-size: 0.6rem;
   font-weight: 700;
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: 0;
   margin-left: auto;
 }
 
@@ -2399,7 +2399,7 @@ video {
 .progress-bar-track {
   height: 5px;
   background-color: #2d3136;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -2416,7 +2416,7 @@ video {
   color: #b9bbbe;
   background-color: #121518;
   padding: var(--spacing-sm);
-  border-radius: 4px;
+  border-radius: 0;
   max-height: 80px;
   overflow-y: auto;
 }
@@ -2452,7 +2452,7 @@ video {
   font-family: var(--font-sans);
   font-size: 0.7rem;
   padding: 0.25rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -2475,7 +2475,7 @@ video {
   display: flex;
   background-color: #222529;
   border: 1px solid #2d3136;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 0.25rem;
   align-items: center;
   flex-shrink: 0;
@@ -2524,7 +2524,7 @@ video {
   padding: var(--spacing-sm);
   background-color: #222529;
   border: 1px solid #2d3136;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .slack-cmd-name {
@@ -2553,7 +2553,7 @@ video {
 .govportal-stepper-panel {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
@@ -2599,7 +2599,7 @@ video {
 .govportal-step-icon {
   width: 24px;
   height: 24px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   background-color: var(--bg-primary);
   border: 2px solid var(--border-color);
   color: var(--text-tertiary);
@@ -2654,7 +2654,7 @@ video {
 .govportal-workspace-panel {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   overflow: hidden;
   height: 100%;
   position: relative;
@@ -2687,7 +2687,7 @@ video {
 .fake-jira-panel {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 0;
   padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
@@ -2765,7 +2765,7 @@ video {
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .jira-details-right {
@@ -2787,7 +2787,7 @@ video {
   font-size: 0.65rem;
   font-weight: 700;
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 0;
   text-align: center;
   width: fit-content;
 }
@@ -2820,7 +2820,7 @@ video {
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.35rem 0.6rem;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -2858,7 +2858,7 @@ video {
 .fake-email-panel {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2925,7 +2925,7 @@ video {
 .email-metrics-box {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   padding: var(--spacing-sm) var(--spacing-md);
   display: flex;
   flex-direction: column;
@@ -2953,7 +2953,7 @@ video {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 0;
   font-size: 0.7rem;
   color: var(--text-primary);
 }
@@ -2964,7 +2964,7 @@ video {
   color: var(--text-secondary);
   font-size: 0.65rem;
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -2991,7 +2991,7 @@ video {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
   padding: var(--spacing-sm);
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 0.72rem;
   color: var(--text-primary);
   margin-top: 4px;
@@ -3054,7 +3054,7 @@ video {
 .jira-comment {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: 0;
   padding: var(--spacing-sm);
   font-size: 0.75rem;
 }
@@ -3088,7 +3088,7 @@ video {
   font-weight: 600;
   padding: 0.4rem 0.6rem;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .rcagen-tab-btn:hover {
@@ -3131,7 +3131,7 @@ video {
 .opssage-check-icon {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 0;
   flex-shrink: 0;
   margin-top: 0.35em;
 }
@@ -3162,7 +3162,7 @@ video {
 .rca-output-wrapper {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-md);
   min-height: 300px;
   display: flex;
@@ -3206,7 +3206,7 @@ video {
 .rca-warning-banner {
   background-color: rgba(245, 158, 11, 0.08);
   border: 1px solid rgba(245, 158, 11, 0.2);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   padding: var(--spacing-sm) var(--spacing-md);
   display: flex;
   align-items: center;
@@ -3242,7 +3242,7 @@ video {
 .rca-docx-card {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   padding: var(--spacing-sm) var(--spacing-md);
   display: flex;
   align-items: center;
@@ -3288,7 +3288,7 @@ video {
   color: var(--text-tertiary);
   border: 1px solid var(--border-color);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .rca-docx-card:hover .rca-docx-action-badge {
@@ -3306,7 +3306,7 @@ video {
 .rca-comment-box {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: 0;
   padding: var(--spacing-md);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -3342,7 +3342,7 @@ video {
   width: 580px;
   height: 100%;
   background-color: #f3f4f6; /* Real light gray office document base */
-  border-radius: 8px;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -3431,7 +3431,7 @@ video {
 .docx-info-table {
   border: 1px solid #e5e7eb;
   background-color: #f9fafb;
-  border-radius: 4px;
+  border-radius: 0;
   padding: var(--spacing-sm);
   display: flex;
   flex-direction: column;
@@ -3476,7 +3476,7 @@ video {
 .docx-table-wrapper {
   margin: var(--spacing-sm) 0 var(--spacing-md) 0;
   border: 1px solid #e5e7eb;
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -3527,7 +3527,7 @@ video {
 .project-item {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
@@ -3599,7 +3599,7 @@ video {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   background-color: transparent;
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
@@ -3626,7 +3626,7 @@ video {
 .job-card {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding: var(--spacing-md);
   transition: border-color var(--transition-normal);
 }
@@ -3666,7 +3666,7 @@ video {
 .company-logo-wrapper {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-color);
   display: flex;
@@ -3733,7 +3733,7 @@ video {
   display: inline-flex;
   align-items: center;
   padding: 0.15rem 0.45rem;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background-color: color-mix(in srgb, var(--bg-panel) 70%, var(--bg-widget));
   color: var(--text-secondary);
@@ -3766,7 +3766,7 @@ video {
   top: 0.55em;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: 0;
   background-color: var(--text-tertiary);
   transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
 }
@@ -3857,7 +3857,7 @@ video {
   align-items: flex-start;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: var(--spacing-md);
 }
 
@@ -3901,7 +3901,7 @@ video {
   padding: 1.2in 0.8in;
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
   border: 1px solid #e4e4e7;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.4;
   font-size: 11pt;
@@ -4545,6 +4545,9 @@ body.printable-active .ats-container {
   #nav-controls,
   #dashboard-view,
   #reset-skills-btn,
+  #theme-cord,
+  #bottom-dock,
+  #cmdk-modal,
   .company-logo-wrapper,
   .project-company-logo,
   body > footer {
@@ -4652,47 +4655,7 @@ body.printable-active .ats-container {
   }
 }
 
-/* ==========================================================================
-   DESKTOP SPLIT COLUMN SCROLLING LAYOUT (SaaS DASHBOARD STYLE)
-   ========================================================================== */
-@media (min-width: 1025px) {
-  body:not(.printable-active) {
-    overflow: hidden;
-    height: 100vh;
-    height: 100dvh;
-  }
-  
-  body:not(.printable-active) #dashboard-view {
-    height: calc(100dvh - 56px);
-    height: calc(100vh - 56px);
-    overflow: hidden;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding-top: var(--spacing-lg);
-    padding-bottom: var(--spacing-lg);
-  }
-
-  body:not(.printable-active) .sidebar {
-    height: 100%;
-    overflow-y: auto;
-    padding-right: var(--spacing-xs);
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  body:not(.printable-active) .main-content {
-    height: 100%;
-    overflow-y: auto;
-    padding-right: var(--spacing-xs);
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  body:not(.printable-active) .sidebar::-webkit-scrollbar,
-  body:not(.printable-active) .main-content::-webkit-scrollbar {
-    display: none;
-  }
-}
+/* Natural full-page scroll for architectural blueprint layout */
 
 /* ==========================================================================
    IMMERSED DEVOPS SUITE CORE UPGRADES (FULLSCREEN, SRE TREE, OUTLOOK, WORD)
@@ -4724,7 +4687,7 @@ body.printable-active .ats-container {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   padding: 4px 10px;
-  border-radius: var(--radius-full);
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
@@ -4765,7 +4728,7 @@ body.printable-active .ats-container {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: var(--bg-widget);
   min-width: 0;
@@ -4801,7 +4764,7 @@ body.printable-active .ats-container {
   color: var(--text-secondary);
   margin-bottom: var(--spacing-lg);
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border: 1px solid color-mix(in srgb, var(--status-green) 25%, var(--border-color));
   background: color-mix(in srgb, var(--status-green) 5%, var(--bg-widget));
 }
@@ -4830,7 +4793,7 @@ body.printable-active .ats-container {
   color: var(--text-secondary);
   background: color-mix(in srgb, var(--accent-color) 8%, var(--bg-widget));
   border: 1px solid color-mix(in srgb, var(--accent-color) 35%, var(--border-color));
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .launch-playground-mobile-tooltip i,
@@ -4849,7 +4812,7 @@ body.printable-active .ats-container {
   padding: 10px 20px;
   font-size: 0.85rem;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   cursor: pointer;
   box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-color) 25%, transparent);
   transition: all var(--transition-fast);
@@ -4985,7 +4948,7 @@ body.lab-fullscreen-open {
   padding: var(--spacing-md);
   background: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   margin-top: 10px;
 }
 
@@ -4994,7 +4957,7 @@ body.lab-fullscreen-open {
   align-items: center;
   gap: var(--spacing-sm);
   padding: 6px 12px;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   cursor: pointer;
@@ -5054,7 +5017,7 @@ body.lab-fullscreen-open {
 .node-indicator {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .tree-node.ok .node-indicator {
@@ -5091,7 +5054,7 @@ body.lab-fullscreen-open {
   height: 520px;
   background-color: #0f172a; /* Dark sleek outlook theme */
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -5136,7 +5099,7 @@ body.lab-fullscreen-open {
   align-items: center;
   gap: var(--spacing-xs);
   background-color: rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   padding: 4px var(--spacing-sm);
   width: 260px;
 }
@@ -5172,7 +5135,7 @@ body.lab-fullscreen-open {
 .outlook-avatar {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 0;
   background-color: #4f46e5;
   color: #ffffff;
   display: flex;
@@ -5206,7 +5169,7 @@ body.lab-fullscreen-open {
   background-color: #1e293b;
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   padding: 6px 12px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -5231,7 +5194,7 @@ body.lab-fullscreen-open {
   padding: 6px 8px;
   font-size: 0.75rem;
   color: var(--text-secondary);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   cursor: pointer;
   user-select: none;
 }
@@ -5253,7 +5216,7 @@ body.lab-fullscreen-open {
   color: white;
   font-size: 0.65rem;
   padding: 1px 5px;
-  border-radius: 10px;
+  border-radius: 0;
   font-weight: 700;
 }
 
@@ -5316,7 +5279,7 @@ body.lab-fullscreen-open {
   width: 6px;
   height: 6px;
   background-color: var(--border-active);
-  border-radius: 50%;
+  border-radius: 0;
   display: inline-block;
 }
 
@@ -5376,7 +5339,7 @@ body.lab-fullscreen-open {
 .outlook-avatarlarge {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 0;
   background-color: #059669;
   color: white;
   display: flex;
@@ -5431,7 +5394,7 @@ body.lab-fullscreen-open {
   max-width: 95vw;
   height: 90vh !important;
   background-color: #f3f4f6;
-  border-radius: 8px;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -5494,7 +5457,7 @@ body.lab-fullscreen-open {
   background: transparent;
   border: 1px solid transparent;
   color: #323130;
-  border-radius: 2px;
+  border-radius: 0;
   padding: 4px;
   cursor: pointer;
   display: flex;
@@ -5552,7 +5515,7 @@ body.lab-fullscreen-open {
   padding: 2px 8px;
   font-size: 0.7rem;
   font-weight: 600;
-  border-radius: 2px;
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -5624,7 +5587,7 @@ body.lab-fullscreen-open {
   min-height: 0;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -5656,7 +5619,7 @@ body.lab-fullscreen-open {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   padding: 2px 6px;
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   color: var(--text-tertiary);
 }
@@ -5731,7 +5694,7 @@ body.lab-fullscreen-open {
 .console-stat-card {
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: 6px 8px;
   display: flex;
   flex-direction: column;
@@ -5765,7 +5728,7 @@ body.lab-fullscreen-open {
   min-height: 0;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: 8px;
   overflow-y: auto;
   font-family: var(--font-mono);
@@ -5778,7 +5741,7 @@ body.lab-fullscreen-open {
 .nextops-exec-card {
   background: var(--bg-panel);
   border: 1px solid color-mix(in srgb, #4f46e5 25%, var(--border-color));
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: 8px;
   flex-shrink: 0;
 }
@@ -5810,7 +5773,7 @@ body.lab-fullscreen-open {
 .nextops-step-icon {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--text-tertiary);
   flex-shrink: 0;
   margin-top: 0.35em;
@@ -5828,7 +5791,7 @@ body.lab-fullscreen-open {
 .nextops-exec-logs {
   background: #05070c;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-xs);
+  border-radius: 0;
   padding: 5px 6px;
   max-height: 48px;
   overflow-y: auto;
@@ -5960,7 +5923,7 @@ body.lab-fullscreen-open {
   font-size: 0.76rem;
   font-weight: 500;
   padding: 8px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   cursor: pointer;
   text-align: left;
   transition: all var(--transition-fast);
@@ -6017,7 +5980,7 @@ body.lab-fullscreen-open {
   padding: 8px 12px;
   background-color: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   flex-shrink: 0;
 }
 
@@ -6062,7 +6025,7 @@ body.lab-fullscreen-open {
   font-size: 0.75rem;
   font-weight: 500;
   padding: 8px 14px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -6103,7 +6066,7 @@ body.lab-fullscreen-open {
   gap: 8px;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding: 16px 8px;
   color: var(--text-secondary);
   cursor: pointer;
@@ -6132,7 +6095,7 @@ body.lab-fullscreen-open {
 /* Console Tables */
 .console-table-wrapper {
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background-color: var(--bg-widget);
   overflow-x: auto;
   overflow-y: hidden;
@@ -6194,7 +6157,7 @@ body.lab-fullscreen-open {
 .console-msg-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 0;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
   display: flex;
@@ -6254,7 +6217,7 @@ body.lab-fullscreen-open {
   gap: 6px;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
+  border-radius: 0;
   padding: 6px 12px;
   font-size: 0.7rem;
   color: var(--text-secondary);
@@ -6283,7 +6246,7 @@ body.lab-fullscreen-open {
   flex-shrink: 0;
   background-color: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding: 6px 8px;
 }
 
@@ -6311,7 +6274,7 @@ body.lab-fullscreen-open {
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 4px;
+  border-radius: 0;
   transition: all var(--transition-fast);
 }
 
@@ -6330,7 +6293,7 @@ body.lab-fullscreen-open {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background-color: var(--bg-widget);
   overflow: hidden;
 }
@@ -6368,7 +6331,7 @@ body.lab-fullscreen-open {
 .slack-modal {
   background-color: var(--bg-widget) !important;
   border: 1px solid var(--border-color) !important;
-  border-radius: var(--radius-md) !important;
+  border-radius: 0 !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
 }
 
@@ -6385,7 +6348,7 @@ body.lab-fullscreen-open {
 .slack-input {
   background-color: var(--bg-primary) !important;
   border: 1px solid var(--border-color) !important;
-  border-radius: var(--radius-sm) !important;
+  border-radius: 0 !important;
   color: var(--text-primary) !important;
   padding: 0.5rem !important;
 }
@@ -6407,7 +6370,7 @@ body.lab-fullscreen-open {
   border: 1px solid var(--border-color) !important;
   color: var(--text-secondary) !important;
   font-weight: 500 !important;
-  border-radius: var(--radius-sm) !important;
+  border-radius: 0 !important;
 }
 
 .slack-btn-modal-cancel:hover {
@@ -6419,7 +6382,7 @@ body.lab-fullscreen-open {
 .slack-btn-modal-action {
   background-color: #059669 !important;
   font-weight: 600 !important;
-  border-radius: var(--radius-sm) !important;
+  border-radius: 0 !important;
 }
 
 .slack-btn-modal-action:hover {
@@ -6431,7 +6394,7 @@ body.lab-fullscreen-open {
   background-color: var(--bg-widget) !important;
   border: 1px solid var(--border-color) !important;
   border-left: 1px solid var(--border-color) !important; /* Reset thick left border */
-  border-radius: var(--radius-md) !important;
+  border-radius: 0 !important;
   padding: 16px !important;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
 }
@@ -6458,7 +6421,7 @@ body.lab-fullscreen-open {
   background-color: var(--bg-primary) !important;
   border: 1px solid var(--border-color) !important;
   color: var(--text-secondary) !important;
-  border-radius: var(--radius-sm) !important;
+  border-radius: 0 !important;
   padding: 6px 12px !important;
   font-weight: 500 !important;
 }
@@ -6501,7 +6464,7 @@ body.lab-fullscreen-open {
   background: var(--accent-color);
   color: var(--accent-on);
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   text-decoration: none;
 }
 
@@ -6593,7 +6556,7 @@ a.profile-cta-btn.btn-secondary:hover {
   text-decoration: none;
   padding: 6px 10px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
@@ -6648,7 +6611,7 @@ a.profile-cta-btn.btn-secondary:hover {
 .outcome-chip {
   padding: 12px 14px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background: var(--bg-widget);
 }
 
@@ -6689,7 +6652,7 @@ a.profile-cta-btn.btn-secondary:hover {
   padding: 12px 14px;
   background: var(--bg-widget);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border-left: 3px solid var(--accent-color);
 }
 
@@ -6760,7 +6723,7 @@ a.profile-cta-btn.btn-secondary:hover {
   gap: 6px;
   padding: 4px 10px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
+  border-radius: 0;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -6816,7 +6779,7 @@ a.profile-cta-btn.btn-secondary:hover {
 .job-impact-shift {
   margin: 0 0 var(--spacing-md);
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border: 1px solid color-mix(in srgb, var(--accent-color) 25%, var(--border-color));
   background: color-mix(in srgb, var(--accent-color) 6%, var(--bg-widget));
   font-size: 0.8rem;
@@ -6904,7 +6867,7 @@ a.profile-cta-btn.btn-secondary:hover {
 
 .lab-guided-tour-card {
   padding: 14px 16px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-widget) 92%, #000);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
@@ -6946,7 +6909,7 @@ a.profile-cta-btn.btn-secondary:hover {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   border: 1px solid color-mix(in srgb, var(--accent-color) 35%, var(--border-color));
   background: color-mix(in srgb, var(--accent-color) 12%, var(--bg-widget));
   max-width: min(360px, calc(100vw - 32px));

@@ -6,32 +6,13 @@ export function initAutomationLab() {
   // === Fullscreen Immersive Mode Controller ===
   const fullscreenBtn = document.getElementById('lab-fullscreen-btn');
   const labContainer = document.getElementById('interactive-lab');
+  const launchPlaygroundBtn = document.getElementById('launch-playground-btn');
+  let guidedTourController = null;
 
-  const MOBILE_DEMO_MQ = window.matchMedia('(max-width: 768px)');
-
-  function isMobileDemoDisabled() {
-    return MOBILE_DEMO_MQ.matches;
-  }
-
-  function updateLaunchPlaygroundAvailability() {
-    const disabled = isMobileDemoDisabled();
-    if (launchPlaygroundBtn) {
-      launchPlaygroundBtn.disabled = disabled;
-      launchPlaygroundBtn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
-    }
-    if (disabled && labContainer?.classList.contains('fullscreen-active')) {
-      toggleFullscreen({ forceExit: true });
-    }
-  }
-
-  function toggleFullscreen(options = {}) {
+  function toggleFullscreen() {
     if (!labContainer) return;
     const isCurrentlyFullscreen = labContainer.classList.contains('fullscreen-active');
 
-    if (!isCurrentlyFullscreen && !options.forceExit && isMobileDemoDisabled()) {
-      return;
-    }
-    
     if (isCurrentlyFullscreen) {
       labContainer.classList.remove('fullscreen-active');
       document.body.classList.remove('lab-fullscreen-open');
@@ -53,20 +34,27 @@ export function initAutomationLab() {
 
   fullscreenBtn?.addEventListener('click', toggleFullscreen);
 
-  const launchPlaygroundBtn = document.getElementById('launch-playground-btn');
-  let guidedTourController = null;
-
   launchPlaygroundBtn?.addEventListener('click', () => {
-    if (isMobileDemoDisabled()) return;
     toggleFullscreen();
     setTimeout(() => guidedTourController?.startIfNeeded(), 400);
   });
 
-  updateLaunchPlaygroundAvailability();
-  MOBILE_DEMO_MQ.addEventListener('change', () => {
-    updateLaunchPlaygroundAvailability();
-    refreshIcons();
+  function openLabProduct(product) {
+    if (!labContainer?.classList.contains('fullscreen-active')) {
+      toggleFullscreen();
+    }
+    if (product) {
+      switchTab(product);
+    }
+  }
+
+  document.querySelectorAll('[data-launch-lab-product]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openLabProduct(btn.getAttribute('data-launch-lab-product'));
+    });
   });
+
+  window.__openProductionLab = openLabProduct;
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && labContainer?.classList.contains('fullscreen-active')) {
@@ -416,7 +404,7 @@ export function initAutomationLab() {
 
   const ebfLogs = [
     "[00:00:01] Initializing Emergency Bug Fix (EBF) container rollover sequence...",
-    "[00:00:02] Target namespace: cloudstack-prod-use2-auth-service",
+    "[00:00:02] Target namespace: coremesh-prod-use2-auth-service",
     "[00:00:03] Deployment image tag set to: v2.4-stable-patch12",
     "[00:00:04] Deploying replicas (container active)...",
     "[00:00:05] [k8s] Pod auth-service-new-7fa82b created",
@@ -428,7 +416,7 @@ export function initAutomationLab() {
 
   const dumpLogs = [
     "[00:00:01] Requesting JVM stack trace for active containers...",
-    "[00:00:02] Connecting to pod cloudstack-prod-use2-auth-service-2b81fa...",
+    "[00:00:02] Connecting to pod coremesh-prod-use2-auth-service-2b81fa...",
     "[00:00:03] Thread Dump Time: 2026-06-13 15:32:00",
     "[00:00:04] Found 142 active threads (118 RUNNABLE, 14 TIMED_WAITING, 10 BLOCKED).",
     "[00:00:05] Threads blocked awaiting database pool lock:",
@@ -440,7 +428,7 @@ export function initAutomationLab() {
   ];
 
   const lockLogs = [
-    "[00:00:01] Scanning cloudstack-prod-mongo-use2 for transaction lock bottlenecks...",
+    "[00:00:01] Scanning coremesh-prod-mongo-use2 for transaction lock bottlenecks...",
     "[00:00:02] Active blocking transaction lock identified:",
     "  - Blocking PID: 14820 (Granted: true)",
     "  - Waiting PIDs: 14822, 14825, 14901",
@@ -523,7 +511,7 @@ export function initAutomationLab() {
     setTimeout(printNextLine, 200);
   }
 
-  // === Cosmic AI Happy Path ===
+  // === Aether AI Happy Path ===
   const sreagentChatFeed = document.getElementById('sreagent-chat-feed');
   const sreagentChatInput = document.getElementById('sreagent-chat-input');
   const sreagentChatSend = document.getElementById('sreagent-chat-send');
@@ -555,7 +543,7 @@ export function initAutomationLab() {
     typingRow.innerHTML = `
       <div class="slack-msg-avatar"><i data-lucide="sparkles"></i></div>
       <div class="slack-msg-body">
-        <span class="slack-msg-sender">Cosmic AI</span>
+        <span class="slack-msg-sender">Aether AI</span>
         <span class="slack-msg-time">Typing...</span>
         <p class="text-zinc-500 italic font-mono text-xs" style="margin:2px 0 0 0; display:flex; align-items:center;"><i data-lucide="refresh-cw" class="icon-spin mr-2" style="width:10px;height:10px;"></i>${message}</p>
       </div>
@@ -580,9 +568,9 @@ export function initAutomationLab() {
     }, 8);
   }
 
-  // Cosmic AI node diagnostics logs database
+  // Aether AI node diagnostics logs database
   const sreNodeLogs = {
-    'pod2': `[pod2-status] Checking main environment: cloudstack-prod-use2
+    'pod2': `[pod2-status] Checking main environment: coremesh-prod-use2
 [pod2-status] Uptime: 42d 12h
 [pod2-status] Kubernetes replica status: 1/1 Running
 [pod2-status] CPU: 42%
@@ -602,7 +590,7 @@ export function initAutomationLab() {
 [check_jvm_gc] Time spent in GC pause: 12s per minute (20% CPU overhead)
 [check_jvm_gc] CRITICAL: Garbage collection thrashing detected. Heap memory exhausted.`,
     'db-pool': `[check_db_pool] Checking connection pool metadata...
-[check_db_pool] Target database: cloudstack-prod-mongo-use2
+[check_db_pool] Target database: coremesh-prod-mongo-use2
 [check_db_pool] Max connections: 50
 [check_db_pool] Active connections: 49
 [check_db_pool] Idle connections: 1
@@ -626,8 +614,8 @@ export function initAutomationLab() {
   const sreagentPrompts = {
     a: {
       text: 'pod2 is slow',
-      response: "Analyzing cloudstack-prod-use2 pod2 performance. Initiating parallel SRE diagnostic checks...",
-      followup: "Reasoning:\nLatency spikes are caused by garbage collection thrashing under connection pool starvation.\n\nRecommendation:\nScale JVM memory limits and expand Connection Pools via SSP governance.",
+      response: "Analyzing coremesh-prod-use2 pod2 performance. Initiating parallel SRE diagnostic checks...",
+      followup: "Reasoning:\nLatency spikes are caused by garbage collection thrashing under connection pool starvation.\n\nRecommendation:\nScale JVM memory limits and expand Connection Pools via AegisFlow governance.",
       html: `
         <div class="sre-trace-tree">
           <div style="font-weight: 700; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; color: var(--text-primary);">
@@ -636,7 +624,7 @@ export function initAutomationLab() {
           
           <div class="tree-node parent-node critical active" data-node="pod2">
             <span class="node-indicator"></span>
-            <span class="node-label">pod2 (cloudstack-prod-use2)</span>
+            <span class="node-label">pod2 (coremesh-prod-use2)</span>
             <span class="node-status text-red-500">WARNING</span>
           </div>
           <div class="tree-children">
@@ -680,12 +668,12 @@ export function initAutomationLab() {
           </div>
           
           <!-- Expandable Raw Logs Drawer -->
-          <div class="sre-node-logs-panel" style="margin-top: 10px; padding: 12px; background: #09090b; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.75rem;">
+          <div class="sre-node-logs-panel" style="margin-top: 10px; padding: 12px; background: #09090b; border: 1px solid var(--border-color); border-radius: 0; font-family: var(--font-mono); font-size: 0.75rem;">
             <div style="color: var(--text-secondary); border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
               <span style="font-weight:600;"><i data-lucide="terminal" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> Node: <span id="sre-log-node-name" class="text-zinc-100 font-bold">pod2</span></span>
               <span class="text-zinc-500 text-xs">DIAGNOSTIC LOGS</span>
             </div>
-            <pre id="sre-log-content" style="color: #a1a1aa; white-space: pre-wrap; word-break: break-all; margin: 0; line-height: 1.4; max-height: 120px; overflow-y: auto;">[pod2-status] Checking main environment: cloudstack-prod-use2
+            <pre id="sre-log-content" style="color: #a1a1aa; white-space: pre-wrap; word-break: break-all; margin: 0; line-height: 1.4; max-height: 120px; overflow-y: auto;">[pod2-status] Checking main environment: coremesh-prod-use2
 [pod2-status] Uptime: 42d 12h
 [pod2-status] Kubernetes replica status: 1/1 Running
 [pod2-status] CPU: 42%
@@ -698,7 +686,7 @@ export function initAutomationLab() {
     },
     b: {
       text: 'delete mongo user testuser on pod2',
-      response: "Request received: delete mongo user testuser on cloudstack-prod-use2. Performing security checks...",
+      response: "Request received: delete mongo user testuser on coremesh-prod-use2. Performing security checks...",
       followup: "Awaiting Change Advisory Board approval block. Safe policy enforced.",
       html: `
         <div class="slack-card border-l-emerald my-2" style="max-width: 380px;" id="sreagent-cab-gate-card">
@@ -710,7 +698,7 @@ export function initAutomationLab() {
           <div class="slack-card-grid">
             <div class="slack-card-field"><span class="slack-card-field-label">Action Target</span><span class="slack-card-field-val">Delete Mongo User</span></div>
             <div class="slack-card-field"><span class="slack-card-field-label">Resource ID</span><span class="slack-card-field-val font-mono">testuser</span></div>
-            <div class="slack-card-field"><span class="slack-card-field-label">Pod Scope</span><span class="slack-card-field-val font-mono">cloudstack-prod-use2</span></div>
+            <div class="slack-card-field"><span class="slack-card-field-label">Pod Scope</span><span class="slack-card-field-val font-mono">coremesh-prod-use2</span></div>
             <div class="slack-card-field"><span class="slack-card-field-label">Requester</span><span class="slack-card-field-val">Alex Rivera</span></div>
           </div>
           <div class="slack-card-actions" id="sreagent-cab-actions">
@@ -722,8 +710,8 @@ export function initAutomationLab() {
     },
     c: {
       text: 'what did we discuss about pod2?',
-      response: "Accessing Cosmic AI vector store for cloudstack-prod-use2 notes...",
-      followup: "Memory Recall Search Results:\n- June 12, 2026: SRE Team discussed JVM heap thrashing on pod2.\n- Resolved temporarily by scaling heap config multiplier to 1.5x via NextOps (CHG-372104).\n- Recommended action item: Optimize query indexes to reduce database table scan locks."
+      response: "Accessing Aether AI vector store for coremesh-prod-use2 notes...",
+      followup: "Memory Recall Search Results:\n- June 12, 2026: SRE Team discussed JVM heap thrashing on pod2.\n- Resolved temporarily by scaling heap config multiplier to 1.5x via RelayOps (CHG-372104).\n- Recommended action item: Optimize query indexes to reduce database table scan locks."
     },
     d: {
       text: 'check SSL for acme.com and search jira',
@@ -738,12 +726,12 @@ export function initAutomationLab() {
 
     appendChatBubble('Alex Rivera', data.text, true);
 
-    const typingIndicator = showSREAgentTyping('Cosmic AI is analyzing request parameters...');
+    const typingIndicator = showSREAgentTyping('Aether AI is analyzing request parameters...');
 
     setTimeout(() => {
       typingIndicator.remove();
 
-      const responseRow = appendChatBubble('Cosmic AI', '');
+      const responseRow = appendChatBubble('Aether AI', '');
       const textEl = responseRow.querySelector('.chat-p-text');
       
       typewriteText(textEl, data.response, () => {
@@ -794,24 +782,24 @@ export function initAutomationLab() {
               statusPill.textContent = 'APPROVED';
               statusPill.className = 'status-pill status-completed';
               actionsRow.remove();
-              appendChatBubble('Cosmic AI', 'Action approved. Running Mongo user deletion workflow. User testuser successfully removed from cloudstack-prod-use2.');
+              appendChatBubble('Aether AI', 'Action approved. Running Mongo user deletion workflow. User testuser successfully removed from coremesh-prod-use2.');
             });
 
             rejectBtn?.addEventListener('click', () => {
               statusPill.textContent = 'DENIED';
               statusPill.className = 'status-pill status-denied';
               actionsRow.remove();
-              appendChatBubble('Cosmic AI', 'Action denied. Operation cancelled.');
+              appendChatBubble('Aether AI', 'Action denied. Operation cancelled.');
             });
           }
         }
 
         if (data.followup) {
           setTimeout(() => {
-            const followupTyping = showSREAgentTyping('Cosmic AI is reasoning...');
+            const followupTyping = showSREAgentTyping('Aether AI is reasoning...');
             setTimeout(() => {
               followupTyping.remove();
-              const followupRow = appendChatBubble('Cosmic AI', '');
+              const followupRow = appendChatBubble('Aether AI', '');
               const followupEl = followupRow.querySelector('.chat-p-text');
               
               // Custom faster typing speed for longer followup text
@@ -857,7 +845,7 @@ export function initAutomationLab() {
     const typing = showSREAgentTyping('Parsing user request parameters...');
     setTimeout(() => {
       typing.remove();
-      const responseRow = appendChatBubble('Cosmic AI', '');
+      const responseRow = appendChatBubble('Aether AI', '');
       const responseEl = responseRow.querySelector('.chat-p-text');
       typewriteText(responseEl, `Received request: "${text}". I am a simulated agent interface. Please click one of the pre-defined suggestion chips above to demonstrate my automated SRE checks and memory recall capabilities!`);
     }, 1000);
@@ -1024,16 +1012,16 @@ export function initAutomationLab() {
       const val = document.getElementById('govportal-form-value').value;
 
       govportalJiraKey.textContent = 'CHG-50284';
-      govportalJiraSummary.textContent = `[Cloud-SSP] Feature Toggle ${toggleId} | Pod ${pod} | Org ${org}`;
-      govportalJiraDesc.textContent = `Governed Change Request submitted via SSP. Action: ${act} toggle ${toggleId} to ${val}. Associated project manager validation ticket: ${pmTicket}.`;
+      govportalJiraSummary.textContent = `[AegisFlow] Feature Toggle ${toggleId} | Pod ${pod} | Org ${org}`;
+      govportalJiraDesc.textContent = `Governed Change Request submitted via AegisFlow. Action: ${act} toggle ${toggleId} to ${val}. Associated project manager validation ticket: ${pmTicket}.`;
     } else if (selectedItem === 'executor') {
       govportalJiraKey.textContent = 'CHG-50285';
-      govportalJiraSummary.textContent = `[Cloud-SSP] Mongo Logs Export | Pod ${pod} | Org ${org}`;
-      govportalJiraDesc.textContent = `Governed Logs Export Request submitted via SSP. Target Org ID: ${org} on Pod ${pod}. Associated PM security clearance ticket: ${pmTicket}.`;
+      govportalJiraSummary.textContent = `[AegisFlow] Mongo Logs Export | Pod ${pod} | Org ${org}`;
+      govportalJiraDesc.textContent = `Governed Logs Export Request submitted via AegisFlow. Target Org ID: ${org} on Pod ${pod}. Associated PM security clearance ticket: ${pmTicket}.`;
     } else {
       const randKey = Math.floor(100000 + Math.random() * 900000);
       govportalJiraKey.textContent = `CHG-${randKey}`;
-      govportalJiraSummary.textContent = `[Cloud-SSP] ${displayValue} | Pod ${pod} | Org ${org}`;
+      govportalJiraSummary.textContent = `[AegisFlow] ${displayValue} | Pod ${pod} | Org ${org}`;
       govportalJiraDesc.textContent = `Governed change execution workflow "${displayValue}" requested on namespace ${pod} for tenant organization ${org}. Associated authorization reference ticket: ${pmTicket}.`;
     }
 
@@ -1134,7 +1122,7 @@ export function initAutomationLab() {
           emailBody.innerHTML = `
             <div class="email-card-branding">
               <i data-lucide="shield-check" class="email-branding-icon"></i>
-              <h4>Cloud Self Service Portal</h4>
+              <h4>AegisFlow Self-Service Portal</h4>
             </div>
             <p>Governed feature toggle update completed successfully.</p>
             
@@ -1162,7 +1150,7 @@ export function initAutomationLab() {
           emailBody.innerHTML = `
             <div class="email-card-branding">
               <i data-lucide="shield-check" class="email-branding-icon"></i>
-              <h4>Cloud Self Service Portal</h4>
+              <h4>AegisFlow Self-Service Portal</h4>
             </div>
             <p>The requested Mongo logs have been extracted, packaged, and encrypted. Direct file access is provided below.</p>
             
@@ -1205,7 +1193,7 @@ export function initAutomationLab() {
           emailBody.innerHTML = `
             <div class="email-card-branding">
               <i data-lucide="shield-check" class="email-branding-icon"></i>
-              <h4>Cloud Self Service Portal</h4>
+              <h4>AegisFlow Self-Service Portal</h4>
             </div>
             <p>Governed change request for <strong>${displayValue}</strong> completed successfully.</p>
             
@@ -1329,17 +1317,17 @@ export function initAutomationLab() {
       title: 'heap-scale-v2 · JVM heap above 90%',
       steps: [
         'Alert matched to runbook heap-scale-v2',
-        'Validate: single pod spike confirmed on cloudstack-prod-use2',
+        'Validate: single pod spike confirmed on coremesh-prod-use2',
         'Validate: no active deployment in progress',
         'Validate: heap trend sustained &gt; 5 minutes',
-        'Execute: SSP workflow wf-heap-scale (JVM multiplier 1.5x)',
-        'Notify: Slack summary posted to #cloudstack-ops-alerts',
+        'Execute: AegisFlow workflow wf-heap-scale (JVM multiplier 1.5x)',
+        'Notify: Slack summary posted to #coremesh-ops-alerts',
       ],
       result: 'Complete: heap reduced to 45% baseline. On-call not paged.',
       actionLog: {
         alert: 'JVM heap utilization above 90%',
         action: 'heap-scale-v2',
-        pod: 'cloudstack-prod-use2',
+        pod: 'coremesh-prod-use2',
       },
     },
     latency: {
@@ -1356,7 +1344,7 @@ export function initAutomationLab() {
       actionLog: {
         alert: 'API latency p99 &gt; 2500ms',
         action: 'conn-pool-scale',
-        pod: 'cloudstack-prod-use2',
+        pod: 'coremesh-prod-use2',
       },
     },
     disk: {
@@ -1364,7 +1352,7 @@ export function initAutomationLab() {
       steps: [
         'Alert matched to runbook log-rotate-sweep',
         'Validate: growth is log volume, not data disk',
-        'Validate: node pool cloudstack-prod-apse1 healthy',
+        'Validate: node pool coremesh-prod-apse1 healthy',
         'Execute: log rotation job triggered on worker pool',
         'Notify: disk usage reduced to 62%',
       ],
@@ -1372,7 +1360,7 @@ export function initAutomationLab() {
       actionLog: {
         alert: 'Disk usage &gt; 85% on worker pool',
         action: 'log-rotate-sweep',
-        pod: 'cloudstack-prod-apse1',
+        pod: 'coremesh-prod-apse1',
       },
     },
   };

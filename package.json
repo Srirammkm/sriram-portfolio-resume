@@ -23,6 +23,7 @@
     "vite": "^5.2.0"
   },
   "dependencies": {
-    "lucide": "^1.18.0"
+    "lucide": "^1.18.0",
+    "simple-icons": "^16.39.0"
   }
 }

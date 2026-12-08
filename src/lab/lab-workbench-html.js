@@ -2,7 +2,7 @@ export const LAB_WORKBENCH_HTML = `
   <!-- Unified 52px Top Command Chrome -->
   <header class="lab-topbar">
     <div class="lab-topbar-brand">
-      <img src="/assets/logos/brand-mark.svg" alt="" width="18" height="18" class="lab-topbar-logo" />
+      <img src="/assets/logos/brand-mark.svg?v=2" alt="" width="18" height="18" class="lab-topbar-logo" />
       <span class="lab-topbar-name">CoreMesh Control Plane</span>
       <span class="lab-sandbox-pill" title="Simulated safe production replicas — zero live cloud connection">
         <span class="lab-sandbox-dot pulse-green"></span>

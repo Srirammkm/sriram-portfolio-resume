@@ -10,21 +10,22 @@ export function initGuidedTour(labApi) {
   const textEl = document.getElementById('lab-tour-text');
   const skipBtn = document.getElementById('lab-tour-skip');
   const nextBtn = document.getElementById('lab-tour-next');
+  const segs = document.querySelectorAll('.lab-tour-seg');
 
   if (!overlay || !stepLabel || !titleEl || !textEl || !nextBtn) return;
 
   const steps = [
     {
-      title: 'Interactive replicas of production systems',
-      text: 'These demos mirror platforms I shipped in production, not mockups. You are safe: no real cloud is connected.',
+      title: 'Unified CoreMesh Control Plane',
+      text: 'Four connected systems I architected: RelayOps, Aether AI, AegisFlow, and Sentinel — zero live cloud attached, 100% interactive.',
       run: () => {
         labApi.switchTab('overview');
         hideTourEndCta();
       },
     },
     {
-      title: 'RelayOps: Slack-native self-service',
-      text: 'Engineers run production operations from chat with live RBAC, Temporal workflows, and a full audit trail.',
+      title: 'RelayOps: ChatOps Self-Service',
+      text: 'Trigger /ops slash commands or quick runbooks on the left; watch RBAC checks, Temporal progress, and the live audit stream on the right.',
       run: () => {
         labApi.switchTab('slackops');
         labApi.activateProductSubpane('slackops', 'try-live');
@@ -32,23 +33,21 @@ export function initGuidedTour(labApi) {
       },
     },
     {
-      title: 'Run a runbook action',
-      text: 'Watch a catalog action execute with status tracking, the same pattern used for long-running prod workflows.',
+      title: 'Live Execution in Action',
+      text: 'Running a real cluster job query across Temporal workers — notice the audit rail updating simultaneously across the suite.',
       run: () => {
         labApi.switchTab('slackops');
         labApi.activateProductSubpane('slackops', 'try-live');
-        labApi.switchSlackConsoleTab('slackops-services');
+        labApi.switchSlackConsoleTab('slackops-dash');
         setTimeout(() => {
           document.getElementById('slackops-running-trigger')?.click();
-        }, 400);
+        }, 350);
       },
     },
     {
-      title: 'This is what I build for teams',
-      text: 'Less ticket queue. Safer change. Engineers get self-service without losing governance. Want this for your org?',
+      title: 'Explore Aether AI, AegisFlow & Sentinel',
+      text: 'Switch tabs across the top bar anytime to inspect span trace diagnostics, CAB-gated GitOps changes, or automated alert healing.',
       run: () => {
-        labApi.switchTab('slackops');
-        labApi.activateProductSubpane('slackops', 'try-live');
         showTourEndCta();
       },
     },
@@ -62,6 +61,7 @@ export function initGuidedTour(labApi) {
     titleEl.textContent = step.title;
     textEl.textContent = step.text;
     nextBtn.textContent = stepIndex === steps.length - 1 ? 'Done' : 'Next';
+    segs.forEach((seg, i) => seg.classList.toggle('is-done', i <= stepIndex));
     step.run();
     refreshIcons();
   }
@@ -71,7 +71,10 @@ export function initGuidedTour(labApi) {
     if (markComplete) sessionStorage.setItem(TOUR_STORAGE_KEY, '1');
   }
 
-  skipBtn?.addEventListener('click', () => endTour(true));
+  skipBtn?.addEventListener('click', () => {
+    hideTourEndCta();
+    endTour(true);
+  });
 
   nextBtn.addEventListener('click', () => {
     if (stepIndex >= steps.length - 1) {
@@ -89,8 +92,11 @@ export function initGuidedTour(labApi) {
       overlay.classList.remove('hidden');
       renderStep();
     },
-    resetForDemo() {
+    replay() {
       sessionStorage.removeItem(TOUR_STORAGE_KEY);
+      stepIndex = 0;
+      overlay.classList.remove('hidden');
+      renderStep();
     },
   };
 }

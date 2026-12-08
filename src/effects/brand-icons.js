@@ -2,14 +2,14 @@ const BRAND_LOGOS = {
   kubernetes: { src: '/assets/logos/kubernetes.svg', alt: 'Kubernetes' },
   docker: { src: '/assets/logos/docker.svg', alt: 'Docker' },
   terraform: { src: '/assets/logos/terraform.svg', alt: 'Terraform' },
-  aws: { src: '/assets/logos/aws.svg', alt: 'AWS' },
+  aws: { src: '/assets/logos/aws.svg', darkSrc: '/assets/logos/aws-dark.svg', alt: 'AWS' },
   azure: { src: '/assets/logos/azure.svg', alt: 'Azure' },
   gcp: { src: '/assets/logos/gcp.svg', alt: 'Google Cloud' },
   ansible: { src: '/assets/logos/ansible.svg', alt: 'Ansible' },
   chef: { src: '/assets/logos/chef.svg', alt: 'Chef' },
   python: { src: '/assets/logos/python.svg', alt: 'Python' },
   bash: { src: '/assets/logos/bash.svg', alt: 'Bash' },
-  temporal: { src: '/assets/logos/temporal.svg', alt: 'Temporal', className: 'brand-darken-light' },
+  temporal: { src: '/assets/logos/temporal.svg', alt: 'Temporal', className: 'brand-black-light' },
   gitops: { src: '/assets/logos/gitops.svg', alt: 'GitOps' },
   'ci/cd': { src: '/assets/logos/ci-cd.svg', alt: 'CI/CD' },
   github: { src: '/assets/logos/github.svg', alt: 'GitHub', className: 'brand-invert-dark' },
@@ -17,8 +17,8 @@ const BRAND_LOGOS = {
   slack: { src: '/assets/logos/slack.svg', alt: 'Slack' },
   teams: { src: '/assets/logos/teams.svg', alt: 'Microsoft Teams' },
   microsoft: { src: '/assets/logos/microsoft.svg', alt: 'Microsoft' },
-  ibm: { src: '/assets/logos/ibm.svg', alt: 'IBM', className: 'brand-invert-dark' },
-  dassault: { src: '/assets/logos/dassault.svg', alt: 'Dassault Systèmes' },
+  ibm: { src: '/assets/logos/ibm.svg', alt: 'IBM', className: 'brand-bright-dark' },
+  dassault: { src: '/assets/logos/dassault.svg', alt: 'Dassault Systèmes', className: 'brand-bright-dark' },
   tata: { src: '/assets/logos/tcs.svg', alt: 'TCS' },
   linkedin: { src: '/assets/logos/linkedin.svg', alt: 'LinkedIn' },
   llm: { src: '/assets/logos/llm.svg', alt: 'OpenAI / LLMs', className: 'brand-invert-dark' },
@@ -34,14 +34,23 @@ const BRAND_LOGOS = {
   sentinel: { src: '/assets/logos/sentinel.svg', alt: 'Prometheus' },
 };
 
-function createBrandImg(entry) {
+function createBrandImg(src, extraClass = '') {
   const img = document.createElement('img');
-  img.src = entry.src;
+  img.src = src;
   img.alt = '';
   img.setAttribute('aria-hidden', 'true');
   img.decoding = 'async';
-  img.className = entry.className ? `brand-logo-img ${entry.className}` : 'brand-logo-img';
+  img.className = extraClass ? `brand-logo-img ${extraClass}` : 'brand-logo-img';
   return img;
+}
+
+function appendBrandMedia(container, entry) {
+  if (entry.darkSrc) {
+    container.appendChild(createBrandImg(entry.src, 'brand-light-only'));
+    container.appendChild(createBrandImg(entry.darkSrc, 'brand-dark-only'));
+    return;
+  }
+  container.appendChild(createBrandImg(entry.src, entry.className || ''));
 }
 
 export function getBrandLogoEntry(key) {
@@ -63,7 +72,7 @@ export function hydrateSkillIcons() {
 
       const iconWrap = document.createElement('span');
       iconWrap.className = 'brand-skill-icon';
-      iconWrap.appendChild(createBrandImg(entry));
+      appendBrandMedia(iconWrap, entry);
       el.prepend(iconWrap);
     });
 
@@ -72,6 +81,6 @@ export function hydrateSkillIcons() {
     const entry = BRAND_LOGOS[key];
     if (!entry) return;
     el.innerHTML = '';
-    el.appendChild(createBrandImg(entry));
+    appendBrandMedia(el, entry);
   });
 }

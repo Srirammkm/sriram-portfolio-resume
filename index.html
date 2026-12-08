@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   
   <title>Sriram Manikanth | Systems Architect & DevOps SRE</title>
-  <meta name="description" content="Sriram Manikanth, platform engineer who turns ops chaos into self-service. 5.5+ years building reliable automation, safer change, and interactive production-grade demos.">
+  <meta name="description" content="Sriram Manikanth, platform engineer who turns ops chaos into self-service. 6.3+ years building reliable automation, safer change, and interactive production-grade demos.">
   <meta name="author" content="Sriram Manikanth">
   <link rel="canonical" href="https://sriram.manikanth.info/">
   <meta name="robots" content="index, follow">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sriram.manikanth.info/">
   <meta property="og:title" content="Sriram Manikanth | Systems Architect & DevOps SRE">
-  <meta property="og:description" content="Platform engineer who turns ops chaos into self-service. Interactive production-grade demos, 5.5+ years of reliability and automation.">
+  <meta property="og:description" content="Platform engineer who turns ops chaos into self-service. Interactive production-grade demos, 6.3+ years of reliability and automation.">
   <meta property="og:image" content="https://sriram.manikanth.info/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -73,7 +73,7 @@
   <nav id="nav-controls" aria-label="Portfolio controls">
     <div class="nav-container">
       <div class="logo" id="interactive-logo" role="img" aria-label="Sriram Manikanth - DevOps & AI Automation logo">
-        <img src="/assets/logos/brand-mark.svg" alt="" width="18" height="18" class="logo-icon-img brand-darken-light" />
+        <img src="/assets/logos/brand-mark.svg" alt="" width="18" height="18" class="logo-icon-img" />
         <div class="logo-text-group">
           <span class="logo-name">sriram.m</span>
           <span class="logo-divider">/</span>
@@ -187,14 +187,14 @@
             </div>
 
             <div class="hero-headline-group">
-              <p class="hero-kicker" data-decode>SRIRAM MANIKANTH · BANGALORE, IN · 5.5+ YEARS</p>
+              <p class="hero-kicker" id="hero-kicker-text" data-decode>SRIRAM MANIKANTH · BANGALORE, IN · 6.3+ YEARS</p>
               <h1 class="hero-display">
                 I turn ops chaos into <em class="hero-serif-accent">self-service.</em>
               </h1>
               <p class="hero-sublead">
                 Platform Engineer &amp; SRE architecting
-                <button type="button" class="inline-chip" data-launch-lab-product="slackops">RelayOps</button>,
-                <button type="button" class="inline-chip" data-launch-lab-product="sreagent">Aether AI</button>,
+                <span class="inline-tag">RelayOps</span>,
+                <span class="inline-tag">Aether AI</span>,
                 <span class="inline-tag">Temporal</span> &amp;
                 <span class="inline-tag">Kubernetes</span>
                 systems that replace ticket queues with governed, auditable automation.
@@ -236,7 +236,7 @@
               <a
                 href="/resume.pdf?v=2"
                 download="Sriram-Manikanth-Resume.pdf"
-                class="btn btn-ghost btn-lg"
+                class="btn btn-secondary btn-lg"
                 id="recruiter-pdf-btn"
                 data-resume-pdf
               >
@@ -261,8 +261,6 @@
             </div>
           </div>
         </div>
-
-        <p class="hero-canvas-hint" aria-hidden="true">Sweep across to stretch elastic mesh · Click to send ripple shockwave</p>
       </div>
 
       <!-- KPI Bento Strip + Live Telemetry + Depth Mode Switch -->
@@ -316,8 +314,8 @@
             <span class="bp-index">[ SUMMARY ]</span>
             <span class="brief-meta">Less toil, safer change, happier engineers</span>
           </div>
-          <p class="summary-paragraph">
-            Curious, hands-on engineer who enjoys solving messy operational problems and making complex systems easier for people to run. I bring a calm, structured approach to incidents and change, communicate clearly with technical and non-technical stakeholders, and care about building trust through reliability and follow-through. Over 5.5 years I have grown from implementing automation to designing platforms that scale with the business, always learning and improving how teams ship and operate software safely.
+          <p class="summary-paragraph" id="summary-paragraph-text">
+            Curious, hands-on engineer who enjoys solving messy operational problems and making complex systems easier for people to run. I bring a calm, structured approach to incidents and change, communicate clearly with technical and non-technical stakeholders, and care about building trust through reliability and follow-through. Over 6.3 years I have grown from implementing automation to designing platforms that scale with the business, always learning and improving how teams ship and operate software safely.
           </p>
         </div>
 
@@ -512,53 +510,75 @@
       <section class="panel lab-panel" id="interactive-lab" aria-label="Interactive DevOps Lab">
         <!-- Promotional Card (Shown in Standard Page View) -->
         <div class="lab-promo-container">
-          <div class="lab-promo-content">
-            <div class="lab-promo-badge">
-              <span class="lab-status-dot pulse-green"></span>
-              <span>Interactive Production Suite · v2.4</span>
+          <div class="lab-promo-grid">
+            <div class="lab-promo-content">
+              <div class="lab-promo-badge">
+                <span class="lab-status-dot pulse-green"></span>
+                <span>Interactive Production Suite · v2.4</span>
+              </div>
+              <h3 class="lab-promo-title">Launch the full 4-system interactive Ops Lab</h3>
+              <p class="lab-promo-desc">
+                Step inside full-screen interactive replicas of RelayOps, Aether AI, AegisFlow, and Sentinel — run Slack slash commands, compile YAML agents, approve CAB tickets, and watch alerts self-remediate.
+              </p>
+              <div class="launch-playground-actions">
+                <button
+                  class="btn btn-primary launch-playground-btn"
+                  id="launch-playground-btn"
+                  type="button"
+                >
+                  <i data-lucide="maximize-2"></i> Launch Fullscreen Ops Lab
+                </button>
+              </div>
             </div>
-            <h3 class="lab-promo-title">Launch the full 4-system interactive Ops Lab</h3>
-            <p class="lab-promo-desc">
-              Step inside full-screen interactive replicas of RelayOps, Aether AI, AegisFlow, and Sentinel — run Slack slash commands, compile YAML agents, approve CAB tickets, and watch alerts self-remediate.
-            </p>
-            <div class="launch-playground-actions">
-              <button
-                class="btn btn-primary launch-playground-btn"
-                id="launch-playground-btn"
-                type="button"
-              >
-                <i data-lucide="maximize-2"></i> Launch Fullscreen Ops Lab
+
+            <div class="lab-promo-rack" aria-label="Quick launch interactive replicas">
+              <button type="button" class="lab-rack-item" data-launch-lab-product="slackops">
+                <span class="lab-rack-index">01</span>
+                <span class="lab-rack-icon" data-brand-icon="slack"></span>
+                <span class="lab-rack-meta">
+                  <strong>RelayOps ChatOps</strong>
+                  <small>/ops · Temporal · RBAC</small>
+                </span>
+                <span class="lab-rack-status">LIVE</span>
+              </button>
+              <button type="button" class="lab-rack-item" data-launch-lab-product="sreagent">
+                <span class="lab-rack-index">02</span>
+                <span class="lab-rack-icon" data-brand-icon="llm"></span>
+                <span class="lab-rack-meta">
+                  <strong>Aether AI Agents</strong>
+                  <small>YAML → Workers</small>
+                </span>
+                <span class="lab-rack-status">LIVE</span>
+              </button>
+              <button type="button" class="lab-rack-item" data-launch-lab-product="govportal">
+                <span class="lab-rack-index">03</span>
+                <span class="lab-rack-icon" data-brand-icon="jira"></span>
+                <span class="lab-rack-meta">
+                  <strong>AegisFlow CAB</strong>
+                  <small>JIRA · GitOps Gate</small>
+                </span>
+                <span class="lab-rack-status">LIVE</span>
+              </button>
+              <button type="button" class="lab-rack-item" data-launch-lab-product="rcagen">
+                <span class="lab-rack-index">04</span>
+                <span class="lab-rack-icon" data-brand-icon="sentinel"></span>
+                <span class="lab-rack-meta">
+                  <strong>Sentinel SRE</strong>
+                  <small>Auto-Remediation</small>
+                </span>
+                <span class="lab-rack-status">LIVE</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Console Header Bar -->
-        <div class="lab-header-bar">
-          <div class="lab-title-group">
-            <span class="lab-status-dot pulse-green"></span>
-            <span class="lab-header-title">My Production Ops Portfolio</span>
-            <span class="lab-header-version">v2.4-stable</span>
-            <div class="lab-connections">
-              <span class="connection-badge"><i data-lucide="server"></i> k8s-active</span>
-              <span class="connection-badge"><i data-lucide="clock"></i> temporal-connected</span>
-              <span class="connection-badge"><i data-lucide="cpu"></i> gpt5-linked</span>
-            </div>
-          </div>
-          <div class="lab-header-actions">
-            <button class="lab-action-btn" id="lab-fullscreen-btn" title="Toggle Immersive Fullscreen">
-              <i data-lucide="maximize-2"></i> <span>Fullscreen Mode</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Persistent Simulation Info Banner -->
-        <div class="sim-banner">
-          <i data-lucide="info"></i>
-          <span>Interactive replicas of production systems I built. No live cloud infrastructure is connected.</span>
-        </div>
-
         <div id="lab-guided-tour" class="lab-guided-tour hidden" role="dialog" aria-modal="true" aria-labelledby="lab-tour-title">
+          <div class="lab-tour-steps-bar" aria-hidden="true">
+            <span class="lab-tour-seg is-done" data-tour-seg="0"></span>
+            <span class="lab-tour-seg" data-tour-seg="1"></span>
+            <span class="lab-tour-seg" data-tour-seg="2"></span>
+            <span class="lab-tour-seg" data-tour-seg="3"></span>
+          </div>
           <div class="lab-guided-tour-card">
             <span class="lab-guided-tour-step" id="lab-tour-step-label">Step 1 of 4</span>
             <h3 id="lab-tour-title" class="lab-guided-tour-title">Welcome</h3>
@@ -571,7 +591,7 @@
         </div>
 
         <div id="lab-tour-end-cta" class="lab-tour-end-cta hidden" role="region" aria-label="Contact call to action">
-          <p><strong>Want this for your org?</strong> I build platforms teams actually adopt.</p>
+          <p style="margin:0;font-size:0.8rem;"><strong>Want this for your org?</strong> I build platforms teams actually adopt.</p>
           <a href="https://calendar.app.google/oPzuDjhD7CMZMLum8" class="btn btn-book-call btn-sm" target="_blank" rel="noopener noreferrer">
             <i data-lucide="video" class="book-call-icon" aria-hidden="true"></i> Book a call
           </a>
@@ -580,1185 +600,7 @@
           </a>
         </div>
 
-        <div class="lab-layout">
-          <!-- Left Inner Sidebar Navigation of the Lab -->
-          <aside class="lab-sidebar">
-            <div class="lab-sidebar-title">OPS AUTOMATION SUITE</div>
-            <nav class="lab-nav" role="tablist">
-              <button class="lab-nav-item active" data-product="overview" role="tab" aria-selected="true">
-                <i data-lucide="layout-dashboard"></i> Overview
-              </button>
-              <button class="lab-nav-item" data-product="slackops" role="tab" aria-selected="false">
-                <i data-lucide="bot"></i> RelayOps Bot
-              </button>
-              <button class="lab-nav-item" data-product="sreagent" role="tab" aria-selected="false">
-                <i data-lucide="sparkles"></i> Aether AI
-              </button>
-              <button class="lab-nav-item" data-product="govportal" role="tab" aria-selected="false">
-                <i data-lucide="shield-check"></i> AegisFlow
-              </button>
-              <button class="lab-nav-item" data-product="rcagen" role="tab" aria-selected="false">
-                <i data-lucide="bell-ring"></i> Sentinel
-              </button>
-            </nav>
-            <div class="demo-badge-container">
-              <span class="demo-badge">Demo Mode Active</span>
-            </div>
-          </aside>
-
-          <!-- Right Inner Content Area of the Lab -->
-          <div class="lab-main">
-            
-            <!-- PANE 0: Home / Overview -->
-            <div class="lab-pane active" id="pane-overview">
-              <header class="overview-hero">
-                <div class="overview-hero-row">
-                  <span class="overview-eyebrow">
-                    <span class="lab-status-dot pulse-green"></span>
-                    Live portfolio demos
-                  </span>
-                  <div class="overview-meta-chips">
-                    <span class="overview-chip">4 production systems</span>
-                    <span class="overview-chip">Enterprise scale</span>
-                  </div>
-                </div>
-                <h2 class="overview-title">CoreMesh Ops Automation Suite</h2>
-                <p class="overview-subtitle">Four products I shipped: RelayOps and Aether AI for intake, AegisFlow for governed execution, and Sentinel for automated alert response, all on Temporal, RBAC, and a complete audit trail.</p>
-              </header>
-
-              <div class="overview-grid overview-grid--showcase">
-                <article class="overview-card showcase-card" data-card-product="slackops">
-                  <div class="showcase-card-meta">
-                    <span class="showcase-card-phase">02 · ChatOps</span>
-                    <span class="showcase-card-impact">Self-service in seconds</span>
-                  </div>
-                  <div class="showcase-card-header">
-                    <div class="showcase-card-icon"><i data-lucide="bot"></i></div>
-                    <h3>RelayOps</h3>
-                  </div>
-                  <p class="showcase-card-desc">Slack-native runbooks for DB access, job termination, feature toggles, and on-call with live RBAC and Temporal-backed execution.</p>
-                  <div class="showcase-card-tags">
-                    <span>Temporal</span><span>ChatOps</span><span>RBAC</span>
-                  </div>
-                  <span class="showcase-card-cta">Open demo <i data-lucide="arrow-right"></i></span>
-                </article>
-
-                <article class="overview-card showcase-card" data-card-product="sreagent">
-                  <div class="showcase-card-meta">
-                    <span class="showcase-card-phase">02 · ChatOps</span>
-                    <span class="showcase-card-impact">Natural-language infra ops</span>
-                  </div>
-                  <div class="showcase-card-header">
-                    <div class="showcase-card-icon"><i data-lucide="sparkles"></i></div>
-                    <h3>Aether AI</h3>
-                  </div>
-                  <p class="showcase-card-desc">YAML-defined agents compiled into Temporal workers. Engineers ask in plain English; the LLM generates safe queries with capability-level RBAC.</p>
-                  <div class="showcase-card-tags">
-                    <span>Azure OpenAI</span><span>Kubernetes</span><span>GitOps</span>
-                  </div>
-                  <span class="showcase-card-cta">Open demo <i data-lucide="arrow-right"></i></span>
-                </article>
-
-                <article class="overview-card showcase-card" data-card-product="govportal">
-                  <div class="showcase-card-meta">
-                    <span class="showcase-card-phase">03 · Govern</span>
-                    <span class="showcase-card-impact">JIRA + CAB wired to GitOps</span>
-                  </div>
-                  <div class="showcase-card-header">
-                    <div class="showcase-card-icon"><i data-lucide="shield-check"></i></div>
-                    <h3>AegisFlow</h3>
-                  </div>
-                  <p class="showcase-card-desc">Change requests flow through JIRA and CAB approval before any production mutation. Approvals gate Temporal workflows and deployment pipelines.</p>
-                  <div class="showcase-card-tags">
-                    <span>JIRA</span><span>GitOps</span><span>CAB</span>
-                  </div>
-                  <span class="showcase-card-cta">Open demo <i data-lucide="arrow-right"></i></span>
-                </article>
-
-                <article class="overview-card showcase-card" data-card-product="rcagen">
-                  <div class="showcase-card-meta">
-                    <span class="showcase-card-phase">05 · Respond</span>
-                    <span class="showcase-card-impact">On-call relief in seconds</span>
-                  </div>
-                  <div class="showcase-card-header">
-                    <div class="showcase-card-icon"><i data-lucide="bell-ring"></i></div>
-                    <h3>Sentinel</h3>
-                  </div>
-                  <p class="showcase-card-desc">Matches each on-call alert to a runbook, validates live context, executes remediation through AegisFlow, and only pages a human when validation fails.</p>
-                  <div class="showcase-card-tags">
-                    <span>Alerting</span><span>Runbooks</span><span>AegisFlow</span>
-                  </div>
-                  <span class="showcase-card-cta">Open demo <i data-lucide="arrow-right"></i></span>
-                </article>
-              </div>
-
-              <footer class="overview-foundation">
-                <span class="overview-foundation-label">Shared foundation</span>
-                <div class="overview-foundation-chips">
-                  <span class="foundation-badge"><i data-lucide="slack"></i> Slack-native</span>
-                  <span class="foundation-badge"><i data-lucide="git-branch"></i> Temporal</span>
-                  <span class="foundation-badge"><i data-lucide="database"></i> MongoDB audits</span>
-                  <span class="foundation-badge"><i data-lucide="cpu"></i> Azure OpenAI</span>
-                  <span class="foundation-badge"><i data-lucide="file-text"></i> JIRA</span>
-                  <span class="foundation-badge"><i data-lucide="lock"></i> RBAC</span>
-                  <span class="foundation-badge"><i data-lucide="check-circle"></i> Full audit trail</span>
-                </div>
-              </footer>
-            </div>
-
-            <!-- PANE 1: RelayOps Bot -->
-            <div class="lab-pane" id="pane-slackops">
-              <div class="product-header">
-                <div class="product-header-info">
-                  <h2>RelayOps Bot</h2>
-                  <span class="product-badge-accent">Secure Self-Service</span>
-                </div>
-                <div class="product-tabs" role="tablist">
-                  <button class="product-tab-btn" data-subtab="overview">Overview</button>
-                  <button class="product-tab-btn product-tab-btn--demo active" data-subtab="try-live"><i data-lucide="play"></i> Try it live</button>
-                </div>
-              </div>
-
-              <!-- Sub-tab contents -->
-              <div class="product-subpane" data-subpane-id="overview">
-                <div class="product-hero-desc">
-                  <h3>What it is / Why it matters</h3>
-                  <p>A Slack bot that lets engineers and support staff safely run production operations on the CoreMesh platform: provision database users, kill stuck jobs, toggle features, and triage incidents, all from Slack with role-based access and a full audit trail. No direct production access required.</p>
-                </div>
-                <div class="business-impact-strip">
-                  <div class="impact-title">BUSINESS IMPACT</div>
-                  <div class="impact-metrics">
-                    <div class="impact-metric"><i data-lucide="clock"></i> Self-service in seconds, not tickets</div>
-                    <div class="impact-metric"><i data-lucide="shield"></i> Default-deny RBAC checks</div>
-                    <div class="impact-metric"><i data-lucide="eye"></i> Every action fully audited</div>
-                    <div class="impact-metric"><i data-lucide="lock"></i> Zero direct prod terminal access</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="product-subpane active" data-subpane-id="try-live">
-                <div class="console-playground-container">
-                  <!-- Console Sidebar -->
-                  <div class="console-sidebar">
-                    <div class="console-sidebar-title">RelayOps Console</div>
-                    <div class="console-nav">
-                      <button class="console-nav-btn active" data-slack-tab="slackops-dash">
-                        <i data-lucide="layout-dashboard"></i> Dashboard
-                      </button>
-                      <button class="console-nav-btn" data-slack-tab="slackops-services">
-                        <i data-lucide="terminal"></i> Runbook Actions
-                      </button>
-                      <button class="console-nav-btn" data-slack-tab="slackops-workflows">
-                        <i data-lucide="history"></i> Execution History
-                      </button>
-                    </div>
-                  </div>
-                  
-                  <!-- Console Main Area -->
-                  <div class="console-main">
-                    <header class="console-header">
-                      <div class="console-header-left">
-                        <div class="console-header-title">
-                          <i data-lucide="bot"></i>
-                          <span>RelayOps Automation Center</span>
-                        </div>
-                        <div class="console-greeting">
-                          <span>Good evening, <strong>Alex Rivera</strong></span>
-                          <span class="console-greeting-dot">·</span>
-                          <span class="console-greeting-badge">Admin</span>
-                          <span class="console-greeting-dot">·</span>
-                          <span id="nextops-demo-date" class="console-greeting-date"></span>
-                        </div>
-                      </div>
-                      <div class="console-header-meta">Role: Operator Admin · Workspace: demo-ops</div>
-                    </header>
-                    
-                    <div class="console-content">
-                      <!-- Dashboard Pane -->
-                      <div class="slack-content-pane active" id="slack-tab-slackops-dash">
-                        <!-- Stat Cards -->
-                        <div class="console-stat-row">
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">Active Users</span>
-                            <span class="console-stat-val">16 Users</span>
-                          </div>
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">Security Groups</span>
-                            <span class="console-stat-val">3 Groups</span>
-                          </div>
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">Registered Services</span>
-                            <span class="console-stat-val">24 Services</span>
-                          </div>
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">Temp Access Grants</span>
-                            <span class="console-stat-val">2 Active</span>
-                          </div>
-                        </div>
-
-                        <!-- Health, on-call, and status (single compact row) -->
-                        <div class="console-banner-strip console-banner-combined">
-                          <div class="console-banner-item"><span class="health-dot health-green"></span> DB operational</div>
-                          <div class="console-banner-item"><span class="health-dot health-green"></span> Temporal connected</div>
-                          <div class="console-banner-item"><span class="health-dot health-amber"></span> 3 pending</div>
-                          <span class="console-banner-divider"></span>
-                          <div class="console-banner-item">
-                            <i data-lucide="users"></i>
-                            <span>On call: US-West · 4 engineers</span>
-                          </div>
-                        </div>
-
-                        <div class="console-dashboard-split">
-                          <div class="console-dashboard-actions">
-                            <div class="console-actions-section">
-                              <div class="console-section-title">Quick Actions</div>
-                              <div class="console-btn-row console-btn-row-stack">
-                                <button class="console-btn-action" data-action-trigger="create-mongo-user"><i data-lucide="key"></i> Create Mongo User</button>
-                                <button class="console-btn-action" data-action-trigger="terminate-job"><i data-lucide="octagon"></i> Terminate Stuck Job</button>
-                                <button class="console-btn-action primary-btn" id="slackops-ops-req-btn"><i data-lucide="plus"></i> Ops Request</button>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="console-live-feed-wrap">
-                            <div class="console-section-title">Live execution feed</div>
-                            <div class="console-live-feed" id="slackops-live-feed">
-                              <div class="console-feed-placeholder">
-                                <i data-lucide="terminal"></i>
-                                <p>Run a quick action to see a simulated workflow card with validation steps, progress, and audit confirmation.</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Services Pane -->
-                      <div class="slack-content-pane" id="slack-tab-slackops-services">
-                        <div class="console-section-title">Provisioning & Diagnostics Catalog</div>
-                        <div class="console-services-grid">
-                          <button class="console-service-btn" data-action-trigger="create-mongo-user">
-                            <i data-lucide="key"></i>
-                            <span>Create Mongo User</span>
-                          </button>
-                          <button class="console-service-btn" data-action-trigger="terminate-job">
-                            <i data-lucide="octagon"></i>
-                            <span>Terminate Job</span>
-                          </button>
-                          <button class="console-service-btn" data-action-trigger="feature-toggle-btn">
-                            <i data-lucide="git-branch"></i>
-                            <span>Feature Toggle</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-rca-trigger">
-                            <i data-lucide="search"></i>
-                            <span>Sentinel Alerts</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-ssl-trigger">
-                            <i data-lucide="shield-check"></i>
-                            <span>SSL Check</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-infra-trigger">
-                            <i data-lucide="server"></i>
-                            <span>Infrastructure Status</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-running-trigger">
-                            <i data-lucide="list"></i>
-                            <span>Get Running Jobs</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-ebf-trigger">
-                            <i data-lucide="rocket"></i>
-                            <span>Auto EBF</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-threaddump-trigger">
-                            <i data-lucide="cpu"></i>
-                            <span>Take Thread Dump</span>
-                          </button>
-                          <button class="console-service-btn" id="slackops-dblock-trigger">
-                            <i data-lucide="unlock"></i>
-                            <span>Release DB Lock</span>
-                          </button>
-                        </div>
-                      </div>
-
-                      <!-- Workflows Pane -->
-                      <div class="slack-content-pane" id="slack-tab-slackops-workflows">
-                        <div class="console-section-title">Audit History Log</div>
-                        <div class="console-table-wrapper">
-                          <table class="console-table">
-                            <thead>
-                              <tr>
-                                <th>Workflow ID</th>
-                                <th>Type</th>
-                                <th>Status</th>
-                                <th>Duration</th>
-                                <th>Operator</th>
-                                <th>Time</th>
-                              </tr>
-                            </thead>
-                            <tbody id="slackops-workflow-history-rows">
-                              <tr>
-                                <td>wf-8812</td>
-                                <td>Take Thread Dump</td>
-                                <td><span class="status-badge complete">Complete</span></td>
-                                <td>3.4s</td>
-                                <td>Priya Nair</td>
-                                <td>4 hrs ago</td>
-                              </tr>
-                              <tr>
-                                <td>wf-8794</td>
-                                <td>Release DB Lock</td>
-                                <td><span class="status-badge complete">Complete</span></td>
-                                <td>1.8s</td>
-                                <td>Sam Chen</td>
-                                <td>1 day ago</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-                <!-- NextOps Modals (Dynamically Loaded Over Shell) -->
-                <!-- Modal 1: Create Mongo User -->
-                <div class="slack-modal-overlay hidden" id="modal-create-mongo-user">
-                  <div class="slack-modal">
-                    <header class="slack-modal-header">
-                      <h3>Create Mongo User</h3>
-                      <button class="slack-modal-close" data-close-modal="create-mongo-user"><i data-lucide="x"></i></button>
-                    </header>
-                    <div class="slack-modal-body">
-                      <div class="slack-form-group">
-                        <label>Target Pod</label>
-                        <select id="form-mongo-pod" class="slack-input">
-                          <option>coremesh-prod-use2</option>
-                          <option>coremesh-prod-apse1</option>
-                          <option>coremesh-stg-pod1</option>
-                        </select>
-                      </div>
-                      <div class="slack-form-group">
-                        <label>Jira Ticket ID</label>
-                        <input type="text" id="form-mongo-jira" class="slack-input" value="CHG-12345">
-                      </div>
-                      <div class="slack-form-group">
-                        <label>Org ID</label>
-                        <input type="text" id="form-mongo-org" class="slack-input" value="org-acme-8842">
-                      </div>
-                      <div class="slack-form-row">
-                        <div class="slack-form-group half-width">
-                          <label>Validity (Hours)</label>
-                          <input type="number" id="form-mongo-hours" class="slack-input" value="6" min="1" max="24">
-                        </div>
-                        <div class="slack-form-group half-width">
-                          <label>User Type</label>
-                          <select id="form-mongo-type" class="slack-input">
-                            <option>Read Only</option>
-                            <option>Read Write</option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
-                    <footer class="slack-modal-footer">
-                      <button class="slack-btn-modal-cancel" data-close-modal="create-mongo-user">Cancel</button>
-                      <button class="slack-btn-modal-action" id="submit-create-mongo-user">Create</button>
-                    </footer>
-                  </div>
-                </div>
-
-                <!-- Modal 2: Terminate Stuck Job -->
-                <div class="slack-modal-overlay hidden" id="modal-terminate-job">
-                  <div class="slack-modal">
-                    <header class="slack-modal-header">
-                      <h3>Terminate Stuck Job</h3>
-                      <button class="slack-modal-close" data-close-modal="terminate-job"><i data-lucide="x"></i></button>
-                    </header>
-                    <div class="slack-modal-body">
-                      <div class="slack-form-group">
-                        <label>Target Pod</label>
-                        <select id="form-term-pod" class="slack-input">
-                          <option>coremesh-prod-use2</option>
-                          <option>coremesh-prod-apse1</option>
-                        </select>
-                      </div>
-                      <div class="slack-form-group">
-                        <label>Org ID</label>
-                        <input type="text" id="form-term-org" class="slack-input" value="org-acme-8842">
-                      </div>
-                      <div class="slack-form-group">
-                        <label>Job Instance IDs</label>
-                        <input type="text" id="form-term-jobid" class="slack-input" value="job-idx-9923847">
-                      </div>
-                      <div class="slack-form-row">
-                        <div class="slack-form-group half-width">
-                          <label>Meta State</label>
-                          <input type="text" id="form-term-metastate" class="slack-input" value="FAILED" readonly>
-                        </div>
-                        <div class="slack-form-group half-width">
-                          <label>Support Case #</label>
-                          <input type="text" id="form-term-case" class="slack-input" value="CASE-92837">
-                        </div>
-                      </div>
-                    </div>
-                    <footer class="slack-modal-footer">
-                      <button class="slack-btn-modal-cancel" data-close-modal="terminate-job">Cancel</button>
-                      <button class="slack-btn-modal-action" id="submit-terminate-job" style="background-color: #dc2626;">Terminate</button>
-                    </footer>
-                  </div>
-                </div>
-
-                <!-- Modal 3: Ops Request (On-Call routing) -->
-                <div class="slack-modal-overlay hidden" id="modal-ops-request">
-                  <div class="slack-modal">
-                    <header class="slack-modal-header">
-                      <h3>Route Ops Request</h3>
-                      <button class="slack-modal-close" data-close-modal="ops-request"><i data-lucide="x"></i></button>
-                    </header>
-                    <div class="slack-modal-body">
-                      <div class="slack-form-group">
-                        <label>Jira Ticket Link / Reference</label>
-                        <input type="text" id="form-ops-jiralink" class="slack-input" value="https://jira.example.com/browse/CHG-44751">
-                      </div>
-                      <div class="slack-form-group">
-                        <label>Request Severity</label>
-                        <select id="form-ops-severity" class="slack-input">
-                          <option>Sev-3 (Standard Request)</option>
-                          <option>Sev-2 (Degraded Performance)</option>
-                          <option>Sev-1 (Outage Alert)</option>
-                        </select>
-                      </div>
-                      <div class="slack-form-group">
-                        <label>Target Service Component</label>
-                        <select id="form-ops-component" class="slack-input">
-                          <option>auth-service</option>
-                          <option>mongo-executor</option>
-                          <option>yaml-compiler</option>
-                        </select>
-                      </div>
-                    </div>
-                    <footer class="slack-modal-footer">
-                      <button class="slack-btn-modal-cancel" data-close-modal="ops-request">Cancel</button>
-                      <button class="slack-btn-modal-action" id="submit-ops-request">Assign to On-Call</button>
-                    </footer>
-                  </div>
-                </div>
-
-                <!-- AegisFlow Catalog Modal Overlay -->
-                <div class="slack-modal-overlay hidden" id="modal-govportal-catalog">
-                  <div class="slack-modal govportal-catalog-modal">
-                    <header class="slack-modal-header">
-                      <h3>AegisFlow Automated Workflow Catalog</h3>
-                      <button class="slack-modal-close" data-close-modal="govportal-catalog"><i data-lucide="x"></i></button>
-                    </header>
-                    
-                    <!-- Search bar -->
-                    <div class="catalog-search-wrapper" style="padding: var(--spacing-sm) var(--spacing-md); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: var(--spacing-sm); background-color: var(--bg-widget);">
-                      <i data-lucide="search" style="width: 16px; height: 16px; color: var(--text-tertiary);"></i>
-                      <input type="text" id="catalog-search-input" placeholder="Search 19 governance workflows..." style="background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 0.85rem; width: 100%;">
-                    </div>
-
-                    <div class="slack-modal-body catalog-modal-body">
-                      <div class="catalog-categories">
-                        <button class="catalog-cat-btn active" data-catalog-cat="all">All Operations</button>
-                        <button class="catalog-cat-btn" data-catalog-cat="db">Databases</button>
-                        <button class="catalog-cat-btn" data-catalog-cat="config">Config / Routing</button>
-                        <button class="catalog-cat-btn" data-catalog-cat="infra">Scaling / SRE</button>
-                      </div>
-                      <div class="catalog-list" id="govportal-catalog-list-items" style="max-height: 300px; overflow-y: auto;">
-                        <div class="catalog-item-card active" data-workflow-value="toggle" data-cat="config">
-                          <div class="catalog-item-icon" style="background-color: rgba(79, 70, 229, 0.1); color: #4f46e5;"><i data-lucide="git-branch"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Feature Toggle Configuration</span>
-                            <span class="catalog-item-desc">Safely adjust feature flags and configuration toggles across pods.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="executor" data-cat="db">
-                          <div class="catalog-item-icon" style="background-color: rgba(5, 150, 105, 0.1); color: #059669;"><i data-lucide="database"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Mongo Executor (Log Export)</span>
-                            <span class="catalog-item-desc">Securely extract and encrypt database logs using Fernet symmetric keys.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="db-lock-release" data-cat="db">
-                          <div class="catalog-item-icon" style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;"><i data-lucide="unlock"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">PostgreSQL Lock Release</span>
-                            <span class="catalog-item-desc">Detect blocking query transaction PIDs and safely terminate active locks.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="ingress-update" data-cat="config">
-                          <div class="catalog-item-icon" style="background-color: rgba(217, 119, 6, 0.1); color: #d97706;"><i data-lucide="shuffle"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Update Ingress Routing Rules</span>
-                            <span class="catalog-item-desc">Modify route targets and API gateway config bindings on ingress.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="jvm-heap-scale" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="activity"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Scale JVM Heap Multiplier</span>
-                            <span class="catalog-item-desc">Auto-calculate memory expansion constraints and adjust container limits.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="canary-allocation" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i data-lucide="trending-up"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Canary Workload Routing</span>
-                            <span class="catalog-item-desc">Provision canary deployments and direct 10% traffic to experimental pods.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="db-index-optimize" data-cat="db">
-                          <div class="catalog-item-icon" style="background-color: rgba(5, 150, 105, 0.1); color: #059669;"><i data-lucide="database"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Database Index Optimization</span>
-                            <span class="catalog-item-desc">Run governed index builds on large MongoDB or PostgreSQL collections.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="db-replica-sync" data-cat="db">
-                          <div class="catalog-item-icon" style="background-color: rgba(5, 150, 105, 0.1); color: #059669;"><i data-lucide="database"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Replication Cluster Sync</span>
-                            <span class="catalog-item-desc">Initiate manual sync checks across cross-region database replica nodes.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="db-schema-migrate" data-cat="db">
-                          <div class="catalog-item-icon" style="background-color: rgba(5, 150, 105, 0.1); color: #059669;"><i data-lucide="database"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Governed Schema Migration</span>
-                            <span class="catalog-item-desc">Apply audited schema migrations with automated rollback hooks.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="db-conn-pool" data-cat="db">
-                          <div class="catalog-item-icon" style="background-color: rgba(5, 150, 105, 0.1); color: #059669;"><i data-lucide="database"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Expand Connection Pool Size</span>
-                            <span class="catalog-item-desc">Safely resize PostgreSQL/HikariCP pool configurations.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="dns-switch" data-cat="config">
-                          <div class="catalog-item-icon" style="background-color: rgba(217, 119, 6, 0.1); color: #d97706;"><i data-lucide="shuffle"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Failover DNS Record Switch</span>
-                            <span class="catalog-item-desc">Re-route DNS records during failover or disaster recovery drills.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="ssl-renew" data-cat="config">
-                          <div class="catalog-item-icon" style="background-color: rgba(217, 119, 6, 0.1); color: #d97706;"><i data-lucide="key"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Rotate TLS Certificates</span>
-                            <span class="catalog-item-desc">Automated certificate rotation and target server reload sequences.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="ratelimit-set" data-cat="config">
-                          <div class="catalog-item-icon" style="background-color: rgba(217, 119, 6, 0.1); color: #d97706;"><i data-lucide="sliders"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Configure API Rate Limits</span>
-                            <span class="catalog-item-desc">Update API gateway rate limiting parameters dynamically.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="cors-update" data-cat="config">
-                          <div class="catalog-item-icon" style="background-color: rgba(217, 119, 6, 0.1); color: #d97706;"><i data-lucide="sliders"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Update CORS Policies</span>
-                            <span class="catalog-item-desc">Adjust server cross-origin resource sharing access configurations.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="pod-auto-restart" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="refresh-cw"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Ingress Pod Rolling Restart</span>
-                            <span class="catalog-item-desc">Safe, orchestrated rolling restart of frontend ingress proxy pods.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="hpa-threshold" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="activity"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Adjust HPA Scaling Limits</span>
-                            <span class="catalog-item-desc">Tune Kubernetes Horizontal Pod Autoscaler CPU/memory trigger metrics.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="ebf-deploy" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="rocket"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Auto EBF Deploy Sequence</span>
-                            <span class="catalog-item-desc">Deploy audited hotfix release containers via fast-track pipelines.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="thread-dump" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="activity"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Java Thread Dump Diagnostics</span>
-                            <span class="catalog-item-desc">Execute stack trace dumps across JVM container pools.</span>
-                          </div>
-                        </div>
-                        <div class="catalog-item-card" data-workflow-value="traffic-drain" data-cat="infra">
-                          <div class="catalog-item-icon" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="trash-2"></i></div>
-                          <div class="catalog-item-info">
-                            <span class="catalog-item-name">Target Node Traffic Drain</span>
-                            <span class="catalog-item-desc">Gracefully drain traffic from Kubernetes worker nodes before maintenance.</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <footer class="slack-modal-footer">
-                      <button class="slack-btn-modal-cancel" data-close-modal="govportal-catalog">Cancel</button>
-                      <button class="slack-btn-modal-action" id="govportal-select-catalog-btn" style="background-color: #059669;">Load Selected Workflow</button>
-                    </footer>
-                  </div>
-                </div>
-
-            </div>
-
-            <!-- PANE 2: Aether AI -->
-            <div class="lab-pane" id="pane-sreagent">
-              <div class="product-header">
-                <div class="product-header-info">
-                  <h2>Aether AI</h2>
-                  <span class="product-badge-accent">Autonomous agent</span>
-                </div>
-                <div class="product-tabs" role="tablist">
-                  <button class="product-tab-btn" data-subtab="overview">Overview</button>
-                  <button class="product-tab-btn product-tab-btn--demo active" data-subtab="try-live"><i data-lucide="play"></i> Try it live</button>
-                </div>
-              </div>
-
-              <!-- Sub-tab contents -->
-              <div class="product-subpane" data-subpane-id="overview">
-                <div class="product-hero-desc">
-                  <h3>What it is / Why it matters</h3>
-                  <p>An AI-powered "senior SRE" that lives in Slack. Talk to it in plain English about any infrastructure or incident problem and it investigates, reasons step-by-step, runs the right operations, and remembers everything, available 24/7. Powered by GPT-5.</p>
-                </div>
-                <div class="business-impact-strip">
-                  <div class="impact-title">BUSINESS IMPACT</div>
-                  <div class="impact-metrics">
-                    <div class="impact-metric"><i data-lucide="clock"></i> Replaces 24/7 manual toil</div>
-                    <div class="impact-metric"><i data-lucide="zap"></i> Investigates diagnoses in parallel</div>
-                    <div class="impact-metric"><i data-lucide="brain"></i> Learns from every incident history</div>
-                    <div class="impact-metric"><i data-lucide="shield-alert"></i> Mandatory human approvals for write operations</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="product-subpane active" data-subpane-id="try-live">
-                <div class="console-playground-container">
-                  <!-- Console Sidebar -->
-                  <div class="console-sidebar">
-                    <div class="console-sidebar-title">SRE Copilot Hub</div>
-                    <div class="console-nav">
-                      <button class="console-nav-btn active" data-slack-tab="sreagent-chat">
-                        <i data-lucide="message-square"></i> Chat Terminal
-                      </button>
-                      <button class="console-nav-btn" data-slack-tab="sreagent-dash">
-                        <i data-lucide="sliders"></i> Agent Parameters
-                      </button>
-                    </div>
-                  </div>
-                  
-                  <!-- Console Main Area -->
-                  <div class="console-main">
-                    <header class="console-header">
-                      <div class="console-header-title">
-                        <i data-lucide="sparkles"></i>
-                        <span>Aether AI Diagnostics Copilot</span>
-                      </div>
-                      <div class="console-header-meta">Status: Connected | Agent: Idle</div>
-                    </header>
-                    
-                    <div class="console-content">
-                      <!-- Chat Pane -->
-                      <div class="slack-content-pane active" id="slack-tab-sreagent-chat">
-                        <div class="console-chat-wrapper">
-                          <div class="console-chat-feed" id="sreagent-chat-feed">
-                            <!-- Welcome Message -->
-                            <div class="slack-msg-row system">
-                              <div class="slack-msg-avatar"><i data-lucide="sparkles"></i></div>
-                              <div class="slack-msg-body">
-                                <span class="slack-msg-sender">Aether AI</span>
-                                <span class="slack-msg-time">Just now</span>
-                                <p class="chat-p-text">Welcome to the Aether AI diagnostics terminal. I can check pod performance, query status, run safe operations, and recall past incident notes. What should we investigate?</p>
-                              </div>
-                            </div>
-                          </div>
-
-                          <!-- Suggestion Chips / Quick Actions -->
-                          <div class="quick-commands-row">
-                            <button class="quick-command-chip slack-chip" data-prompt-id="a">
-                              <i data-lucide="search"></i> pod2 is slow
-                            </button>
-                            <button class="quick-command-chip slack-chip" data-prompt-id="b">
-                              <i data-lucide="trash-2"></i> delete mongo user testuser on pod2
-                            </button>
-                            <button class="quick-command-chip slack-chip" data-prompt-id="c">
-                              <i data-lucide="history"></i> what did we discuss about pod2?
-                            </button>
-                            <button class="quick-command-chip slack-chip" data-prompt-id="d">
-                              <i data-lucide="shield-alert"></i> check SSL for acme.com and search JIRA
-                            </button>
-                          </div>
-
-                          <!-- Chat Composer -->
-                          <div class="console-chat-composer">
-                            <input type="text" id="sreagent-chat-input" class="console-chat-input" placeholder="Ask Aether AI something in plain English...">
-                            <button id="sreagent-chat-send" class="console-chat-send-btn"><i data-lucide="send"></i></button>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Parameters Pane -->
-                      <div class="slack-content-pane" id="slack-tab-sreagent-dash">
-                        <div class="console-section-title">Aether AI Diagnostics Parameters</div>
-                        <div class="console-stat-row">
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">AI Queries Sent</span>
-                            <span class="console-stat-val">1,248</span>
-                          </div>
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">Active Watchlists</span>
-                            <span class="console-stat-val">4 Pods</span>
-                          </div>
-                          <div class="console-stat-card">
-                            <span class="console-stat-label">Granted Scope</span>
-                            <span class="console-stat-val">18 SRE Agents</span>
-                          </div>
-                        </div>
-                        
-                        <div class="console-actions-section">
-                          <div class="console-section-title">Available Console CLI Commands</div>
-                          <div class="console-commands-list">
-                            <div class="console-cmd-row">
-                              <span class="console-cmd-name">/sreagent help</span>
-                              <span class="console-cmd-desc">List available agents, parameters, and command controls.</span>
-                            </div>
-                            <div class="console-cmd-row">
-                              <span class="console-cmd-name">/sreagent memory recall &lt;query&gt;</span>
-                              <span class="console-cmd-desc">Search past incident conversations and resolution details.</span>
-                            </div>
-                            <div class="console-cmd-row">
-                              <span class="console-cmd-name">/sreagent watch &lt;pod&gt;</span>
-                              <span class="console-cmd-desc">Configure monitoring alerts and notify channels on latency.</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-            </div>
-
-            </div>
-
-            <!-- PANE 3: AegisFlow -->
-            <div class="lab-pane" id="pane-govportal">
-              <div class="product-header">
-                <div class="product-header-info">
-                  <h2>AegisFlow</h2>
-                  <span class="product-badge-accent">Governed Self-Service</span>
-                </div>
-                <div class="product-tabs" role="tablist">
-                  <button class="product-tab-btn" data-subtab="overview">Overview</button>
-                  <button class="product-tab-btn product-tab-btn--demo active" data-subtab="try-live"><i data-lucide="play"></i> Try it live</button>
-                </div>
-              </div>
-
-              <!-- Sub-tab contents -->
-              <div class="product-subpane" data-subpane-id="overview">
-                <div class="product-hero-desc">
-                  <h3>What it is / Why it matters</h3>
-                  <p>The governed automation engine behind the scenes. Every operational action is validated, gets a JIRA change ticket, waits for the right approvals (Change Advisory Board), then executes against production and notifies everyone, fully audited every time.</p>
-                </div>
-                <div class="business-impact-strip">
-                  <div class="impact-title">BUSINESS IMPACT</div>
-                  <div class="impact-metrics">
-                    <div class="impact-metric"><i data-lucide="shield"></i> No direct production logins</div>
-                    <div class="impact-metric"><i data-lucide="check-square"></i> Mandatory Change Advisory Board (CAB) gate</div>
-                    <div class="impact-metric"><i data-lucide="clock"></i> Temporary, auto-expiring user parameters</div>
-                    <div class="impact-metric"><i data-lucide="file-text"></i> Complete Slack + JIRA + Email audit ledger</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="product-subpane active" data-subpane-id="try-live">
-                <div class="govportal-split-layout">
-                  <!-- Left side: Stepper progress -->
-                  <div class="govportal-stepper-panel">
-                    <div class="govportal-panel-title">AegisFlow Governance Stepper</div>
-                    
-                    <div class="govportal-stepper">
-                      <div class="govportal-step current" id="govportal-step-1">
-                        <div class="govportal-step-icon">1</div>
-                        <div class="govportal-step-content">
-                          <span class="govportal-step-title">Submit & Validate</span>
-                          <span class="govportal-step-status">Pending form inputs...</span>
-                        </div>
-                      </div>
-                      <div class="govportal-step" id="govportal-step-2">
-                        <div class="govportal-step-icon">2</div>
-                        <div class="govportal-step-content">
-                          <span class="govportal-step-title">Change request ticket</span>
-                          <span class="govportal-step-status">Not started</span>
-                        </div>
-                      </div>
-                      <div class="govportal-step" id="govportal-step-3">
-                        <div class="govportal-step-icon">3</div>
-                        <div class="govportal-step-content">
-                          <span class="govportal-step-title">CAB Notification</span>
-                          <span class="govportal-step-status">Not started</span>
-                        </div>
-                      </div>
-                      <div class="govportal-step" id="govportal-step-4">
-                        <div class="govportal-step-icon">4</div>
-                        <div class="govportal-step-content">
-                          <span class="govportal-step-title">Apply Change</span>
-                          <span class="govportal-step-status">Not started</span>
-                        </div>
-                      </div>
-                      <div class="govportal-step" id="govportal-step-5">
-                        <div class="govportal-step-icon">5</div>
-                        <div class="govportal-step-content">
-                          <span class="govportal-step-title">Deliverable & Notify</span>
-                          <span class="govportal-step-status">Not started</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Right side: Workspaces -->
-                  <div class="govportal-workspace-panel" id="govportal-workspace-container">
-                    
-                    <!-- View A: Input Form -->
-                    <div class="govportal-view active" id="govportal-view-form">
-                      <div class="govportal-panel-title">AegisFlow Governed Execution request</div>
-                      <div class="govportal-form">
-                        <div class="slack-form-group">
-                          <label>Workflow Catalog Item</label>
-                          <div class="govportal-catalog-selector-container">
-                            <input type="text" id="govportal-form-item-display" class="slack-input readonly-cursor" value="Feature Toggle (Add/Remove Config)" readonly>
-                            <input type="hidden" id="govportal-form-item" value="toggle">
-                            <button type="button" class="govportal-catalog-search-btn" id="govportal-open-catalog-btn"><i data-lucide="search"></i> Browse Catalog</button>
-                          </div>
-                        </div>
-                        <div class="slack-form-group">
-                          <label>Target Pod</label>
-                          <select id="govportal-form-pod" class="slack-input">
-                            <option>coremesh-prod-use2</option>
-                            <option>coremesh-stg-pod1</option>
-                          </select>
-                        </div>
-                        <div class="slack-form-group">
-                          <label>Target Org ID</label>
-                          <input type="text" id="govportal-form-org" class="slack-input" value="org-acme-8842">
-                        </div>
-                        <div id="govportal-toggle-fields">
-                          <div class="slack-form-group">
-                            <label>Toggle ID</label>
-                            <input type="text" id="govportal-form-toggleid" class="slack-input" value="CLDN-4821">
-                          </div>
-                          <div class="slack-form-row">
-                            <div class="slack-form-group half-width">
-                              <label>Action</label>
-                              <select id="govportal-form-action" class="slack-input">
-                                <option>Add</option>
-                                <option>Remove</option>
-                              </select>
-                            </div>
-                            <div class="slack-form-group half-width">
-                              <label>Value</label>
-                              <select id="govportal-form-value" class="slack-input">
-                                <option>True</option>
-                                <option>False</option>
-                              </select>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="slack-form-group">
-                          <label>PM Approval Ticket</label>
-                          <input type="text" id="govportal-form-pmticket" class="slack-input" value="CHG-50122">
-                        </div>
-                        <button class="slack-btn-modal-action w-full" id="govportal-form-submit" style="background-color: #059669;">Apply Governed Change</button>
-                      </div>
-                    </div>
-
-                    <!-- View B: JIRA Change Ticket Preview -->
-                    <div class="govportal-view" id="govportal-view-jira">
-                      <div class="fake-jira-panel">
-                        <div class="jira-header">
-                          <div class="jira-breadcrumbs">Projects / CoreMesh Change Advisory</div>
-                          <h3 id="govportal-jira-key">CHG-447561</h3>
-                        </div>
-                        <div class="jira-details-grid">
-                          <div class="jira-details-left">
-                            <div class="jira-detail-field">
-                              <span class="jira-field-label">Summary</span>
-                              <span class="jira-field-val" id="govportal-jira-summary">[CoreMesh-AF] Feature Toggle | Pod coremesh-prod-use2 | Org org-acme-8842</span>
-                            </div>
-                            <div class="jira-detail-field">
-                              <span class="jira-field-label">Description</span>
-                              <p class="jira-field-val-desc" id="govportal-jira-desc">Governed Feature Toggle execution triggered via AegisFlow. Verification required.</p>
-                            </div>
-                            <div class="jira-detail-field">
-                              <span class="jira-field-label">Labels</span>
-                              <div class="jira-tags-row">
-                                <span class="jira-tag">cloud-govportal</span>
-                                <span class="jira-tag">cloud-change-governance</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="jira-details-right">
-                            <div class="jira-sidebar-field">
-                              <span class="jira-field-label">Status</span>
-                              <span class="jira-status-badge yellow" id="govportal-jira-status">READY FOR CAB APPROVAL</span>
-                            </div>
-                            <div class="jira-sidebar-field">
-                              <span class="jira-field-label">Assignee</span>
-                              <span class="jira-field-val">CoreMesh Prod Ops</span>
-                            </div>
-                            <div class="jira-sidebar-field">
-                              <span class="jira-field-label">Reporter</span>
-                              <span class="jira-field-val">Alex Rivera</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- View C: Governed Approval Gate -->
-                    <div class="govportal-view" id="govportal-view-slack">
-                      <div class="slack-card">
-                        <div class="slack-card-header">
-                          <i data-lucide="shield-check" class="slack-card-icon" style="color: #059669;"></i>
-                          <span class="slack-card-title-text" id="govportal-slack-card-title">Feature Toggle Request</span>
-                          <span class="status-pill status-pending" id="govportal-slack-card-status">AWAITING APPROVAL</span>
-                        </div>
-                        <div class="slack-card-grid" id="govportal-slack-card-grid">
-                          <!-- Filled dynamically -->
-                        </div>
-                        <div class="slack-card-actions" id="govportal-slack-actions-row">
-                          <button class="slack-card-btn" id="govportal-slack-open-jira"><i data-lucide="file-text"></i> Open in JIRA</button>
-                          <button class="slack-card-btn success-btn" id="govportal-slack-approve-btn"><i data-lucide="check"></i> Approve Change</button>
-                          <button class="slack-card-btn danger-btn" id="govportal-slack-reject-btn"><i data-lucide="x"></i> Reject</button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- View D: FakeEmail deliverable -->
-                    <div class="govportal-view" id="govportal-view-email">
-                      <div class="fake-email-panel">
-                        <div class="email-header">
-                          <div class="email-row">
-                            <span class="email-label">From:</span>
-                            <span class="email-val">AegisFlow Governance Engine &lt;aegisflow-notify@example.com&gt;</span>
-                          </div>
-                          <div class="email-row">
-                            <span class="email-label">To:</span>
-                            <span class="email-val">Alex Rivera &lt;alex.rivera@example.com&gt;</span>
-                          </div>
-                          <div class="email-row">
-                            <span class="email-label">Subject:</span>
-                            <span class="email-val" id="govportal-email-subject">Completed: governed workflow wf-8842 Mongo logs export</span>
-                          </div>
-                        </div>
-                        <div class="email-body">
-                          <div class="email-card-branding">
-                            <i data-lucide="shield-check" class="email-branding-icon"></i>
-                            <h4>AegisFlow Self-Service Portal</h4>
-                          </div>
-                          <p>The requested workflow has been approved and executed successfully. Output files have been compiled and encrypted using standard Fernet symmetric keys. Access credentials will expire in 6 hours.</p>
-                          
-                          <div class="email-metrics-box">
-                            <div class="email-metric-row">
-                              <span class="email-metric-label">Encrypted Log File:</span>
-                              <a href="#" class="email-link">Click here to access OneDrive folder</a>
-                            </div>
-                            <div class="email-metric-row">
-                              <span class="email-metric-label">Fernet Decryption Key:</span>
-                              <code class="email-key-box" id="govportal-fernet-key-display">gAAAAABmX_k9R...</code>
-                              <button class="email-copy-btn" id="govportal-key-reveal-btn">Reveal Key</button>
-                            </div>
-                            <div class="email-metric-row">
-                              <span class="email-metric-label">Total File Size:</span>
-                              <span>14.2 MB</span>
-                            </div>
-                          </div>
-
-                          <div class="email-instructions-box">
-                            <h5>Decryption Instructions</h5>
-                            <p>To extract the contents locally on a terminal with python installed, run the following decryption parameters:</p>
-                            <code>python decrypt.py logs.enc &lt;fernet_key&gt;</code>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- PANE 4: Sentinel -->
-            <div class="lab-pane" id="pane-rcagen">
-              <div class="product-header">
-                <div class="product-header-info">
-                  <h2>Sentinel</h2>
-                  <span class="product-badge-accent">On-Call Alert Automation</span>
-                </div>
-                <div class="product-tabs" role="tablist">
-                  <button class="product-tab-btn" data-subtab="overview">Overview</button>
-                  <button class="product-tab-btn product-tab-btn--demo active" data-subtab="try-live"><i data-lucide="play"></i> Try it live</button>
-                </div>
-              </div>
-
-              <div class="product-subpane" data-subpane-id="overview">
-                <div class="product-hero-desc">
-                  <h3>What it is / Why it matters</h3>
-                  <p>Sentinel watches incoming on-call alerts and acts on them automatically. For each alert type you configure a validation checklist and an approved remediation action. When an alert fires, Sentinel validates the signal against live context, runs the action through the governed AegisFlow engine if checks pass, and only escalates to a human when validation fails, removing pager fatigue for known failure patterns.</p>
-                </div>
-                <div class="business-impact-strip">
-                  <div class="impact-title">BUSINESS IMPACT</div>
-                  <div class="impact-metrics">
-                    <div class="impact-metric"><i data-lucide="zap"></i> Automated response in seconds, not minutes</div>
-                    <div class="impact-metric"><i data-lucide="moon"></i> Reduces on-call toil for repeat alerts</div>
-                    <div class="impact-metric"><i data-lucide="shield-check"></i> Validation gate before any production change</div>
-                    <div class="impact-metric"><i data-lucide="clipboard-list"></i> Every auto-action fully audited</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="product-subpane active" data-subpane-id="try-live">
-                <div class="rcagen-tabs-bar">
-                  <button class="rcagen-tab-btn active" data-rcagen-tab="alert-feed">Live Alert Feed</button>
-                  <button class="rcagen-tab-btn" data-rcagen-tab="action-log">Action Log</button>
-                  <button class="rcagen-tab-btn" data-rcagen-tab="runbook-config">Runbook Rules</button>
-                </div>
-
-                <div class="rcagen-content-pane active" id="rcagen-tab-alert-feed">
-                  <p class="sandbox-intro">Simulated alert queue. Click <strong>Process</strong> to watch Sentinel validate an alert and execute the configured action without paging on-call.</p>
-                  <div class="slack-table-wrapper">
-                    <table class="slack-table opssage-alert-table">
-                      <thead>
-                        <tr>
-                          <th>Alert</th>
-                          <th>Severity</th>
-                          <th>Pod</th>
-                          <th>Runbook</th>
-                          <th>Status</th>
-                          <th></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr data-opssage-alert="heap">
-                          <td>JVM heap utilization above 90%</td>
-                          <td><span class="status-badge warning">High</span></td>
-                          <td><span class="foundation-badge m-0">coremesh-prod-use2</span></td>
-                          <td class="font-mono text-xs">heap-scale-v2</td>
-                          <td><span class="status-pill status-pending" id="opssage-status-heap">Waiting</span></td>
-                          <td><button type="button" class="btn btn-primary btn-slim opssage-process-btn" data-opssage-id="heap">Process</button></td>
-                        </tr>
-                        <tr data-opssage-alert="latency">
-                          <td>API latency p99 &gt; 2500ms on profiling endpoints</td>
-                          <td><span class="status-badge warning">High</span></td>
-                          <td><span class="foundation-badge m-0">coremesh-prod-use2</span></td>
-                          <td class="font-mono text-xs">conn-pool-scale</td>
-                          <td><span class="status-pill status-pending" id="opssage-status-latency">Waiting</span></td>
-                          <td><button type="button" class="btn btn-primary btn-slim opssage-process-btn" data-opssage-id="latency">Process</button></td>
-                        </tr>
-                        <tr data-opssage-alert="disk">
-                          <td>Disk usage &gt; 85% on worker node pool</td>
-                          <td><span class="status-badge info">Medium</span></td>
-                          <td><span class="foundation-badge m-0">coremesh-prod-apse1</span></td>
-                          <td class="font-mono text-xs">log-rotate-sweep</td>
-                          <td><span class="status-pill status-pending" id="opssage-status-disk">Waiting</span></td>
-                          <td><button type="button" class="btn btn-primary btn-slim opssage-process-btn" data-opssage-id="disk">Process</button></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="opssage-progress-panel hidden" id="opssage-progress-panel">
-                    <div class="slack-card border-l-amber my-2" id="opssage-progress-card">
-                      <div class="slack-card-header">
-                        <span class="slack-card-title-text" id="opssage-progress-title">Sentinel processing alert</span>
-                        <span class="status-pill status-pending" id="opssage-progress-status">VALIDATING</span>
-                      </div>
-                      <div class="slack-card-body">
-                        <div class="opssage-checklist" id="opssage-checklist"></div>
-                        <div class="console-progress-bar-wrap mt-3">
-                          <div class="console-progress-bar" id="opssage-progress-bar" style="width: 0%;"></div>
-                        </div>
-                        <p class="font-mono text-xs text-zinc-400 mt-2" id="opssage-progress-log">Starting validation pipeline...</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="rcagen-content-pane" id="rcagen-tab-action-log">
-                  <p class="sandbox-intro">Recent automated remediations executed by Sentinel (simulated audit trail).</p>
-                  <div class="slack-table-wrapper">
-                    <table class="slack-table">
-                      <thead>
-                        <tr>
-                          <th>Time</th>
-                          <th>Alert</th>
-                          <th>Action</th>
-                          <th>Pod</th>
-                          <th>Result</th>
-                          <th>On-call paged?</th>
-                        </tr>
-                      </thead>
-                      <tbody id="opssage-action-log-body">
-                        <tr>
-                          <td class="font-mono text-xs">06:42 UTC</td>
-                          <td>Stale deployment lock on org org-acme-8842</td>
-                          <td class="font-mono text-xs">release-lock</td>
-                          <td><span class="foundation-badge m-0">coremesh-stg-pod1</span></td>
-                          <td><span class="status-badge complete">Complete</span></td>
-                          <td>No</td>
-                        </tr>
-                        <tr>
-                          <td class="font-mono text-xs">05:18 UTC</td>
-                          <td>Certificate expiry warning (&lt; 14 days)</td>
-                          <td class="font-mono text-xs">ssl-renotify</td>
-                          <td><span class="foundation-badge m-0">coremesh-prod-use2</span></td>
-                          <td><span class="status-badge complete">Complete</span></td>
-                          <td>No</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <div class="rcagen-content-pane" id="rcagen-tab-runbook-config">
-                  <p class="sandbox-intro">Each alert type maps to validation checks and an approved action. Sentinel only escalates when a check fails.</p>
-                  <div class="overview-grid overview-grid--showcase">
-                    <div class="showcase-card" style="cursor: default;">
-                      <div class="showcase-card-meta">
-                        <span class="showcase-card-phase">heap-scale-v2</span>
-                        <span class="showcase-card-impact">JVM heap &gt; 90%</span>
-                      </div>
-                      <p class="showcase-card-desc"><strong>Validate:</strong> confirm single pod spike, no active deploy, heap trend &gt; 5 min.<br><strong>Action:</strong> apply JVM heap multiplier via AegisFlow workflow.</p>
-                    </div>
-                    <div class="showcase-card" style="cursor: default;">
-                      <div class="showcase-card-meta">
-                        <span class="showcase-card-phase">conn-pool-scale</span>
-                        <span class="showcase-card-impact">Latency p99 high</span>
-                      </div>
-                      <p class="showcase-card-desc"><strong>Validate:</strong> DB pool at capacity, no Sev-1 open.<br><strong>Action:</strong> scale connection pool ConfigMap + rolling restart.</p>
-                    </div>
-                    <div class="showcase-card" style="cursor: default;">
-                      <div class="showcase-card-meta">
-                        <span class="showcase-card-phase">log-rotate-sweep</span>
-                        <span class="showcase-card-impact">Disk &gt; 85%</span>
-                      </div>
-                      <p class="showcase-card-desc"><strong>Validate:</strong> log volume growth, not data disk.<br><strong>Action:</strong> trigger log rotation job on node pool.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
+        <div id="lab-studio-mount"></div>
       </section>
     </section>
 
@@ -1772,7 +614,7 @@
       <div class="bp-section-head">
         <div>
           <span class="bp-index"><span class="hud-square"></span> [ 02 / CAREER ARCHITECTURE ]</span>
-          <h2 id="experience-title" class="bp-section-title">5.5+ years building reliable production systems</h2>
+          <h2 id="experience-title" class="bp-section-title">6.3+ years building reliable production systems</h2>
         </div>
         <button id="reset-skills-btn" class="btn-text-link hidden" title="Clear active skill filter">
           CLEAR FILTER ×
@@ -2216,7 +1058,7 @@
               <a href="https://calendar.app.google/oPzuDjhD7CMZMLum8" class="btn btn-book-call" id="hire-cta-book-call" target="_blank" rel="noopener noreferrer">
                 <i data-lucide="video" class="book-call-icon" aria-hidden="true"></i> Book a Call
               </a>
-              <a href="mailto:msriram0803@gmail.com" class="btn btn-primary" id="hire-cta-contact">
+              <a href="mailto:msriram0803@gmail.com" class="btn btn-secondary" id="hire-cta-contact">
                 <i data-lucide="mail"></i> Contact Me
               </a>
               <a

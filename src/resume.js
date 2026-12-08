@@ -1,4 +1,5 @@
 import resumeData from '../content/resume.json';
+import { calculateExperienceSummary, formatRoleTenure, resolveExperienceCopy } from './experience-calc.js';
 
 const data = resumeData;
 
@@ -6,8 +7,17 @@ export function getResumeData() {
   return data;
 }
 
+export function getExperienceStats(now = new Date()) {
+  return calculateExperienceSummary(data.experience, now);
+}
+
+export function getDynamicSummary(now = new Date()) {
+  return resolveExperienceCopy(data.summary, getExperienceStats(now));
+}
+
 export function generateMarkdownResume() {
-  const { profile, summary, skills, experience, education, certifications, honors } = data;
+  const { profile, skills, experience, education, certifications, honors } = data;
+  const summary = getDynamicSummary();
   const phoneDigits = profile.phone.replace(/\D/g, '').replace(/^91/, '');
 
   let md = `${profile.name.toUpperCase()}\n`;
@@ -62,7 +72,8 @@ export function generateMarkdownResume() {
 export function renderAtsSheet(container) {
   if (!container) return;
 
-  const { profile, summary, skills, experience, education, certifications, honors, site } = data;
+  const { profile, skills, experience, education, certifications, honors, site } = data;
+  const summary = getDynamicSummary();
   const phoneDigits = profile.phone.replace(/\D/g, '').replace(/^91/, '');
 
   const skillLabels = {
@@ -145,7 +156,54 @@ export function renderAtsSheet(container) {
 }
 
 export function applySiteMeta() {
-  const { site } = data;
+  const { site, experience } = data;
+  const exp = getExperienceStats();
+
+  const kickerEl = document.getElementById('hero-kicker-text');
+  if (kickerEl) {
+    kickerEl.textContent = `SRIRAM MANIKANTH · BANGALORE, IN · ${exp.yearsUpper}`;
+  }
+
+  const expTitleEl = document.getElementById('experience-title');
+  if (expTitleEl) {
+    expTitleEl.textContent = `${exp.yearsText} building reliable production systems`;
+  }
+
+  const summaryEl = document.getElementById('summary-paragraph-text');
+  if (summaryEl) {
+    summaryEl.textContent = getDynamicSummary();
+  }
+
+  const roleMappings = [
+    { id: 'role-sf-smts', idx: 0, label: 'SMTS' },
+    { id: 'role-sf-sr', idx: 1, label: 'Sr. DevOps' },
+    { id: 'role-sf-l2', idx: 2, label: 'DevOps' },
+    { id: 'role-tw', idx: 3, label: 'Thoughtworks' },
+    { id: 'role-tcs', idx: 4, label: 'TCS' },
+  ];
+  roleMappings.forEach(({ id, idx, label }) => {
+    const job = experience?.[idx];
+    const seg = document.querySelector(`.career-arc-seg[data-role-target="${id}"]`);
+    if (!job || !seg) return;
+    const { months, label: dur } = formatRoleTenure(job.dates);
+    seg.style.setProperty('--seg-weight', String(Math.max(1, Number((months / 10).toFixed(2)))));
+    const titleEl = seg.querySelector('.arc-title');
+    if (titleEl) titleEl.textContent = `${label} · ${dur}`;
+  });
+
+  document.querySelectorAll('[data-exp-plus]').forEach((el) => {
+    el.textContent = exp.yearsPlus;
+  });
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && site?.description) {
+    metaDesc.content = resolveExperienceCopy(site.description, exp);
+  }
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) {
+    ogDesc.content = resolveExperienceCopy(ogDesc.content, exp);
+  }
+
   if (!site?.url) return;
 
   const canonical = document.querySelector('link[rel="canonical"]');

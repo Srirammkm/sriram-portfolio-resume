@@ -221,6 +221,7 @@ function initAvatarRealityToggle() {
 }
 
 function initBottomDock() {
+  const dock = document.getElementById('bottom-dock');
   const dockLinks = document.querySelectorAll('.dock-link[data-scroll-target]');
   const sections = [];
 
@@ -237,6 +238,24 @@ function initBottomDock() {
       }
     });
   });
+
+  if (dock) {
+    const ctaPanel = document.querySelector('.hire-cta-panel');
+    const syncDockVisibility = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      let overCta = false;
+      if (ctaPanel) {
+        const r = ctaPanel.getBoundingClientRect();
+        overCta = r.top < window.innerHeight - 16 && r.bottom > window.innerHeight - 96;
+      }
+      const nearEnd =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 140;
+      dock.classList.toggle('is-dock-hidden', y < 140 || overCta || nearEnd);
+    };
+    window.addEventListener('scroll', syncDockVisibility, { passive: true });
+    window.addEventListener('resize', syncDockVisibility, { passive: true });
+    syncDockVisibility();
+  }
 
   if (!sections.length || !('IntersectionObserver' in window)) return;
 

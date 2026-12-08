@@ -1,4 +1,5 @@
 import './styles/redesign.css';
+import './styles/lab-redesign.css';
 import { refreshIcons } from './icons.js';
 import { generateMarkdownResume, renderAtsSheet, applySiteMeta, getResumeData } from './resume.js';
 import { initHiringUx } from './hiring-ux.js';

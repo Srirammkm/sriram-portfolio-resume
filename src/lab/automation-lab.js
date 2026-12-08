@@ -1,51 +1,128 @@
 import { refreshIcons } from '../icons.js';
+import { hydrateSkillIcons } from '../effects/brand-icons.js';
+import { soundFX } from '../effects/sound.js';
 import { initGuidedTour } from './guided-tour.js';
 import { hideTourEndCta } from '../hiring-ux.js';
+import { LAB_WORKBENCH_HTML } from './lab-workbench-html.js';
 
 export function initAutomationLab() {
-  // === Fullscreen Immersive Mode Controller ===
-  const fullscreenBtn = document.getElementById('lab-fullscreen-btn');
   const labContainer = document.getElementById('interactive-lab');
+  const mount = document.getElementById('lab-studio-mount');
+  if (!labContainer) return;
+
+  if (mount && !mount.dataset.mounted) {
+    mount.innerHTML = LAB_WORKBENCH_HTML;
+    mount.dataset.mounted = 'true';
+    hydrateSkillIcons();
+    refreshIcons();
+  }
+
+  const fullscreenBtn = document.getElementById('lab-fullscreen-btn');
   const launchPlaygroundBtn = document.getElementById('launch-playground-btn');
+  const runsCountEl = document.getElementById('lab-runs-count');
+  const auditStreamEl = document.getElementById('lab-global-audit-stream');
+
   let guidedTourController = null;
+  let totalRuns = 0;
 
-  function toggleFullscreen() {
-    if (!labContainer) return;
+  function appendAuditEntry(system, title, detail, kind = 'ok') {
+    totalRuns += 1;
+    if (runsCountEl) runsCountEl.textContent = String(totalRuns);
+    if (!auditStreamEl) return;
+
+    const entry = document.createElement('div');
+    entry.className = 'lab-audit-entry';
+    entry.setAttribute('data-kind', kind);
+    const ts = new Date().toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    entry.innerHTML = `
+      <div class="lab-audit-entry-top">
+        <span class="lab-audit-sys">${system}</span>
+        <span class="lab-audit-time font-mono">${ts}</span>
+      </div>
+      <div class="lab-audit-msg">${title}</div>
+      ${detail ? `<div class="lab-audit-ref font-mono">${detail}</div>` : ''}
+    `;
+    auditStreamEl.prepend(entry);
+    while (auditStreamEl.children.length > 24) {
+      auditStreamEl.lastElementChild.remove();
+    }
+  }
+
+  document.getElementById('lab-audit-clear-btn')?.addEventListener('click', () => {
+    if (!auditStreamEl) return;
+    auditStreamEl.innerHTML = `
+      <div class="lab-audit-entry">
+        <div class="lab-audit-entry-top">
+          <span class="lab-audit-sys">SYSTEM</span>
+          <span class="lab-audit-time font-mono">now</span>
+        </div>
+        <div class="lab-audit-msg">Audit stream cleared. Ready for new events.</div>
+      </div>
+    `;
+  });
+
+  function toggleFullscreen(forceOpen) {
     const isCurrentlyFullscreen = labContainer.classList.contains('fullscreen-active');
+    const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyFullscreen;
 
-    if (isCurrentlyFullscreen) {
+    if (!shouldOpen) {
       labContainer.classList.remove('fullscreen-active');
       document.body.classList.remove('lab-fullscreen-open');
       document.getElementById('lab-guided-tour')?.classList.add('hidden');
+      document.querySelectorAll('#interactive-lab .slack-modal-overlay').forEach((m) => m.classList.add('hidden'));
       hideTourEndCta();
-      if (fullscreenBtn) {
-        fullscreenBtn.innerHTML = '<i data-lucide="maximize-2"></i> <span>Fullscreen Mode</span>';
-      }
     } else {
+      document.getElementById('sec-projects')?.classList.add('is-revealed');
       labContainer.classList.add('fullscreen-active');
       document.body.classList.add('lab-fullscreen-open');
-      if (fullscreenBtn) {
-        fullscreenBtn.innerHTML = '<i data-lucide="minimize-2"></i> <span>Exit Fullscreen</span>';
-      }
     }
+    soundFX.playTick(shouldOpen ? 680 : 520, 0.025, 0.025);
     refreshIcons();
     window.dispatchEvent(new Event('resize'));
   }
 
-  fullscreenBtn?.addEventListener('click', toggleFullscreen);
+  fullscreenBtn?.addEventListener('click', () => toggleFullscreen(false));
 
   launchPlaygroundBtn?.addEventListener('click', () => {
-    toggleFullscreen();
-    setTimeout(() => guidedTourController?.startIfNeeded(), 400);
+    toggleFullscreen(true);
+    setTimeout(() => guidedTourController?.startIfNeeded(), 350);
+  });
+
+  document.getElementById('lab-replay-tour-btn')?.addEventListener('click', () => {
+    guidedTourController?.replay();
+  });
+
+  const labThemeBtn = document.getElementById('lab-theme-toggle');
+  const syncLabThemeBtn = () => {
+    if (!labThemeBtn) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    labThemeBtn.innerHTML = isLight
+      ? '<i data-lucide="moon"></i><span>Dark</span>'
+      : '<i data-lucide="sun"></i><span>Light</span>';
+    labThemeBtn.setAttribute('title', isLight ? 'Switch to Dark theme' : 'Switch to Light theme');
+    refreshIcons();
+  };
+  syncLabThemeBtn();
+  window.addEventListener('themechange', syncLabThemeBtn);
+
+  labThemeBtn?.addEventListener('click', (e) => {
+    if (typeof window.__toggleSiteTheme === 'function') {
+      window.__toggleSiteTheme(e.currentTarget);
+    } else {
+      document.getElementById('theme-toggle')?.click();
+    }
   });
 
   function openLabProduct(product) {
-    if (!labContainer?.classList.contains('fullscreen-active')) {
-      toggleFullscreen();
+    if (!labContainer.classList.contains('fullscreen-active')) {
+      toggleFullscreen(true);
     }
-    if (product) {
-      switchTab(product);
-    }
+    if (product) switchTab(product);
   }
 
   document.querySelectorAll('[data-launch-lab-product]').forEach((btn) => {
@@ -57,28 +134,30 @@ export function initAutomationLab() {
   window.__openProductionLab = openLabProduct;
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && labContainer?.classList.contains('fullscreen-active')) {
-      toggleFullscreen();
+    if (e.key !== 'Escape' || !labContainer.classList.contains('fullscreen-active')) return;
+    const openModalEl = labContainer.querySelector('.slack-modal-overlay:not(.hidden)');
+    if (openModalEl) {
+      openModalEl.classList.add('hidden');
+      return;
     }
+    toggleFullscreen(false);
   });
 
   // === Navigation Engine ===
-  const labNavItems = document.querySelectorAll('.lab-nav-item');
-  const labPanes = document.querySelectorAll('.lab-pane');
+  const labNavItems = labContainer.querySelectorAll('.lab-nav-item');
+  const labPanes = labContainer.querySelectorAll('.lab-pane');
 
   function switchTab(product) {
-    // Update sidebar navigation
-    labNavItems.forEach(item => {
+    labNavItems.forEach((item) => {
       const active = item.getAttribute('data-product') === product;
       item.classList.toggle('active', active);
       item.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    // Update active pane
-    labPanes.forEach(pane => {
-      const active = pane.getAttribute('id') === `pane-${product}`;
-      pane.classList.toggle('active', active);
+    labPanes.forEach((pane) => {
+      pane.classList.toggle('active', pane.getAttribute('id') === `pane-${product}`);
     });
+    soundFX.playTick(600, 0.015, 0.015);
   }
 
   function activateProductSubpane(product, subpaneId) {
@@ -103,86 +182,92 @@ export function initAutomationLab() {
     switchSlackConsoleTab,
   });
 
-  labNavItems.forEach(item => {
-    item.addEventListener('click', () => {
-      const product = item.getAttribute('data-product');
-      switchTab(product);
-    });
+  labNavItems.forEach((item) => {
+    item.addEventListener('click', () => switchTab(item.getAttribute('data-product')));
   });
 
-  // Overview cards → product tab
-  const overviewNavTargets = document.querySelectorAll('.overview-card');
-  overviewNavTargets.forEach(card => {
+  labContainer.querySelectorAll('[data-card-product]').forEach((card) => {
     card.addEventListener('click', () => {
-      if (isMobileDemoDisabled()) return;
       const targetProduct = card.getAttribute('data-card-product');
-      if (targetProduct) {
-        switchTab(targetProduct);
+      if (targetProduct) switchTab(targetProduct);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const targetProduct = card.getAttribute('data-card-product');
+        if (targetProduct) switchTab(targetProduct);
       }
     });
   });
 
-  // Sub-tabs switching inside each product
-  const subtabButtons = document.querySelectorAll('.product-tab-btn');
-  subtabButtons.forEach(btn => {
+  labContainer.querySelectorAll('.product-tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const pane = btn.closest('.lab-pane');
       const subtab = btn.getAttribute('data-subtab');
-      
-      // Update buttons
-      pane.querySelectorAll('.product-tab-btn').forEach(b => b.classList.remove('active'));
+      pane.querySelectorAll('.product-tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-
-      // Update subpanes
-      pane.querySelectorAll('.product-subpane').forEach(sp => {
-        const isTarget = sp.getAttribute('data-subpane-id') === subtab;
-        sp.classList.toggle('active', isTarget);
+      pane.querySelectorAll('.product-subpane').forEach((sp) => {
+        sp.classList.toggle('active', sp.getAttribute('data-subpane-id') === subtab);
       });
     });
   });
 
-  // === NextOps Bot Happy Path ===
-  const slackOpsFeed = document.getElementById('slackops-live-feed');
-  const slackOpsHistory = document.getElementById('slackops-workflow-history-rows');
-
-  // App home tab buttons inside native console or Slack
-  const slackTabBtns = document.querySelectorAll('[data-slack-tab]');
-  slackTabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const shell = btn.closest('.console-playground-container') || btn.closest('.fake-slack-shell');
-      if (!shell) return;
-      const targetTab = btn.getAttribute('data-slack-tab');
-      
-      shell.querySelectorAll('[data-slack-tab]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      shell.querySelectorAll('.slack-content-pane').forEach(cp => {
-        const isTarget = cp.getAttribute('id') === `slack-tab-${targetTab}`;
-        cp.classList.toggle('active', isTarget);
-      });
-    });
-  });
-
+  // === Modal Helpers ===
   function openModal(id) {
-    const modal = document.getElementById(`modal-${id}`);
-    if (modal) modal.classList.remove('hidden');
+    document.getElementById(`modal-${id}`)?.classList.remove('hidden');
+    refreshIcons();
   }
 
   function closeModal(id) {
-    const modal = document.getElementById(`modal-${id}`);
-    if (modal) modal.classList.add('hidden');
+    document.getElementById(`modal-${id}`)?.classList.add('hidden');
   }
 
-  // Open modals via triggers
-  document.querySelectorAll('[data-action-trigger]').forEach(trigger => {
+  labContainer.querySelectorAll('.slack-modal-overlay').forEach((overlay) => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.add('hidden');
+    });
+  });
+
+  labContainer.querySelectorAll('[data-close-modal]').forEach((closeBtn) => {
+    closeBtn.addEventListener('click', () => closeModal(closeBtn.getAttribute('data-close-modal')));
+  });
+
+  labContainer.querySelectorAll('.slack-btn-modal-cancel').forEach((cancelBtn) => {
+    cancelBtn.addEventListener('click', () => {
+      cancelBtn.closest('.slack-modal-overlay')?.classList.add('hidden');
+    });
+  });
+
+  // ========================================================================
+  // SYSTEM 01: RELAYOPS CHATOPS
+  // ========================================================================
+  const slackOpsFeed = document.getElementById('slackops-live-feed');
+  const slackOpsHistory = document.getElementById('slackops-workflow-history-rows');
+
+  labContainer.querySelectorAll('[data-slack-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const shell = btn.closest('.console-playground-container');
+      if (!shell) return;
+      const targetTab = btn.getAttribute('data-slack-tab');
+      shell.querySelectorAll('[data-slack-tab]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      shell.querySelectorAll('.slack-content-pane').forEach((cp) => {
+        cp.classList.toggle('active', cp.getAttribute('id') === `slack-tab-${targetTab}`);
+      });
+    });
+  });
+
+  labContainer.querySelectorAll('[data-action-trigger]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const action = trigger.getAttribute('data-action-trigger');
       if (action === 'feature-toggle-btn') {
         switchTab('govportal');
-        const govportalFormItem = document.getElementById('govportal-form-item');
-        if (govportalFormItem) {
-          govportalFormItem.value = 'toggle';
-          govportalFormItem.dispatchEvent(new Event('change'));
+        const sel = document.getElementById('govportal-form-item');
+        const disp = document.getElementById('govportal-form-item-display');
+        if (sel && disp) {
+          sel.value = 'toggle';
+          disp.value = 'Feature Toggle (Add/Remove Config)';
+          sel.dispatchEvent(new Event('change'));
         }
       } else {
         openModal(action);
@@ -192,81 +277,75 @@ export function initAutomationLab() {
 
   document.getElementById('slackops-ops-req-btn')?.addEventListener('click', () => openModal('ops-request'));
 
-  // Close buttons inside modals
-  document.querySelectorAll('[data-close-modal]').forEach(closeBtn => {
-    closeBtn.addEventListener('click', () => {
-      const modalId = closeBtn.getAttribute('data-close-modal');
-      closeModal(modalId);
+  const nextopsDateEl = document.getElementById('nextops-demo-date');
+  if (nextopsDateEl) {
+    nextopsDateEl.textContent = new Date().toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
     });
-  });
+  }
 
-  document.querySelectorAll('.slack-btn-modal-cancel').forEach(cancelBtn => {
-    cancelBtn.addEventListener('click', () => {
-      const modal = cancelBtn.closest('.slack-modal-overlay');
-      if (modal) modal.classList.add('hidden');
-    });
-  });
-
-  // NextOps Actions Logic
   function addWorkflowToHistory(type, duration) {
-    const randId = Math.floor(1000 + Math.random() * 9000);
-    const row = document.createElement('tr');
-    row.innerHTML = `
-      <td>wf-${randId}</td>
-      <td>${type}</td>
-      <td><span class="status-badge complete">Complete</span></td>
-      <td>${duration}</td>
-      <td>Alex Rivera</td>
-      <td>Just now</td>
-    `;
+    const wfId = `wf-${Math.floor(1000 + Math.random() * 9000)}`;
     if (slackOpsHistory) {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td class="font-mono">${wfId}</td>
+        <td>${type}</td>
+        <td><span class="status-pill status-completed">Complete</span></td>
+        <td class="font-mono">${duration}</td>
+        <td>Alex Rivera</td>
+        <td>Just now</td>
+      `;
       slackOpsHistory.insertBefore(row, slackOpsHistory.firstChild);
     }
+    return wfId;
   }
 
   function simulateSlackWorkflowCard(title, fields, logSteps) {
-    const placeholder = slackOpsFeed.querySelector('.console-feed-placeholder');
+    switchSlackConsoleTab('slackops-dash');
+    const placeholder = slackOpsFeed?.querySelector('.console-feed-placeholder');
     if (placeholder) placeholder.remove();
 
     const wfId = `wf-${Math.floor(1000 + Math.random() * 9000)}`;
     const card = document.createElement('div');
     card.className = 'slack-card nextops-exec-card';
 
-    let fieldsHtml = '';
-    fields.forEach(f => {
-      fieldsHtml += `
-        <div class="slack-card-field">
-          <span class="slack-card-field-label">${f.label}</span>
-          <span class="slack-card-field-val">${f.val}</span>
-        </div>
-      `;
-    });
+    const fieldsHtml = fields
+      .map(
+        (f) => `
+          <div class="slack-card-field">
+            <span class="slack-card-field-label">${f.label}</span>
+            <span class="slack-card-field-val font-mono">${f.val}</span>
+          </div>`,
+      )
+      .join('');
 
-    const checklistItems = logSteps.map((step, i) =>
-      `<li class="nextops-step-item" data-step="${i}"><span class="nextops-step-icon"></span><span>${step.log}</span></li>`
-    ).join('');
+    const checklistItems = logSteps
+      .map(
+        (step, i) =>
+          `<li class="nextops-step-item" data-step="${i}"><span class="nextops-step-icon"></span><span>${step.log}</span></li>`,
+      )
+      .join('');
 
     card.innerHTML = `
       <div class="slack-card-header">
-        <i data-lucide="bolt" class="slack-card-icon" style="color:#4f46e5;"></i>
+        <i data-lucide="zap" style="color: var(--lab-accent);"></i>
         <span class="slack-card-title-text">${title}</span>
-        <span class="nextops-wf-id font-mono">${wfId}</span>
+        <span class="font-mono" style="font-size:0.68rem;color:var(--lab-dim);">${wfId}</span>
         <span class="status-pill status-pending">Pending</span>
       </div>
-      <div class="slack-card-grid nextops-field-grid">
-        ${fieldsHtml}
-      </div>
+      <div class="slack-card-grid">${fieldsHtml}</div>
       <ul class="nextops-step-list">${checklistItems}</ul>
       <div class="slack-progress-section">
         <span class="slack-progress-label">Progress: 0%</span>
-        <div class="progress-bar-track">
-          <div class="progress-bar-fill" style="width: 0%;"></div>
-        </div>
+        <div class="progress-bar-track"><div class="progress-bar-fill" style="width: 0%;"></div></div>
       </div>
-      <div class="slack-card-logs nextops-exec-logs">[00:00:00] Workflow worker initialized.</div>
-      <div class="nextops-audit-note hidden" id="audit-${wfId}">
+      <div class="slack-card-logs font-mono">[00:00:00] Temporal worker initialized (${wfId}).</div>
+      <div class="nextops-audit-note hidden">
         <i data-lucide="clipboard-check"></i>
-        <span>Logged to audit trail · operator Alex Rivera · demo mode</span>
+        <span>Committed to MongoDB audit trail · operator Alex Rivera</span>
       </div>
     `;
 
@@ -281,18 +360,18 @@ export function initAutomationLab() {
     const stepItems = card.querySelectorAll('.nextops-step-item');
     const auditNote = card.querySelector('.nextops-audit-note');
 
+    appendAuditEntry('RELAYOPS', `Started ${title}`, wfId, 'warn');
+
     let currentStep = 0;
     const interval = setInterval(() => {
       if (currentStep < logSteps.length) {
-        statusPill.textContent = 'In Progress';
+        statusPill.textContent = 'Running';
         statusPill.className = 'status-pill status-executing';
         const step = logSteps[currentStep];
-        const pct = step.progress;
-        progressLabel.textContent = `Progress: ${pct}%`;
-        progressFill.style.width = `${pct}%`;
-        const stepEl = stepItems[currentStep];
-        if (stepEl) stepEl.classList.add('done');
-        logsContainer.innerHTML += `\n[00:00:${String(currentStep + 1).padStart(2, '0')}] ${step.log}`;
+        progressLabel.textContent = `Progress: ${step.progress}%`;
+        progressFill.style.width = `${step.progress}%`;
+        stepItems[currentStep]?.classList.add('done');
+        logsContainer.textContent += `\n[00:00:0${currentStep + 1}] ${step.log}`;
         logsContainer.scrollTop = logsContainer.scrollHeight;
         currentStep++;
       } else {
@@ -300,228 +379,253 @@ export function initAutomationLab() {
         statusPill.className = 'status-pill status-completed';
         progressLabel.textContent = 'Progress: 100%';
         progressFill.style.width = '100%';
-        logsContainer.innerHTML += `\n[00:00:0${logSteps.length + 1}] Workflow ${wfId} committed successfully.`;
+        logsContainer.textContent += `\n[00:00:0${logSteps.length + 1}] ${wfId} committed successfully.`;
         auditNote?.classList.remove('hidden');
         refreshIcons();
         clearInterval(interval);
-        addWorkflowToHistory(title, '3.0s');
+        addWorkflowToHistory(title, `${(logSteps.length * 0.9).toFixed(1)}s`);
+        appendAuditEntry('RELAYOPS', `Completed ${title}`, `${wfId} · audited`, 'ok');
       }
-    }, 1100);
+    }, 850);
   }
 
-  const nextopsDateEl = document.getElementById('nextops-demo-date');
-  if (nextopsDateEl) {
-    nextopsDateEl.textContent = new Date().toLocaleDateString('en-US', {
-      weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
-    });
-  }
-
-  // Create Mongo User Form Submit
   document.getElementById('submit-create-mongo-user')?.addEventListener('click', () => {
     const pod = document.getElementById('form-mongo-pod').value;
     const jira = document.getElementById('form-mongo-jira').value;
     const org = document.getElementById('form-mongo-org').value;
     const hours = document.getElementById('form-mongo-hours').value;
     const type = document.getElementById('form-mongo-type').value;
-
     closeModal('create-mongo-user');
-    
     simulateSlackWorkflowCard(
       'Create Mongo User',
       [
         { label: 'Target Pod', val: pod },
-        { label: 'Jira Ticket', val: jira },
+        { label: 'JIRA Ticket', val: jira },
         { label: 'Org ID', val: org },
-        { label: 'Validity Hours', val: `${hours} hours` },
-        { label: 'Role Clearance', val: type }
+        { label: 'Lease', val: `${hours}h · ${type}` },
       ],
       [
-        { progress: 25, log: 'Validating inputs and RBAC clearance...' },
-        { progress: 55, log: 'Verifying identity via Slack workspace token...' },
-        { progress: 85, log: 'Provisioning Mongo user in target cluster...' },
-        { progress: 100, log: 'Temporary credentials issued. Expiry timer started.' }
-      ]
+        { progress: 25, log: 'Validating RBAC clearance & ticket binding...' },
+        { progress: 60, log: 'Verifying Slack identity token against policy...' },
+        { progress: 85, log: `Provisioning ${type} credentials on ${pod}...` },
+        { progress: 100, log: `Credentials issued with ${hours}h TTL auto-expiry.` },
+      ],
     );
   });
 
-  // Terminate Stuck Job Submit
   document.getElementById('submit-terminate-job')?.addEventListener('click', () => {
     const pod = document.getElementById('form-term-pod').value;
     const org = document.getElementById('form-term-org').value;
     const jobid = document.getElementById('form-term-jobid').value;
     const caseRef = document.getElementById('form-term-case').value;
-
     closeModal('terminate-job');
-
     simulateSlackWorkflowCard(
       'Terminate Job',
       [
         { label: 'Target Pod', val: pod },
         { label: 'Org ID', val: org },
-        { label: 'Job Instance', val: jobid },
-        { label: 'Support Case #', val: caseRef }
+        { label: 'Job ID', val: jobid },
+        { label: 'Case', val: caseRef },
       ],
       [
-        { progress: 40, log: 'Locating hung database processes for Org ID...' },
-        { progress: 75, log: 'Sending SIGTERM to active job coordinator processes...' },
-        { progress: 100, log: 'Job successfully terminated. Thread locks released.' }
-      ]
+        { progress: 35, log: `Locating hung coordinator process ${jobid}...` },
+        { progress: 75, log: 'Sending graceful SIGTERM & releasing locks...' },
+        { progress: 100, log: 'Job terminated cleanly. Locks cleared.' },
+      ],
     );
   });
 
-  // Ops Request On-call route Submit
   document.getElementById('submit-ops-request')?.addEventListener('click', () => {
     const link = document.getElementById('form-ops-jiralink').value;
     const sev = document.getElementById('form-ops-severity').value;
     const comp = document.getElementById('form-ops-component').value;
-
     closeModal('ops-request');
-
     simulateSlackWorkflowCard(
       'Route Ops Request',
       [
-        { label: 'Jira Ref', val: link.substring(link.lastIndexOf('/') + 1) },
-        { label: 'Severity Level', val: sev },
-        { label: 'Component', val: comp }
+        { label: 'JIRA', val: link.substring(link.lastIndexOf('/') + 1) },
+        { label: 'Severity', val: sev },
+        { label: 'Component', val: comp },
       ],
       [
-        { progress: 30, log: 'Parsing operational logs for component context...' },
-        { progress: 65, log: 'Selecting best on-call staff in Active Shift (India)...' },
-        { progress: 100, log: 'Incident details routed to Priya Nair. Alert acknowledged.' }
-      ]
+        { progress: 35, log: 'Collecting recent error logs & trace metadata...' },
+        { progress: 70, log: 'Routing to active primary SRE (APAC-IN)...' },
+        { progress: 100, log: 'Incident routed & acknowledged in #coremesh-prod-ops.' },
+      ],
     );
   });
 
-  // NextOps logs dataset
   const jobsLogs = [
-    "[00:00:01] Querying cluster API namespaces for active workloads...",
-    "[00:00:02] Found 3 active jobs running in production namespace:",
-    "  - wf-governance-toggle-3829 (Status: RUNNING, Uptime: 45s)",
-    "  - wf-sre-pod-monitor-2201 (Status: RUNNING, Uptime: 12h 4m)",
-    "  - wf-rca-generator-rca-generator (Status: IDLE, Uptime: 3d)",
-    "[00:00:03] Workloads list fetched successfully. End of stream."
+    '[00:00:01] Querying Kubernetes workloads in coremesh-prod-use2...',
+    '  - wf-governance-toggle-3829 (RUNNING · 45s)',
+    '  - wf-sre-pod-monitor-2201   (RUNNING · 12h 4m)',
+    '  - wf-rca-sentinel-engine    (ACTIVE  · 3d 8h)',
+    '[00:00:02] Snapshot verified cleanly.',
   ];
-
   const ebfLogs = [
-    "[00:00:01] Initializing Emergency Bug Fix (EBF) container rollover sequence...",
-    "[00:00:02] Target namespace: coremesh-prod-use2-auth-service",
-    "[00:00:03] Deployment image tag set to: v2.4-stable-patch12",
-    "[00:00:04] Deploying replicas (container active)...",
-    "[00:00:05] [k8s] Pod auth-service-new-7fa82b created",
-    "[00:00:06] [k8s] Container auth-service-new-7fa82b started & healthcheck passed",
-    "[00:00:07] [k8s] Redirecting service selector routes to new replicas...",
-    "[00:00:08] [k8s] Terminating old pod auth-service-old-2b81fa",
-    "[00:00:09] EBF rolling deployment completed. 100% replicas verified stable."
+    '[00:00:01] Starting Emergency Bug Fix rollover: auth-service',
+    '[00:00:02] Deploying green canary image v2.4-patch12...',
+    '[00:00:03] Readiness probes passing (4/4 healthy).',
+    '[00:00:04] Shifting 100% ingress traffic & draining old pods.',
+    '[00:00:05] EBF rollout complete with zero dropped connections.',
   ];
-
   const dumpLogs = [
-    "[00:00:01] Requesting JVM stack trace for active containers...",
-    "[00:00:02] Connecting to pod coremesh-prod-use2-auth-service-2b81fa...",
-    "[00:00:03] Thread Dump Time: 2026-06-13 15:32:00",
-    "[00:00:04] Found 142 active threads (118 RUNNABLE, 14 TIMED_WAITING, 10 BLOCKED).",
-    "[00:00:05] Threads blocked awaiting database pool lock:",
-    "  - \"http-nio-8080-exec-12\" #48 daemon prio=5 os_prio=0 tid=0x00007f82ac003800 nid=0x2c waiting on condition",
-    "    java.lang.Thread.State: BLOCKED (on object monitor)",
-    "    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:182)",
-    "    at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)",
-    "[00:00:06] Thread dump analysis completed. Starved thread deadlock detected in connection pool."
+    '[00:00:01] Capturing JVM thread dump on auth-service-2b81fa...',
+    '[00:00:02] 142 threads inspected (118 RUNNABLE · 10 BLOCKED).',
+    '[00:00:03] Detected HikariPool wait contention (getConnection:182).',
+    '[00:00:04] Artifact uploaded & linked in #coremesh-prod-ops.',
   ];
-
   const lockLogs = [
-    "[00:00:01] Scanning coremesh-prod-mongo-use2 for transaction lock bottlenecks...",
-    "[00:00:02] Active blocking transaction lock identified:",
-    "  - Blocking PID: 14820 (Granted: true)",
-    "  - Waiting PIDs: 14822, 14825, 14901",
-    "  - Query: UPDATE organizations SET status = 'active' WHERE org_id = 'org-acme-8842';",
-    "[00:00:03] Terminating blocking Postgres transaction PID 14820...",
-    "[00:00:04] Executing database signal command: SELECT pg_terminate_backend(14820);",
-    "[00:00:05] Database transaction lock successfully released. Blocked queue cleared."
+    '[00:00:01] Scanning coremesh-prod-mongo-use2 lock table...',
+    '[00:00:02] Blocking PID 14820 holding 3 waiting sessions.',
+    '[00:00:03] Executing governed pg_terminate_backend(14820)...',
+    '[00:00:04] Transaction lock cleared cleanly.',
   ];
 
-  // Setup additional catalog service triggers
+  function simulateSlackCatalogTask(name, logLines) {
+    switchSlackConsoleTab('slackops-dash');
+    const placeholder = slackOpsFeed?.querySelector('.console-feed-placeholder');
+    if (placeholder) placeholder.remove();
+
+    const card = document.createElement('div');
+    card.className = 'slack-card';
+    card.innerHTML = `
+      <div class="slack-card-header">
+        <i data-lucide="terminal" style="color: var(--lab-accent);"></i>
+        <span class="slack-card-title-text">${name}</span>
+        <span class="status-pill status-executing">RUNNING</span>
+      </div>
+      <div class="slack-card-logs font-mono"></div>
+    `;
+    slackOpsFeed.prepend(card);
+    slackOpsFeed.scrollTop = 0;
+    refreshIcons();
+
+    const logConsole = card.querySelector('.slack-card-logs');
+    const statusPill = card.querySelector('.status-pill');
+    appendAuditEntry('RELAYOPS', `Executed ${name}`, 'Instant runbook stream', 'ok');
+
+    let idx = 0;
+    function nextLine() {
+      if (idx < logLines.length) {
+        logConsole.textContent += (idx ? '\n' : '') + logLines[idx];
+        idx++;
+        setTimeout(nextLine, 260);
+      } else {
+        statusPill.textContent = 'COMPLETE';
+        statusPill.className = 'status-pill status-completed';
+        addWorkflowToHistory(name, `${(logLines.length * 0.26).toFixed(1)}s`);
+      }
+    }
+    setTimeout(nextLine, 120);
+  }
+
+  document.getElementById('slackops-running-trigger')?.addEventListener('click', () =>
+    simulateSlackCatalogTask('Get Running Jobs', jobsLogs),
+  );
+  document.getElementById('slackops-ebf-trigger')?.addEventListener('click', () =>
+    simulateSlackCatalogTask('Auto EBF Deploy', ebfLogs),
+  );
+  document.getElementById('slackops-threaddump-trigger')?.addEventListener('click', () =>
+    simulateSlackCatalogTask('Take Thread Dump', dumpLogs),
+  );
+  document.getElementById('slackops-dblock-trigger')?.addEventListener('click', () =>
+    simulateSlackCatalogTask('Release DB Lock', lockLogs),
+  );
   document.getElementById('slackops-rca-trigger')?.addEventListener('click', () => {
     switchTab('rcagen');
-    const tryLiveTab = document.querySelector('#pane-rcagen .product-tab-btn[data-subtab="try-live"]');
-    tryLiveTab?.click();
     const heapBtn = document.querySelector('.opssage-process-btn[data-opssage-id="heap"]');
     if (heapBtn && !heapBtn.disabled) heapBtn.click();
   });
-
-  document.getElementById('slackops-ssl-trigger')?.addEventListener('click', () => {
-    switchTab('sreagent');
-    triggerSREAgentChip('d');
-  });
-
   document.getElementById('slackops-infra-trigger')?.addEventListener('click', () => {
     switchTab('sreagent');
     triggerSREAgentChip('a');
   });
 
-  document.getElementById('slackops-running-trigger')?.addEventListener('click', () => {
-    simulateSlackCatalogTask('Get Running Jobs', jobsLogs);
-  });
-
-  document.getElementById('slackops-ebf-trigger')?.addEventListener('click', () => {
-    simulateSlackCatalogTask('Auto EBF', ebfLogs);
-  });
-
-  document.getElementById('slackops-threaddump-trigger')?.addEventListener('click', () => {
-    simulateSlackCatalogTask('Take Thread Dump', dumpLogs);
-  });
-
-  document.getElementById('slackops-dblock-trigger')?.addEventListener('click', () => {
-    simulateSlackCatalogTask('Release DB Lock', lockLogs);
-  });
-
-  function simulateSlackCatalogTask(name, logLines) {
-    const placeholder = slackOpsFeed.querySelector('.console-feed-placeholder');
-    if (placeholder) placeholder.remove();
-
-    const card = document.createElement('div');
-    card.className = 'slack-card';
-    const cleanId = name.toLowerCase().replace(/\s+/g, '-');
-    card.innerHTML = `
-      <div class="slack-card-header">
-        <i data-lucide="bolt" class="slack-card-icon" style="color:#4f46e5;"></i>
-        <span class="slack-card-title-text">${name}</span>
-        <span class="status-pill status-pending" id="slackops-task-status-${cleanId}">RUNNING</span>
-      </div>
-      <div class="slack-card-logs" style="font-family: var(--font-mono); font-size: 0.75rem; white-space: pre-wrap; line-height: 1.4; color: #a1a1aa;"></div>
-    `;
-    slackOpsFeed.appendChild(card);
-    slackOpsFeed.scrollTop = slackOpsFeed.scrollHeight;
-    refreshIcons();
-
-    const logConsole = card.querySelector('.slack-card-logs');
-    const statusPill = card.querySelector('.status-pill');
-
-    let lineIdx = 0;
-    function printNextLine() {
-      if (lineIdx < logLines.length) {
-        logConsole.innerHTML += logLines[lineIdx] + '\n';
-        lineIdx++;
-        slackOpsFeed.scrollTop = slackOpsFeed.scrollHeight;
-        setTimeout(printNextLine, 350);
-      } else {
-        statusPill.textContent = 'COMPLETED';
-        statusPill.className = 'status-pill status-completed';
-        addWorkflowToHistory(name, `${(logLines.length * 0.35).toFixed(1)}s`);
-      }
+  // Working /ops slash-command runner
+  const slashInput = document.getElementById('relay-slash-input');
+  function runSlashCommand() {
+    const raw = (slashInput?.value || '').trim().toLowerCase();
+    if (!raw) return;
+    if (raw.includes('mongo') || raw.includes('user')) return openModal('create-mongo-user');
+    if (raw.includes('kill') || raw.includes('term')) return openModal('terminate-job');
+    if (raw.includes('toggle')) return document.querySelector('[data-action-trigger="feature-toggle-btn"]')?.click();
+    if (raw.includes('oncall') || raw.includes('route')) return openModal('ops-request');
+    if (raw.includes('ebf') || raw.includes('deploy')) return simulateSlackCatalogTask('Auto EBF Deploy', ebfLogs);
+    if (raw.includes('dump') || raw.includes('thread')) return simulateSlackCatalogTask('Take Thread Dump', dumpLogs);
+    if (raw.includes('lock')) return simulateSlackCatalogTask('Release DB Lock', lockLogs);
+    if (raw.includes('sentinel') || raw.includes('alert')) {
+      switchTab('rcagen');
+      return;
     }
-    setTimeout(printNextLine, 200);
+    if (raw.includes('slow') || raw.includes('ssl') || raw.includes('ai')) {
+      switchTab('sreagent');
+      triggerSREAgentChip('a');
+      return;
+    }
+    simulateSlackCatalogTask(`Slash: ${raw}`, jobsLogs);
   }
+  document.getElementById('relay-slash-run')?.addEventListener('click', runSlashCommand);
+  slashInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') runSlashCommand();
+  });
 
-  // === Aether AI Happy Path ===
+  // ========================================================================
+  // SYSTEM 02: AETHER AI COPILOT & SPAN INSPECTOR
+  // ========================================================================
   const sreagentChatFeed = document.getElementById('sreagent-chat-feed');
   const sreagentChatInput = document.getElementById('sreagent-chat-input');
   const sreagentChatSend = document.getElementById('sreagent-chat-send');
+  const sreStatusLabel = document.getElementById('sreagent-agent-status');
+  const sreNodeNameEl = document.getElementById('sre-log-node-name');
+  const sreLogContentEl = document.getElementById('sre-log-content');
+
+  const sreNodeLogs = {
+    pod2: `[pod2-status] Environment: coremesh-prod-use2 (42d uptime)
+[pod2-status] CPU: 42% · JVM Heap RSS: 96.6% (G1 GC thrashing)
+[pod2-status] Error Rate: 4.8% (SLA: <0.1%)
+[pod2-status] Connection Pool: STARVING (49/50 active · 12 waiting)`,
+    'cpu-mem': `[check_cpu_memory] Host RAM: 14.8GB / 16.0GB
+[check_cpu_memory] JVM Max Heap: 2048MB · RSS: 1980MB (96.6%)
+[check_cpu_memory] WARNING: Heap approaching ceiling`,
+    'jvm-gc': `[check_jvm_gc] Collector: G1GC
+[check_jvm_gc] Major GC sweeps (1h): 28 · Pause time: 12s/min
+[check_jvm_gc] CRITICAL: Heap allocation exhaustion causing stalls`,
+    'db-pool': `[check_db_pool] Target: coremesh-prod-mongo-use2
+[check_db_pool] Max connections: 50 · Active: 49 · Avg wait: 1480ms
+[check_db_pool] WARNING: Pool starvation impacting profiling endpoints`,
+    'pool-starvation': `[db_pool_starvation] Grouped active sockets:
+  - 10.240.4.12: 18 active
+  - 10.240.4.13: 20 active
+  - 10.240.4.14: 11 active
+[db_pool_starvation] CRITICAL: 12 blocked threads awaiting connection`,
+    'query-latency': `[slow_query_index_scan] Scanning coremesh-prod-mongo-use2
+[slow_query_index_scan] orgId IXSCAN: 14ms (OK)
+[slow_query_index_scan] status index valid · No missing indexes`,
+  };
+
+  function selectInspectorSpan(nodeId) {
+    const nodes = document.querySelectorAll('#lab-sre-span-list .tree-node');
+    nodes.forEach((n) => n.classList.toggle('active', n.getAttribute('data-node') === nodeId));
+    const log = sreNodeLogs[nodeId];
+    if (sreNodeNameEl) sreNodeNameEl.textContent = nodeId;
+    if (sreLogContentEl && log) sreLogContentEl.textContent = log;
+  }
+
+  document.querySelectorAll('#lab-sre-span-list .tree-node').forEach((node) => {
+    node.addEventListener('click', () => {
+      const id = node.getAttribute('data-node');
+      if (id) {
+        soundFX.playTick(620, 0.015, 0.015);
+        selectInspectorSpan(id);
+      }
+    });
+  });
 
   function appendChatBubble(sender, text, isUser = false, customHtml = '') {
     const row = document.createElement('div');
     row.className = `slack-msg-row ${isUser ? 'user' : 'system'}`;
-    
     const avatarIcon = isUser ? 'user' : 'sparkles';
-
     row.innerHTML = `
       <div class="slack-msg-avatar"><i data-lucide="${avatarIcon}"></i></div>
       <div class="slack-msg-body">
@@ -537,187 +641,49 @@ export function initAutomationLab() {
     return row;
   }
 
-  function showSREAgentTyping(message) {
-    const typingRow = document.createElement('div');
-    typingRow.className = 'slack-msg-row system typing-indicator';
-    typingRow.innerHTML = `
-      <div class="slack-msg-avatar"><i data-lucide="sparkles"></i></div>
-      <div class="slack-msg-body">
-        <span class="slack-msg-sender">Aether AI</span>
-        <span class="slack-msg-time">Typing...</span>
-        <p class="text-zinc-500 italic font-mono text-xs" style="margin:2px 0 0 0; display:flex; align-items:center;"><i data-lucide="refresh-cw" class="icon-spin mr-2" style="width:10px;height:10px;"></i>${message}</p>
-      </div>
-    `;
-    sreagentChatFeed.appendChild(typingRow);
-    sreagentChatFeed.scrollTop = sreagentChatFeed.scrollHeight;
-    refreshIcons();
-    return typingRow;
-  }
-
-  function typewriteText(element, text, callback) {
-    let index = 0;
-    element.innerHTML = '';
-    const interval = setInterval(() => {
-      element.innerHTML += text.charAt(index);
-      index++;
-      if (index >= text.length) {
-        clearInterval(interval);
-        if (callback) callback();
-      }
-      sreagentChatFeed.scrollTop = sreagentChatFeed.scrollHeight;
-    }, 8);
-  }
-
-  // Aether AI node diagnostics logs database
-  const sreNodeLogs = {
-    'pod2': `[pod2-status] Checking main environment: coremesh-prod-use2
-[pod2-status] Uptime: 42d 12h
-[pod2-status] Kubernetes replica status: 1/1 Running
-[pod2-status] CPU: 42%
-[pod2-status] Memory: 92% (Heap thrashing warning)
-[pod2-status] Error rate: 4.8% (Target SLA: <0.1%)
-[pod2-status] Connection pool status: STARVING (Active: 49/50, Idle: 1, Queue: 12)`,
-    'cpu-mem': `[check_cpu_memory] Executing docker stats query...
-[check_cpu_memory] Node CPU utilization: 42% (Normal)
-[check_cpu_memory] Physical Host Memory: 14.8GB / 16.0GB
-[check_cpu_memory] Container JVM Max limit: 2048MB
-[check_cpu_memory] JVM Resident Set Size (RSS): 1980MB (96.6% allocation)
-[check_cpu_memory] Memory check passed with WARNING limit (Heap threshold exceeded)`,
-    'jvm-gc': `[check_jvm_gc] Analyzing JVM garbage collector sweeps...
-[check_jvm_gc] Garbage Collector: G1 Garbage Collector
-[check_jvm_gc] Minor GC duration (avg): 140ms
-[check_jvm_gc] Major GC sweeps in past hour: 28
-[check_jvm_gc] Time spent in GC pause: 12s per minute (20% CPU overhead)
-[check_jvm_gc] CRITICAL: Garbage collection thrashing detected. Heap memory exhausted.`,
-    'db-pool': `[check_db_pool] Checking connection pool metadata...
-[check_db_pool] Target database: coremesh-prod-mongo-use2
-[check_db_pool] Max connections: 50
-[check_db_pool] Active connections: 49
-[check_db_pool] Idle connections: 1
-[check_db_pool] Average checkout wait time: 1480ms (SLA: <50ms)
-[check_db_pool] WARNING: Connection pool starvation detected.`,
-    'pool-starvation': `[db_pool_starvation] Root cause analyzer running...
-[db_pool_starvation] Active client connections grouped by host IP:
-  - 10.240.4.12: 18 connections (Active)
-  - 10.240.4.13: 20 connections (Active)
-  - 10.240.4.14: 11 connections (Active)
-[db_pool_starvation] Queue length: 12 threads waiting for connection.
-[db_pool_starvation] CRITICAL: Application threads are blocked waiting for DB connections. Scale maxPoolSize.`,
-    'query-latency': `[slow_query_index_scan] Profiling database queries...
-[slow_query_index_scan] Target collection: organizations
-[slow_query_index_scan] Active query scans:
-  - find({ orgId: "org-acme-8842" }) - Index scan: IXSCAN (Completed in 14ms)
-  - find({ status: "active" }) - Collscan: COLLSCAN (Completed in 820ms)
-[slow_query_index_scan] Query check completed: Index validation OK.`
-  };
-
   const sreagentPrompts = {
     a: {
       text: 'pod2 is slow',
-      response: "Analyzing coremesh-prod-use2 pod2 performance. Initiating parallel SRE diagnostic checks...",
-      followup: "Reasoning:\nLatency spikes are caused by garbage collection thrashing under connection pool starvation.\n\nRecommendation:\nScale JVM memory limits and expand Connection Pools via AegisFlow governance.",
-      html: `
-        <div class="sre-trace-tree">
-          <div style="font-weight: 700; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; color: var(--text-primary);">
-            <i data-lucide="network" style="width: 14px; height: 14px; color: #7c3aed;"></i> SRE DIAGNOSTIC SPAN TRACE
-          </div>
-          
-          <div class="tree-node parent-node critical active" data-node="pod2">
-            <span class="node-indicator"></span>
-            <span class="node-label">pod2 (coremesh-prod-use2)</span>
-            <span class="node-status text-red-500">WARNING</span>
-          </div>
-          <div class="tree-children">
-            <div class="tree-branch-wrapper">
-              <div class="tree-node child-node ok" data-node="cpu-mem">
-                <span class="node-indicator"></span>
-                <span class="node-label">check_cpu_memory</span>
-                <span class="node-status text-emerald-500">OK</span>
-              </div>
-            </div>
-            <div class="tree-branch-wrapper">
-              <div class="tree-node child-node critical" data-node="jvm-gc">
-                <span class="node-indicator"></span>
-                <span class="node-label">check_jvm_gc</span>
-                <span class="node-status text-red-500">CRITICAL</span>
-              </div>
-            </div>
-            <div class="tree-branch-wrapper">
-              <div class="tree-node child-node warning" data-node="db-pool">
-                <span class="node-indicator"></span>
-                <span class="node-label">check_db_pool</span>
-                <span class="node-status text-amber-500">WARNING</span>
-              </div>
-              <div class="tree-children">
-                <div class="tree-branch-wrapper">
-                  <div class="tree-node grandchild-node critical" data-node="pool-starvation">
-                    <span class="node-indicator"></span>
-                    <span class="node-label">db_pool_starvation</span>
-                    <span class="node-status text-red-500">CRITICAL</span>
-                  </div>
-                </div>
-                <div class="tree-branch-wrapper">
-                  <div class="tree-node grandchild-node ok" data-node="query-latency">
-                    <span class="node-indicator"></span>
-                    <span class="node-label">slow_query_index_scan</span>
-                    <span class="node-status text-emerald-500">OK</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Expandable Raw Logs Drawer -->
-          <div class="sre-node-logs-panel" style="margin-top: 10px; padding: 12px; background: #09090b; border: 1px solid var(--border-color); border-radius: 0; font-family: var(--font-mono); font-size: 0.75rem;">
-            <div style="color: var(--text-secondary); border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight:600;"><i data-lucide="terminal" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> Node: <span id="sre-log-node-name" class="text-zinc-100 font-bold">pod2</span></span>
-              <span class="text-zinc-500 text-xs">DIAGNOSTIC LOGS</span>
-            </div>
-            <pre id="sre-log-content" style="color: #a1a1aa; white-space: pre-wrap; word-break: break-all; margin: 0; line-height: 1.4; max-height: 120px; overflow-y: auto;">[pod2-status] Checking main environment: coremesh-prod-use2
-[pod2-status] Uptime: 42d 12h
-[pod2-status] Kubernetes replica status: 1/1 Running
-[pod2-status] CPU: 42%
-[pod2-status] Memory: 92% (Heap thrashing warning)
-[pod2-status] Error rate: 4.8% (Target SLA: &lt;0.1%)
-[pod2-status] Connection pool status: STARVING (Active: 49/50, Idle: 1, Queue: 12)</pre>
-          </div>
-        </div>
-      `
+      response: 'Ran 5 parallel diagnostic probes on coremesh-prod-use2 / pod2. Span trace loaded in the Inspector on the right.',
+      followup:
+        'Root Cause:\nGC thrashing (28 major sweeps/hr) compounded by Mongo connection pool starvation (49/50 active).\n\nAction:\nClick any span on the right to inspect logs, or scale JVM Heap + Pool via AegisFlow.',
+      run: () => selectInspectorSpan('jvm-gc'),
     },
     b: {
       text: 'delete mongo user testuser on pod2',
-      response: "Request received: delete mongo user testuser on coremesh-prod-use2. Performing security checks...",
-      followup: "Awaiting Change Advisory Board approval block. Safe policy enforced.",
+      response: 'Destructive write detected (`delete_mongo_user`). Enforcing mandatory CAB approval gate before mutation.',
+      followup: 'Execution paused cleanly pending operator decision below.',
       html: `
-        <div class="slack-card border-l-emerald my-2" style="max-width: 380px;" id="sreagent-cab-gate-card">
+        <div class="slack-card" style="margin-top: 8px;" id="sreagent-cab-gate-card">
           <div class="slack-card-header">
-            <i data-lucide="shield-check" class="slack-card-icon text-emerald"></i>
-            <span class="slack-card-title-text">CAB Gate Authorization Required</span>
+            <i data-lucide="shield-check" style="color: var(--lab-emerald);"></i>
+            <span class="slack-card-title-text">CAB Approval Gate Required</span>
             <span class="status-pill status-pending" id="sreagent-cab-card-status">PENDING</span>
           </div>
           <div class="slack-card-grid">
-            <div class="slack-card-field"><span class="slack-card-field-label">Action Target</span><span class="slack-card-field-val">Delete Mongo User</span></div>
-            <div class="slack-card-field"><span class="slack-card-field-label">Resource ID</span><span class="slack-card-field-val font-mono">testuser</span></div>
-            <div class="slack-card-field"><span class="slack-card-field-label">Pod Scope</span><span class="slack-card-field-val font-mono">coremesh-prod-use2</span></div>
-            <div class="slack-card-field"><span class="slack-card-field-label">Requester</span><span class="slack-card-field-val">Alex Rivera</span></div>
+            <div class="slack-card-field"><span class="slack-card-field-label">Operation</span><span class="slack-card-field-val">Delete Mongo User</span></div>
+            <div class="slack-card-field"><span class="slack-card-field-label">Resource</span><span class="slack-card-field-val font-mono">testuser</span></div>
           </div>
           <div class="slack-card-actions" id="sreagent-cab-actions">
-            <button class="slack-card-btn success-btn" id="sreagent-cab-approve-btn"><i data-lucide="check"></i> Approve</button>
-            <button class="slack-card-btn danger-btn" id="sreagent-cab-reject-btn"><i data-lucide="x"></i> Reject</button>
+            <button type="button" class="slack-card-btn success-btn" id="sreagent-cab-approve-btn"><i data-lucide="check"></i> Approve</button>
+            <button type="button" class="slack-card-btn danger-btn" id="sreagent-cab-reject-btn"><i data-lucide="x"></i> Reject</button>
           </div>
-        </div>
-      `
+        </div>`,
     },
     c: {
       text: 'what did we discuss about pod2?',
-      response: "Accessing Aether AI vector store for coremesh-prod-use2 notes...",
-      followup: "Memory Recall Search Results:\n- June 12, 2026: SRE Team discussed JVM heap thrashing on pod2.\n- Resolved temporarily by scaling heap config multiplier to 1.5x via RelayOps (CHG-372104).\n- Recommended action item: Optimize query indexes to reduce database table scan locks."
+      response: 'Recalled historical context from vector incident store for coremesh-prod-use2:',
+      followup:
+        'Memory Matches:\n- Previous JVM heap spike remediated via 1.5x heap scale (CHG-372104).\n- Recommended permanent tuning: expand Hikari/Mongo maxPoolSize and rotate slow profiling endpoints.',
+      run: () => selectInspectorSpan('pool-starvation'),
     },
     d: {
-      text: 'check SSL for acme.com and search jira',
-      response: "Executing combined SSL diagnostics and Jira issues search...",
-      followup: "SSL Diagnostic results:\n- Acme.com TLS certificate is VALID. Expires in 45 days (July 28, 2026).\n- Encryption standard: TLS 1.3, SHA-256.\n\nJIRA Search results:\n- Found 1 related open ticket: CHG-372104 (Cloud Profiling timeouts)."
-    }
+      text: 'check SSL for acme.com and search JIRA',
+      response: 'Completed parallel TLS handshake inspection and JIRA Advisory lookup:',
+      followup:
+        'TLS: acme.com cert VALID (TLS 1.3 · expires in 45 days).\nJIRA: Found CHG-372104 (Cloud Profiling timeouts · Resolved).',
+      run: () => selectInspectorSpan('query-latency'),
+    },
   };
 
   function triggerSREAgentChip(promptId) {
@@ -725,729 +691,554 @@ export function initAutomationLab() {
     if (!data) return;
 
     appendChatBubble('Alex Rivera', data.text, true);
-
-    const typingIndicator = showSREAgentTyping('Aether AI is analyzing request parameters...');
+    if (sreStatusLabel) sreStatusLabel.textContent = 'Running Parallel Probes...';
+    appendAuditEntry('AETHER AI', `Query: ${data.text}`, 'Temporal diagnostic graph', 'ai');
 
     setTimeout(() => {
-      typingIndicator.remove();
+      if (data.run) data.run();
+      const row = appendChatBubble('Aether AI', data.response, false, data.html || '');
+      if (data.followup) {
+        setTimeout(() => {
+          appendChatBubble('Aether AI', data.followup);
+          if (sreStatusLabel) sreStatusLabel.textContent = 'Idle · Ready';
+        }, 550);
+      } else if (sreStatusLabel) {
+        sreStatusLabel.textContent = 'Idle · Ready';
+      }
 
-      const responseRow = appendChatBubble('Aether AI', '');
-      const textEl = responseRow.querySelector('.chat-p-text');
-      
-      typewriteText(textEl, data.response, () => {
-        if (data.html) {
-          const bodyEl = responseRow.querySelector('.slack-msg-body');
-          const cardDiv = document.createElement('div');
-          cardDiv.innerHTML = data.html;
-          bodyEl.appendChild(cardDiv);
-          refreshIcons();
-
-          if (promptId === 'a') {
-            const nodes = cardDiv.querySelectorAll('.tree-node');
-            const nodeNameEl = cardDiv.querySelector('#sre-log-node-name');
-            const logContentEl = cardDiv.querySelector('#sre-log-content');
-            
-            nodes.forEach(node => {
-              node.addEventListener('click', () => {
-                nodes.forEach(n => n.classList.remove('active'));
-                node.classList.add('active');
-                
-                const nodeId = node.getAttribute('data-node');
-                const label = node.querySelector('.node-label')?.textContent || nodeId;
-                if (nodeNameEl && logContentEl && sreNodeLogs[nodeId]) {
-                  nodeNameEl.textContent = label;
-                  logContentEl.textContent = '';
-                  let charIdx = 0;
-                  const logText = sreNodeLogs[nodeId];
-                  const logTimer = setInterval(() => {
-                    logContentEl.textContent += logText.charAt(charIdx);
-                    charIdx++;
-                    if (charIdx >= logText.length) {
-                      clearInterval(logTimer);
-                    }
-                    sreagentChatFeed.scrollTop = sreagentChatFeed.scrollHeight;
-                  }, 4);
-                }
-              });
-            });
-          }
-
-          if (promptId === 'b') {
-            const approveBtn = document.getElementById('sreagent-cab-approve-btn');
-            const rejectBtn = document.getElementById('sreagent-cab-reject-btn');
-            const statusPill = document.getElementById('sreagent-cab-card-status');
-            const actionsRow = document.getElementById('sreagent-cab-actions');
-
-            approveBtn?.addEventListener('click', () => {
-              statusPill.textContent = 'APPROVED';
-              statusPill.className = 'status-pill status-completed';
-              actionsRow.remove();
-              appendChatBubble('Aether AI', 'Action approved. Running Mongo user deletion workflow. User testuser successfully removed from coremesh-prod-use2.');
-            });
-
-            rejectBtn?.addEventListener('click', () => {
-              statusPill.textContent = 'DENIED';
-              statusPill.className = 'status-pill status-denied';
-              actionsRow.remove();
-              appendChatBubble('Aether AI', 'Action denied. Operation cancelled.');
-            });
-          }
-        }
-
-        if (data.followup) {
-          setTimeout(() => {
-            const followupTyping = showSREAgentTyping('Aether AI is reasoning...');
-            setTimeout(() => {
-              followupTyping.remove();
-              const followupRow = appendChatBubble('Aether AI', '');
-              const followupEl = followupRow.querySelector('.chat-p-text');
-              
-              // Custom faster typing speed for longer followup text
-              let idx = 0;
-              const followupInterval = setInterval(() => {
-                followupEl.innerHTML += data.followup.charAt(idx);
-                idx++;
-                if (idx >= data.followup.length) {
-                  clearInterval(followupInterval);
-                }
-                sreagentChatFeed.scrollTop = sreagentChatFeed.scrollHeight;
-              }, 6);
-            }, 800);
-          }, 600);
-        }
-      });
-
-    }, 1000);
+      if (promptId === 'b') {
+        const approveBtn = row.querySelector('#sreagent-cab-approve-btn');
+        const rejectBtn = row.querySelector('#sreagent-cab-reject-btn');
+        const statusPill = row.querySelector('#sreagent-cab-card-status');
+        const actions = row.querySelector('#sreagent-cab-actions');
+        approveBtn?.addEventListener('click', () => {
+          statusPill.textContent = 'APPROVED';
+          statusPill.className = 'status-pill status-completed';
+          actions?.remove();
+          appendChatBubble('Aether AI', 'CAB approval recorded. Safely removed testuser from coremesh-prod-use2.');
+          appendAuditEntry('AETHER AI', 'CAB Approved: delete testuser', 'coremesh-prod-use2', 'ok');
+        });
+        rejectBtn?.addEventListener('click', () => {
+          statusPill.textContent = 'DENIED';
+          statusPill.className = 'status-pill status-denied';
+          actions?.remove();
+          appendChatBubble('Aether AI', 'Operation denied cleanly. Zero cluster mutations executed.');
+          appendAuditEntry('AETHER AI', 'CAB Denied: delete testuser', 'Aborted safely', 'danger');
+        });
+      }
+    }, 380);
   }
 
-  // Suggestion chips click event
-  const chips = document.querySelectorAll('.slack-chip');
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const promptId = chip.getAttribute('data-prompt-id');
-      triggerSREAgentChip(promptId);
-    });
+  document.querySelectorAll('.slack-chip').forEach((chip) => {
+    chip.addEventListener('click', () => triggerSREAgentChip(chip.getAttribute('data-prompt-id')));
   });
 
-  // Custom text send in chat
+  document.getElementById('lab-sre-quick-probe')?.addEventListener('click', () => triggerSREAgentChip('a'));
+
+  function sendCustomSREAgentText() {
+    const text = sreagentChatInput?.value.trim();
+    if (!text) return;
+    sreagentChatInput.value = '';
+    appendChatBubble('Alex Rivera', text, true);
+    if (sreStatusLabel) sreStatusLabel.textContent = 'Analyzing...';
+    appendAuditEntry('AETHER AI', `Custom prompt`, text.slice(0, 42), 'ai');
+    setTimeout(() => {
+      if (text.toLowerCase().includes('pod') || text.toLowerCase().includes('slow')) {
+        selectInspectorSpan('jvm-gc');
+        appendChatBubble('Aether AI', 'Probed coremesh-prod-use2: JVM GC thrashing and pool contention surfaced in Span Inspector.');
+      } else {
+        appendChatBubble('Aether AI', `Parsed "${text}". Try the quick probes above or click any trace span on the right to inspect live node diagnostics.`);
+      }
+      if (sreStatusLabel) sreStatusLabel.textContent = 'Idle · Ready';
+    }, 450);
+  }
+
   sreagentChatSend?.addEventListener('click', sendCustomSREAgentText);
   sreagentChatInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendCustomSREAgentText();
   });
 
-  function sendCustomSREAgentText() {
-    const text = sreagentChatInput.value.trim();
-    if (!text) return;
-
-    sreagentChatInput.value = '';
-    appendChatBubble('Alex Rivera', text, true);
-
-    const typing = showSREAgentTyping('Parsing user request parameters...');
-    setTimeout(() => {
-      typing.remove();
-      const responseRow = appendChatBubble('Aether AI', '');
-      const responseEl = responseRow.querySelector('.chat-p-text');
-      typewriteText(responseEl, `Received request: "${text}". I am a simulated agent interface. Please click one of the pre-defined suggestion chips above to demonstrate my automated SRE checks and memory recall capabilities!`);
-    }, 1000);
-  }
-
-  // === SSP Happy Path ===
+  // ========================================================================
+  // SYSTEM 03: AEGISFLOW GOVERNANCE ENGINE (COMPLETELY REDESIGNED)
+  // ========================================================================
   const govportalFormSubmit = document.getElementById('govportal-form-submit');
   const govportalFormItem = document.getElementById('govportal-form-item');
+  const govportalFormItemDisplay = document.getElementById('govportal-form-item-display');
   const govportalToggleFields = document.getElementById('govportal-toggle-fields');
+  const govportalPmStandalone = document.getElementById('govportal-pm-standalone');
+  const preflightPreviewEl = document.getElementById('govportal-preflight-preview');
 
   const govportalViewForm = document.getElementById('govportal-view-form');
   const govportalViewJira = document.getElementById('govportal-view-jira');
   const govportalViewSlack = document.getElementById('govportal-view-slack');
   const govportalViewEmail = document.getElementById('govportal-view-email');
 
-  // Open SSP Catalog Modal
-  document.getElementById('govportal-open-catalog-btn')?.addEventListener('click', () => {
-    openModal('govportal-catalog');
+  function getActivePmTicket() {
+    if (govportalFormItem?.value === 'toggle') {
+      return document.getElementById('govportal-form-pmticket')?.value || 'CHG-50122';
+    }
+    return document.getElementById('govportal-form-pmticket-alt')?.value || 'CHG-50122';
+  }
+
+  function updatePreflightPreview() {
+    if (!preflightPreviewEl) return;
+    const item = govportalFormItem?.value || 'toggle';
+    const label = govportalFormItemDisplay?.value || 'Feature Toggle';
+    const pod = document.getElementById('govportal-form-pod')?.value || 'coremesh-prod-use2';
+    const org = document.getElementById('govportal-form-org')?.value || 'org-acme-8842';
+    const payload = {
+      workflow: item,
+      displayName: label,
+      targetPod: pod,
+      organizationId: org,
+      pmApprovalTicket: getActivePmTicket(),
+      governanceGate: 'JIRA + CAB_REQUIRED',
+      gitopsTarget: `clusters/${pod}/tenants/${org}.yaml`,
+    };
+    if (item === 'toggle') {
+      payload.toggleConfig = {
+        id: document.getElementById('govportal-form-toggleid')?.value || 'CLDN-4821',
+        action: document.getElementById('govportal-form-action')?.value || 'Add',
+        value: document.getElementById('govportal-form-value')?.value || 'True',
+      };
+    }
+    preflightPreviewEl.textContent = JSON.stringify(payload, null, 2);
+  }
+
+  ['govportal-form-pod', 'govportal-form-org', 'govportal-form-toggleid', 'govportal-form-action', 'govportal-form-value', 'govportal-form-pmticket', 'govportal-form-pmticket-alt']
+    .forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updatePreflightPreview);
+      document.getElementById(id)?.addEventListener('change', updatePreflightPreview);
+    });
+
+  function applyWorkflowSelection(val, name) {
+    if (govportalFormItem) govportalFormItem.value = val;
+    if (govportalFormItemDisplay) govportalFormItemDisplay.value = name;
+    const isToggle = val === 'toggle';
+    if (govportalToggleFields) govportalToggleFields.style.display = isToggle ? 'block' : 'none';
+    if (govportalPmStandalone) govportalPmStandalone.classList.toggle('hidden', isToggle);
+    document.querySelectorAll('.lab-gov-preset-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-gov-preset') === val);
+    });
+    updatePreflightPreview();
+  }
+
+  document.querySelectorAll('.lab-gov-preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyWorkflowSelection(btn.getAttribute('data-gov-preset'), btn.getAttribute('data-gov-label'));
+      resetSSPStepper();
+    });
   });
 
-  // SSP Catalog Modal Logic (Category Filtering & Search)
-  const catalogCatBtns = document.querySelectorAll('.catalog-cat-btn');
-  const catalogItemCards = document.querySelectorAll('.catalog-item-card');
-  const govportalSelectCatalogBtn = document.getElementById('govportal-select-catalog-btn');
+  document.getElementById('govportal-open-catalog-btn')?.addEventListener('click', () => openModal('govportal-catalog'));
+
   const catalogSearchInput = document.getElementById('catalog-search-input');
+  const catalogCatBtns = document.querySelectorAll('.catalog-cat-btn');
+  const catalogCards = document.querySelectorAll('.catalog-item-card');
 
   function filterCatalog() {
-    const query = catalogSearchInput?.value.toLowerCase() || '';
-    const activeCatBtn = document.querySelector('.catalog-cat-btn.active');
-    const cat = activeCatBtn ? activeCatBtn.getAttribute('data-catalog-cat') : 'all';
-    
-    catalogItemCards.forEach(card => {
-      const name = card.querySelector('.catalog-item-name')?.textContent.toLowerCase() || '';
-      const desc = card.querySelector('.catalog-item-desc')?.textContent.toLowerCase() || '';
+    const query = (catalogSearchInput?.value || '').toLowerCase();
+    const cat = document.querySelector('.catalog-cat-btn.active')?.getAttribute('data-catalog-cat') || 'all';
+    catalogCards.forEach((card) => {
+      const text = `${card.querySelector('.catalog-item-name')?.textContent || ''} ${card.querySelector('.catalog-item-desc')?.textContent || ''}`.toLowerCase();
       const itemCat = card.getAttribute('data-cat');
-      
-      const matchesCat = (cat === 'all' || itemCat === cat);
-      const matchesSearch = (name.includes(query) || desc.includes(query));
-      
-      if (matchesCat && matchesSearch) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
+      card.classList.toggle('hidden', !((cat === 'all' || itemCat === cat) && text.includes(query)));
     });
   }
 
   catalogSearchInput?.addEventListener('input', filterCatalog);
-
-  catalogCatBtns.forEach(btn => {
+  catalogCatBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      catalogCatBtns.forEach(b => b.classList.remove('active'));
+      catalogCatBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       filterCatalog();
     });
   });
 
-  catalogItemCards.forEach(card => {
+  catalogCards.forEach((card) => {
     card.addEventListener('click', () => {
-      catalogItemCards.forEach(c => c.classList.remove('active'));
+      catalogCards.forEach((c) => c.classList.remove('active'));
       card.classList.add('active');
+    });
+    card.addEventListener('dblclick', () => {
+      document.getElementById('govportal-select-catalog-btn')?.click();
     });
   });
 
-  govportalSelectCatalogBtn?.addEventListener('click', () => {
-    const activeCard = document.querySelector('.catalog-item-card.active');
-    if (activeCard) {
-      const val = activeCard.getAttribute('data-workflow-value');
-      const name = activeCard.querySelector('.catalog-item-name')?.textContent || '';
-      
-      const govportalFormItemDisplay = document.getElementById('govportal-form-item-display');
-      
-      if (govportalFormItem && govportalFormItemDisplay) {
-        govportalFormItem.value = val;
-        govportalFormItemDisplay.value = name;
-        govportalFormItem.dispatchEvent(new Event('change'));
-      }
-      closeModal('govportal-catalog');
-    }
+  document.getElementById('govportal-select-catalog-btn')?.addEventListener('click', () => {
+    const active = document.querySelector('.catalog-item-card.active');
+    if (!active) return;
+    applyWorkflowSelection(
+      active.getAttribute('data-workflow-value'),
+      active.querySelector('.catalog-item-name')?.textContent || '',
+    );
+    closeModal('govportal-catalog');
+    resetSSPStepper();
   });
 
-  // Change fields based on catalog item
-  govportalFormItem?.addEventListener('change', (e) => {
-    if (e.target.value === 'toggle') {
-      govportalToggleFields.style.display = 'block';
-    } else {
-      govportalToggleFields.style.display = 'none';
-    }
-  });
-
-  // Governance stepper elements
   const govportalSteps = {
     1: document.getElementById('govportal-step-1'),
     2: document.getElementById('govportal-step-2'),
     3: document.getElementById('govportal-step-3'),
     4: document.getElementById('govportal-step-4'),
-    5: document.getElementById('govportal-step-5')
+    5: document.getElementById('govportal-step-5'),
   };
 
   function setSSPStepState(stepNum, state, message = '') {
     const stepEl = govportalSteps[stepNum];
     if (!stepEl) return;
-
     stepEl.className = `govportal-step ${state}`;
     const statusText = stepEl.querySelector('.govportal-step-status');
     if (statusText && message) statusText.textContent = message;
-
     const iconEl = stepEl.querySelector('.govportal-step-icon');
+    if (!iconEl) return;
     if (state === 'completed') {
-      iconEl.innerHTML = '<i data-lucide="check" style="width:12px;height:12px;stroke-width:3px;"></i>';
-    } else if (state === 'current') {
-      iconEl.innerHTML = stepNum;
-      iconEl.style.backgroundColor = '';
-      iconEl.style.borderColor = '';
+      iconEl.innerHTML = '<i data-lucide="check"></i>';
     } else if (state === 'failed') {
-      iconEl.innerHTML = '<i data-lucide="x" style="width:12px;height:12px;stroke-width:3px;color:#ffffff;"></i>';
-      iconEl.style.backgroundColor = '#dc2626';
-      iconEl.style.borderColor = '#dc2626';
+      iconEl.innerHTML = '<i data-lucide="x"></i>';
+    } else {
+      iconEl.textContent = String(stepNum);
     }
     refreshIcons();
+  }
+
+  let govStageTimer = null;
+  let govApproveTimer = null;
+
+  function showGovStageView(activeView) {
+    [govportalViewForm, govportalViewJira, govportalViewSlack, govportalViewEmail].forEach((v) => {
+      v?.classList.toggle('active', v === activeView);
+    });
   }
 
   function resetSSPStepper() {
-    setSSPStepState(1, 'current', 'Pending form inputs...');
-    setSSPStepState(2, '', 'Not started');
-    setSSPStepState(3, '', 'Not started');
-    setSSPStepState(4, '', 'Not started');
-    setSSPStepState(5, '', 'Not started');
-    
-    // Restore default step icon contents
-    for (let i = 2; i <= 5; i++) {
-      if (govportalSteps[i]) govportalSteps[i].querySelector('.govportal-step-icon').innerHTML = i;
+    if (govStageTimer) {
+      clearTimeout(govStageTimer);
+      govStageTimer = null;
     }
-
-    govportalViewForm.classList.add('active');
-    govportalViewJira.classList.remove('active');
-    govportalViewSlack.classList.remove('active');
-    govportalViewEmail.classList.remove('active');
+    if (govApproveTimer) {
+      clearTimeout(govApproveTimer);
+      govApproveTimer = null;
+    }
+    setSSPStepState(1, 'current', 'Ready for parameters');
+    setSSPStepState(2, '', 'Awaiting submit');
+    setSSPStepState(3, '', 'Pending review');
+    setSSPStepState(4, '', 'Queued');
+    setSSPStepState(5, '', 'Pending completion');
+    showGovStageView(govportalViewForm);
+    const actionsRow = document.getElementById('govportal-slack-actions-row');
+    if (actionsRow) actionsRow.style.display = 'flex';
+    govportalViewSlack?.querySelectorAll('.govportal-rollback-log, .govportal-restart-wrap').forEach((n) => n.remove());
+    updatePreflightPreview();
   }
 
+  document.getElementById('govportal-reset-stage-btn')?.addEventListener('click', resetSSPStepper);
+
   govportalFormSubmit?.addEventListener('click', () => {
-    const selectedItem = govportalFormItem.value;
-    const displayValue = document.getElementById('govportal-form-item-display').value;
+    const selectedItem = govportalFormItem?.value || 'toggle';
+    const displayValue = govportalFormItemDisplay?.value || 'Feature Toggle';
     const pod = document.getElementById('govportal-form-pod').value;
     const org = document.getElementById('govportal-form-org').value;
-    const pmTicket = document.getElementById('govportal-form-pmticket').value;
+    const pmTicket = getActivePmTicket();
 
-    setSSPStepState(1, 'completed', 'Validated change request parameters.');
+    setSSPStepState(1, 'completed', 'Schema & RBAC validated');
+    setSSPStepState(2, 'current', 'Minting JIRA ticket...');
+    showGovStageView(govportalViewJira);
 
-    govportalViewForm.classList.remove('active');
-    govportalViewJira.classList.add('active');
+    const jiraKeyEl = document.getElementById('govportal-jira-key');
+    const jiraSumEl = document.getElementById('govportal-jira-summary');
+    const jiraDescEl = document.getElementById('govportal-jira-desc');
+    const jiraStatEl = document.getElementById('govportal-jira-status');
 
-    const govportalJiraKey = document.getElementById('govportal-jira-key');
-    const govportalJiraSummary = document.getElementById('govportal-jira-summary');
-    const govportalJiraDesc = document.getElementById('govportal-jira-desc');
-    const govportalJiraStatus = document.getElementById('govportal-jira-status');
-
-    govportalJiraStatus.textContent = 'READY FOR CAB APPROVAL';
-    govportalJiraStatus.className = 'jira-status-badge yellow';
-
-    if (selectedItem === 'toggle') {
-      const toggleId = document.getElementById('govportal-form-toggleid').value;
-      const act = document.getElementById('govportal-form-action').value;
-      const val = document.getElementById('govportal-form-value').value;
-
-      govportalJiraKey.textContent = 'CHG-50284';
-      govportalJiraSummary.textContent = `[AegisFlow] Feature Toggle ${toggleId} | Pod ${pod} | Org ${org}`;
-      govportalJiraDesc.textContent = `Governed Change Request submitted via AegisFlow. Action: ${act} toggle ${toggleId} to ${val}. Associated project manager validation ticket: ${pmTicket}.`;
-    } else if (selectedItem === 'executor') {
-      govportalJiraKey.textContent = 'CHG-50285';
-      govportalJiraSummary.textContent = `[AegisFlow] Mongo Logs Export | Pod ${pod} | Org ${org}`;
-      govportalJiraDesc.textContent = `Governed Logs Export Request submitted via AegisFlow. Target Org ID: ${org} on Pod ${pod}. Associated PM security clearance ticket: ${pmTicket}.`;
-    } else {
-      const randKey = Math.floor(100000 + Math.random() * 900000);
-      govportalJiraKey.textContent = `CHG-${randKey}`;
-      govportalJiraSummary.textContent = `[AegisFlow] ${displayValue} | Pod ${pod} | Org ${org}`;
-      govportalJiraDesc.textContent = `Governed change execution workflow "${displayValue}" requested on namespace ${pod} for tenant organization ${org}. Associated authorization reference ticket: ${pmTicket}.`;
+    const chgId = selectedItem === 'toggle' ? 'CHG-50284' : selectedItem === 'executor' ? 'CHG-50285' : `CHG-${Math.floor(50300 + Math.random() * 600)}`;
+    if (jiraKeyEl) jiraKeyEl.textContent = chgId;
+    if (jiraSumEl) jiraSumEl.textContent = `[AegisFlow] ${displayValue} | ${pod} | ${org}`;
+    if (jiraDescEl) jiraDescEl.textContent = `Governed change request "${displayValue}" targeting ${pod} (${org}). Linked PM authorization: ${pmTicket}.`;
+    if (jiraStatEl) {
+      jiraStatEl.textContent = 'READY FOR CAB APPROVAL';
+      jiraStatEl.className = 'jira-status-badge';
     }
 
-    setTimeout(() => {
-      setSSPStepState(2, 'completed', 'Jira change ticket generated.');
-      setSSPStepState(3, 'current', 'Awaiting CAB Approval check...');
+    if (govStageTimer) clearTimeout(govStageTimer);
+    if (govApproveTimer) clearTimeout(govApproveTimer);
+    govportalViewSlack?.querySelectorAll('.govportal-rollback-log, .govportal-restart-wrap').forEach((n) => n.remove());
 
-      govportalViewJira.classList.remove('active');
-      govportalViewSlack.classList.add('active');
+    appendAuditEntry('AEGISFLOW', `Created ${chgId}`, `${displayValue} · ${pod}`, 'warn');
 
-      const govportalSlackCardTitle = document.getElementById('govportal-slack-card-title');
-      const govportalSlackCardGrid = document.getElementById('govportal-slack-card-grid');
-      const govportalSlackActions = document.getElementById('govportal-slack-actions-row');
-      const govportalSlackStatus = document.getElementById('govportal-slack-card-status');
+    govStageTimer = setTimeout(() => {
+      govStageTimer = null;
+      setSSPStepState(2, 'completed', `${chgId} created`);
+      setSSPStepState(3, 'current', 'Awaiting CAB decision');
+      showGovStageView(govportalViewSlack);
 
-      govportalSlackStatus.textContent = 'AWAITING APPROVAL';
-      govportalSlackStatus.className = 'status-pill status-pending';
+      const titleEl = document.getElementById('govportal-slack-card-title');
+      const gridEl = document.getElementById('govportal-slack-card-grid');
+      const actionsRow = document.getElementById('govportal-slack-actions-row');
+      const statusEl = document.getElementById('govportal-slack-card-status');
 
-      govportalSlackActions.style.display = 'flex';
-
-      if (selectedItem === 'toggle') {
-        const toggleId = document.getElementById('govportal-form-toggleid').value;
-        const val = document.getElementById('govportal-form-value').value;
-        
-        govportalSlackCardTitle.textContent = 'Feature Toggle Request';
-        govportalSlackCardGrid.innerHTML = `
-          <div class="slack-card-field"><span class="slack-card-field-label">Action</span><span class="slack-card-field-val">Toggle Configuration</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Toggle ID</span><span class="slack-card-field-val font-mono">${toggleId}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Value</span><span class="slack-card-field-val">${val}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Pod Scope</span><span class="slack-card-field-val font-mono">${pod}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">PM Reference</span><span class="slack-card-field-val font-mono">${pmTicket}</span></div>
-        `;
-      } else if (selectedItem === 'executor') {
-        govportalSlackCardTitle.textContent = 'Mongo Logs Export';
-        govportalSlackCardGrid.innerHTML = `
-          <div class="slack-card-field"><span class="slack-card-field-label">Action</span><span class="slack-card-field-val">DB Export (Encrypted)</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Target Pod</span><span class="slack-card-field-val font-mono">${pod}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Target Org</span><span class="slack-card-field-val font-mono">${org}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">PM Reference</span><span class="slack-card-field-val font-mono">${pmTicket}</span></div>
-        `;
-      } else {
-        govportalSlackCardTitle.textContent = displayValue;
-        govportalSlackCardGrid.innerHTML = `
+      if (titleEl) titleEl.textContent = displayValue;
+      if (statusEl) {
+        statusEl.textContent = 'AWAITING CAB';
+        statusEl.className = 'status-pill status-pending';
+      }
+      if (actionsRow) actionsRow.style.display = 'flex';
+      if (gridEl) {
+        gridEl.innerHTML = `
           <div class="slack-card-field"><span class="slack-card-field-label">Workflow</span><span class="slack-card-field-val">${displayValue}</span></div>
+          <div class="slack-card-field"><span class="slack-card-field-label">JIRA Advisory</span><span class="slack-card-field-val font-mono">${chgId}</span></div>
           <div class="slack-card-field"><span class="slack-card-field-label">Target Pod</span><span class="slack-card-field-val font-mono">${pod}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Target Org</span><span class="slack-card-field-val font-mono">${org}</span></div>
-          <div class="slack-card-field"><span class="slack-card-field-label">Reference</span><span class="slack-card-field-val font-mono">${pmTicket}</span></div>
+          <div class="slack-card-field"><span class="slack-card-field-label">Tenant / PM Ref</span><span class="slack-card-field-val font-mono">${org} · ${pmTicket}</span></div>
         `;
       }
-    }, 1500);
+    }, 950);
   });
 
-  // Slack CAB Approve click
+  document.getElementById('govportal-slack-open-jira')?.addEventListener('click', () => {
+    showGovStageView(govportalViewJira);
+  });
+
   document.getElementById('govportal-slack-approve-btn')?.addEventListener('click', () => {
-    const govportalSlackStatus = document.getElementById('govportal-slack-card-status');
-    const govportalSlackActions = document.getElementById('govportal-slack-actions-row');
-    const selectedItem = govportalFormItem.value;
+    const statusEl = document.getElementById('govportal-slack-card-status');
+    const actionsRow = document.getElementById('govportal-slack-actions-row');
+    const displayValue = govportalFormItemDisplay?.value || 'Workflow';
+    const pod = document.getElementById('govportal-form-pod').value;
 
-    govportalSlackStatus.textContent = 'APPROVED';
-    govportalSlackStatus.className = 'status-pill status-completed';
-    govportalSlackActions.style.display = 'none';
+    if (statusEl) {
+      statusEl.textContent = 'APPROVED';
+      statusEl.className = 'status-pill status-completed';
+    }
+    if (actionsRow) actionsRow.style.display = 'none';
 
-    setSSPStepState(3, 'completed', 'CAB authorized change request.');
-    setSSPStepState(4, 'current', 'Applying changes in cluster...');
+    setSSPStepState(3, 'completed', 'CAB authorized change');
+    setSSPStepState(4, 'current', 'Applying via GitOps...');
+    appendAuditEntry('AEGISFLOW', `CAB Approved: ${displayValue}`, `Syncing ${pod}`, 'ok');
 
-    setTimeout(() => {
-      setSSPStepState(4, 'completed', 'GitOps config synchronization complete.');
-      setSSPStepState(5, 'current', 'Dispatching deliverables...');
+    if (govApproveTimer) clearTimeout(govApproveTimer);
+    govApproveTimer = setTimeout(() => {
+      govApproveTimer = null;
+      setSSPStepState(4, 'completed', 'GitOps cluster sync complete');
+      setSSPStepState(5, 'completed', 'Audit receipt dispatched');
+      showGovStageView(govportalViewEmail);
 
-      setTimeout(() => {
-        setSSPStepState(5, 'completed', 'Audit ledger compiled & notification emailed.');
+      const emailSub = document.getElementById('govportal-email-subject');
+      const emailBody = govportalViewEmail?.querySelector('.email-body');
+      const wfRef = `wf-${Math.floor(1000 + Math.random() * 9000)}`;
+      if (emailSub) emailSub.textContent = `Completed: ${displayValue} (${wfRef})`;
 
-        govportalViewSlack.classList.remove('active');
-        govportalViewEmail.classList.add('active');
-
-        const emailSub = document.getElementById('govportal-email-subject');
-        const emailBody = govportalViewEmail.querySelector('.email-body');
-
-        // Reset key reveal button
-        const keyRevealBtn = document.getElementById('govportal-key-reveal-btn');
-        const keyDisplay = document.getElementById('govportal-fernet-key-display');
-        
-        if (keyRevealBtn) {
-          keyRevealBtn.disabled = false;
-          keyRevealBtn.textContent = 'Reveal Key';
-        }
-        if (keyDisplay) {
-          keyDisplay.textContent = 'gAAAAABmX_k9R...';
-        }
-
-        const displayValue = document.getElementById('govportal-form-item-display').value;
-        if (selectedItem === 'toggle') {
-          const toggleId = document.getElementById('govportal-form-toggleid').value;
-          const val = document.getElementById('govportal-form-value').value;
-          const pod = document.getElementById('govportal-form-pod').value;
-
-          emailSub.textContent = `Completed: governed workflow wf-toggle Feature Toggle applied`;
-          emailBody.innerHTML = `
-            <div class="email-card-branding">
-              <i data-lucide="shield-check" class="email-branding-icon"></i>
-              <h4>AegisFlow Self-Service Portal</h4>
-            </div>
-            <p>Governed feature toggle update completed successfully.</p>
-            
+      if (emailBody) {
+        const isExecutor = govportalFormItem?.value === 'executor';
+        emailBody.innerHTML = isExecutor
+          ? `
+            <p>Encrypted MongoDB logs are compiled using Fernet symmetric encryption (lease TTL: 6 hours).</p>
             <div class="email-metrics-box">
-              <div class="email-metric-row">
-                <span class="email-metric-label">Toggle Reference:</span>
-                <span class="font-mono text-zinc-100 font-bold">${toggleId}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="email-metric-label">FERNET KEY:</span>
+                <code class="email-key-box font-mono" id="govportal-fernet-key-display">gAAAAABmX_k9R...</code>
+                <button type="button" class="email-copy-btn" id="govportal-key-reveal-btn">Reveal Key</button>
               </div>
-              <div class="email-metric-row">
-                <span class="email-metric-label">New Value:</span>
-                <span class="font-mono text-emerald-400 font-bold">${val}</span>
-              </div>
-              <div class="email-metric-row">
-                <span class="email-metric-label">Target Infrastructure:</span>
-                <span class="font-mono">${pod}</span>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;">
+                <span class="email-metric-label">ARCHIVE SIZE:</span>
+                <span class="font-mono">14.2 MB</span>
               </div>
             </div>
-
-            <p class="text-zinc-400 text-xs">A GitOps pull request was automatically merged, updating target configurations. Pods on ${pod} have been synchronized and successfully re-verified.</p>
-            <button class="slack-btn-modal-cancel w-fit mt-4" id="govportal-btn-restart-demo">Start New Change Request</button>
-          `;
-        } else if (selectedItem === 'executor') {
-          const pod = document.getElementById('govportal-form-pod').value;
-          emailSub.textContent = `Completed: governed workflow wf-logs-export Mongo logs export`;
-          emailBody.innerHTML = `
-            <div class="email-card-branding">
-              <i data-lucide="shield-check" class="email-branding-icon"></i>
-              <h4>AegisFlow Self-Service Portal</h4>
-            </div>
-            <p>The requested Mongo logs have been extracted, packaged, and encrypted. Direct file access is provided below.</p>
-            
+            <button type="button" class="lab-gov-submit-btn" id="govportal-btn-restart-demo" style="margin-top:12px;">Start New Change Request</button>`
+          : `
+            <p>Governed change <strong>${displayValue}</strong> verified, merged via GitOps, and reconciled across target pods.</p>
             <div class="email-metrics-box">
-              <div class="email-metric-row">
-                <span class="email-metric-label">Encrypted Log File:</span>
-                <a href="#" class="email-link">Click here to access OneDrive folder</a>
-              </div>
-              <div class="email-metric-row">
-                <span class="email-metric-label">Fernet Decryption Key:</span>
-                <code class="email-key-box" id="govportal-fernet-key-display">gAAAAABmX_k9R...</code>
-                <button class="email-copy-btn" id="govportal-key-reveal-btn">Reveal Key</button>
-              </div>
-              <div class="email-metric-row">
-                <span class="email-metric-label">Total Size:</span>
-                <span>14.2 MB</span>
-              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:6px;"><span class="email-metric-label">TARGET POD</span><span class="font-mono">${pod}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;"><span class="email-metric-label">AUDIT RECEIPT</span><span class="font-mono" style="color:var(--lab-emerald);">${wfRef}</span></div>
             </div>
+            <button type="button" class="lab-gov-submit-btn" id="govportal-btn-restart-demo" style="margin-top:12px;">Start New Change Request</button>`;
 
-            <div class="email-instructions-box">
-              <h5>Decryption Instructions</h5>
-              <p>To decrypt files locally on a terminal with Python cryptography installed, run the following parameters:</p>
-              <code>python decrypt.py logs.enc &lt;fernet_key&gt;</code>
-            </div>
-            <button class="slack-btn-modal-cancel w-fit mt-4" id="govportal-btn-restart-demo">Start New Change Request</button>
-          `;
-          
-          document.getElementById('govportal-key-reveal-btn')?.addEventListener('click', () => {
-            const display = document.getElementById('govportal-fernet-key-display');
-            const btn = document.getElementById('govportal-key-reveal-btn');
-            if (display && btn) {
-              display.textContent = 'gAAAAABmX_k9RzH3p7F4L2K9w5E1N3R9f8g0h2j4k6l8m0o2p4q6r8s0t2u4v6w8x9z==';
-              btn.disabled = true;
-              btn.textContent = 'Copied';
-            }
-          });
-        } else {
-          const pod = document.getElementById('govportal-form-pod').value;
-          emailSub.textContent = `Completed: governed workflow wf-generic ${displayValue} executed`;
-          emailBody.innerHTML = `
-            <div class="email-card-branding">
-              <i data-lucide="shield-check" class="email-branding-icon"></i>
-              <h4>AegisFlow Self-Service Portal</h4>
-            </div>
-            <p>Governed change request for <strong>${displayValue}</strong> completed successfully.</p>
-            
-            <div class="email-metrics-box">
-              <div class="email-metric-row">
-                <span class="email-metric-label">Workflow:</span>
-                <span class="font-mono text-zinc-100 font-bold">${displayValue}</span>
-              </div>
-              <div class="email-metric-row">
-                <span class="email-metric-label">Target Pod:</span>
-                <span class="font-mono">${pod}</span>
-              </div>
-              <div class="email-metric-row">
-                <span class="email-metric-label">Audit Log Ref:</span>
-                <span class="font-mono text-emerald-400 font-bold">wf-${Math.floor(1000 + Math.random() * 9000)}</span>
-              </div>
-            </div>
-
-            <p class="text-zinc-400 text-xs">Governed actions were successfully completed and logged in the immutable security ledger. Deployment states were verified automatically and marked stable.</p>
-            <button class="slack-btn-modal-cancel w-fit mt-4" id="govportal-btn-restart-demo">Start New Change Request</button>
-          `;
-        }
+        document.getElementById('govportal-key-reveal-btn')?.addEventListener('click', (e) => {
+          const disp = document.getElementById('govportal-fernet-key-display');
+          if (disp) disp.textContent = 'gAAAAABmX_k9RzH3p7F4L2K9w5E1N3R9f8g0h2j4k6==';
+          e.currentTarget.textContent = 'Copied';
+          e.currentTarget.disabled = true;
+        });
 
         document.getElementById('govportal-btn-restart-demo')?.addEventListener('click', resetSSPStepper);
-        refreshIcons();
-      }, 1500);
-    }, 1500);
-  });
-
-  // Slack CAB Reject click
-  document.getElementById('govportal-slack-reject-btn')?.addEventListener('click', () => {
-    const govportalSlackStatus = document.getElementById('govportal-slack-card-status');
-    const govportalSlackActions = document.getElementById('govportal-slack-actions-row');
-
-    govportalSlackStatus.textContent = 'REJECTED';
-    govportalSlackStatus.className = 'status-pill status-denied';
-    govportalSlackActions.style.display = 'none';
-
-    setSSPStepState(3, 'failed', 'CAB Approval Denied.');
-    
-    const govportalJiraStatus = document.getElementById('govportal-jira-status');
-    if (govportalJiraStatus) {
-      govportalJiraStatus.textContent = 'CANCELLED / REJECTED';
-      govportalJiraStatus.className = 'jira-status-badge red';
-    }
-
-    // Append rollback logs
-    const rollbackDiv = document.createElement('div');
-    rollbackDiv.className = 'govportal-rollback-log';
-    rollbackDiv.style.marginTop = '15px';
-    rollbackDiv.style.padding = '12px';
-    rollbackDiv.style.background = '#18181b';
-    rollbackDiv.style.border = '1px solid #dc2626';
-    rollbackDiv.style.borderRadius = 'var(--radius-sm)';
-    rollbackDiv.style.fontFamily = 'var(--font-mono)';
-    rollbackDiv.style.fontSize = '0.75rem';
-    rollbackDiv.innerHTML = `
-      <div style="color: #ef4444; font-weight: bold; border-bottom: 1px solid rgba(220, 38, 38, 0.3); padding-bottom: 6px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-        <i data-lucide="shield-alert" style="width: 14px; height: 14px;"></i> AUTOMATED GITOPS ROLLBACK IN PROGRESS
-      </div>
-      <div class="rollback-lines" style="color: #a1a1aa; line-height: 1.4; max-height: 120px; overflow-y: auto;">
-        [system] CAB rejection event received. Aborting change pipeline...<br>
-      </div>
-    `;
-    govportalViewSlack.appendChild(rollbackDiv);
-    refreshIcons();
-
-    const lines = [
-      "[gitops] Reverting configuration pull request...",
-      "[gitops] Restoring replica configuration hashes to parent target standard...",
-      "[k8s] Triggering health verification on target namespace...",
-      "[system] Rollback check complete. Cluster status: stable. Zero configurations altered.",
-      "[jira] Updated ticket status to CANCELLED."
-    ];
-
-    const linesEl = rollbackDiv.querySelector('.rollback-lines');
-    let lineIdx = 0;
-    function addLine() {
-      if (lineIdx < lines.length) {
-        linesEl.innerHTML += `${lines[lineIdx]}<br>`;
-        lineIdx++;
-        setTimeout(addLine, 400);
-      } else {
-        const rejectMsg = document.createElement('div');
-        rejectMsg.innerHTML = `<button class="slack-btn-modal-cancel w-fit mt-4" id="govportal-btn-restart-demo">Start New Change Request</button>`;
-        govportalViewSlack.appendChild(rejectMsg);
-        document.getElementById('govportal-btn-restart-demo')?.addEventListener('click', () => {
-          rollbackDiv.remove();
-          rejectMsg.remove();
-          resetSSPStepper();
-        });
       }
+
+      appendAuditEntry('AEGISFLOW', `Synced & Audited ${displayValue}`, wfRef, 'ok');
+    }, 950);
+  });
+
+  document.getElementById('govportal-slack-reject-btn')?.addEventListener('click', () => {
+    const statusEl = document.getElementById('govportal-slack-card-status');
+    const actionsRow = document.getElementById('govportal-slack-actions-row');
+    const jiraStatEl = document.getElementById('govportal-jira-status');
+
+    if (statusEl) {
+      statusEl.textContent = 'REJECTED';
+      statusEl.className = 'status-pill status-denied';
     }
-    setTimeout(addLine, 400);
+    if (actionsRow) actionsRow.style.display = 'none';
+    if (jiraStatEl) {
+      jiraStatEl.textContent = 'CANCELLED / REJECTED';
+      jiraStatEl.className = 'jira-status-badge red';
+    }
+    setSSPStepState(3, 'failed', 'CAB Denied · Rolling back');
+    appendAuditEntry('AEGISFLOW', 'CAB Denied Change Request', 'Automated GitOps rollback triggered', 'danger');
+
+    const rollbackBox = document.createElement('div');
+    rollbackBox.className = 'slack-card-logs govportal-rollback-log font-mono';
+    rollbackBox.style.marginTop = '12px';
+    rollbackBox.textContent = '[cab] Change denied -> aborting pipeline...\n[gitops] Restoring previous SHA commit...\n[k8s] Cluster verified clean. Zero configs altered.';
+    govportalViewSlack?.appendChild(rollbackBox);
+
+    const restartWrap = document.createElement('div');
+    restartWrap.className = 'govportal-restart-wrap';
+    restartWrap.innerHTML = `<button type="button" class="slack-btn-modal-cancel" style="margin-top:10px;" id="govportal-btn-restart-demo">Reset Change Request</button>`;
+    govportalViewSlack?.appendChild(restartWrap);
+    restartWrap.querySelector('#govportal-btn-restart-demo')?.addEventListener('click', resetSSPStepper);
   });
 
-  // JIRA Link click inside slack card
-  document.getElementById('govportal-slack-open-jira')?.addEventListener('click', () => {
-    govportalViewSlack.classList.remove('active');
-    govportalViewJira.classList.add('active');
-  });
+  updatePreflightPreview();
 
-  // === Ops-Sage alert automation demo ===
-  const opssageTabBtns = document.querySelectorAll('[data-rcagen-tab]');
-  const opssagePanes = document.querySelectorAll('.rcagen-content-pane');
+  // ========================================================================
+  // SYSTEM 04: SENTINEL AUTO-REMEDIATION
+  // ========================================================================
+  const opssageTabBtns = labContainer.querySelectorAll('[data-rcagen-tab]');
+  const opssagePanes = labContainer.querySelectorAll('.rcagen-content-pane');
 
-  opssageTabBtns.forEach(btn => {
+  opssageTabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetTab = btn.getAttribute('data-rcagen-tab');
-      opssageTabBtns.forEach(b => b.classList.remove('active'));
+      opssageTabBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      opssagePanes.forEach(pane => {
-        const isTarget = pane.getAttribute('id') === `rcagen-tab-${targetTab}`;
-        pane.classList.toggle('active', isTarget);
+      opssagePanes.forEach((pane) => {
+        pane.classList.toggle('active', pane.getAttribute('id') === `rcagen-tab-${targetTab}`);
       });
     });
   });
 
   const opssageScenarios = {
     heap: {
-      title: 'heap-scale-v2 · JVM heap above 90%',
+      title: 'heap-scale-v2 · JVM heap > 90%',
       steps: [
-        'Alert matched to runbook heap-scale-v2',
-        'Validate: single pod spike confirmed on coremesh-prod-use2',
-        'Validate: no active deployment in progress',
-        'Validate: heap trend sustained &gt; 5 minutes',
-        'Execute: AegisFlow workflow wf-heap-scale (JVM multiplier 1.5x)',
-        'Notify: Slack summary posted to #coremesh-ops-alerts',
+        'Matched alert -> runbook heap-scale-v2',
+        'Validated single-pod spike on coremesh-prod-use2',
+        'Verified no conflicting deploy in progress',
+        'Executed AegisFlow wf-heap-scale (1.5x multiplier)',
+        'Heap normalized to 45% · 0 humans paged',
       ],
-      result: 'Complete: heap reduced to 45% baseline. On-call not paged.',
-      actionLog: {
-        alert: 'JVM heap utilization above 90%',
-        action: 'heap-scale-v2',
-        pod: 'coremesh-prod-use2',
-      },
+      result: 'Complete: heap stabilized at 45%. On-call undisturbed.',
+      actionLog: { alert: 'JVM heap > 90%', action: 'heap-scale-v2', pod: 'coremesh-prod-use2' },
     },
     latency: {
       title: 'conn-pool-scale · API latency p99 high',
       steps: [
-        'Alert matched to runbook conn-pool-scale',
-        'Validate: DB connection pool at capacity (100/100)',
-        'Validate: no open Sev-1 incidents',
-        'Execute: scale pool ConfigMap 100 → 200',
-        'Execute: rolling restart auth-service pods',
-        'Notify: latency p99 back under 120ms',
+        'Matched alert -> runbook conn-pool-scale',
+        'Confirmed DB pool saturated (100/100)',
+        'Verified zero open Sev-1 freezes',
+        'Scaled ConfigMap pool 100 -> 200 & rolled pods',
+        'p99 latency dropped under 120ms · 0 humans paged',
       ],
-      result: 'Complete: connection pool scaled. On-call not paged.',
-      actionLog: {
-        alert: 'API latency p99 &gt; 2500ms',
-        action: 'conn-pool-scale',
-        pod: 'coremesh-prod-use2',
-      },
+      result: 'Complete: pool expanded. On-call undisturbed.',
+      actionLog: { alert: 'API latency p99 > 2500ms', action: 'conn-pool-scale', pod: 'coremesh-prod-use2' },
     },
     disk: {
-      title: 'log-rotate-sweep · disk usage high',
+      title: 'log-rotate-sweep · disk usage > 85%',
       steps: [
-        'Alert matched to runbook log-rotate-sweep',
-        'Validate: growth is log volume, not data disk',
-        'Validate: node pool coremesh-prod-apse1 healthy',
-        'Execute: log rotation job triggered on worker pool',
-        'Notify: disk usage reduced to 62%',
+        'Matched alert -> runbook log-rotate-sweep',
+        'Confirmed ephemeral log partition growth only',
+        'Triggered compressed log sweep on apse1 nodes',
+        'Worker pool disk reclaimed to 62% · 0 humans paged',
       ],
-      result: 'Complete: log sweep finished. On-call not paged.',
-      actionLog: {
-        alert: 'Disk usage &gt; 85% on worker pool',
-        action: 'log-rotate-sweep',
-        pod: 'coremesh-prod-apse1',
-      },
+      result: 'Complete: disk usage reduced to 62%. On-call undisturbed.',
+      actionLog: { alert: 'Disk > 85% worker pool', action: 'log-rotate-sweep', pod: 'coremesh-prod-apse1' },
     },
   };
 
-  const opssageProgressPanel = document.getElementById('opssage-progress-panel');
-  const opssageProgressTitle = document.getElementById('opssage-progress-title');
-  const opssageProgressStatus = document.getElementById('opssage-progress-status');
-  const opssageChecklist = document.getElementById('opssage-checklist');
-  const opssageProgressBar = document.getElementById('opssage-progress-bar');
-  const opssageProgressLog = document.getElementById('opssage-progress-log');
-  const opssageActionLogBody = document.getElementById('opssage-action-log-body');
+  let queuedCount = 3;
+  let healedCount = 2;
+  const kpiQueued = document.getElementById('sentinel-kpi-queued');
+  const kpiHealed = document.getElementById('sentinel-kpi-healed');
+  const progressTitle = document.getElementById('opssage-progress-title');
+  const progressStatus = document.getElementById('opssage-progress-status');
+  const checklistEl = document.getElementById('opssage-checklist');
+  const progressBarEl = document.getElementById('opssage-progress-bar');
+  const progressLogEl = document.getElementById('opssage-progress-log');
+  const actionLogBody = document.getElementById('opssage-action-log-body');
 
-  document.querySelectorAll('.opssage-process-btn').forEach(btn => {
+  document.querySelectorAll('.opssage-process-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-opssage-id');
       const scenario = opssageScenarios[id];
       if (!scenario || btn.disabled) return;
 
       btn.disabled = true;
+      btn.textContent = 'Running...';
       const statusEl = document.getElementById(`opssage-status-${id}`);
       if (statusEl) {
-        statusEl.textContent = 'Processing';
-        statusEl.className = 'status-pill status-pending';
+        statusEl.textContent = 'Validating';
+        statusEl.className = 'status-pill status-executing';
       }
 
-      opssageProgressPanel?.classList.remove('hidden');
-      if (opssageProgressTitle) opssageProgressTitle.textContent = scenario.title;
-      if (opssageProgressStatus) {
-        opssageProgressStatus.textContent = 'VALIDATING';
-        opssageProgressStatus.className = 'status-pill status-pending';
+      if (progressTitle) progressTitle.textContent = scenario.title;
+      if (progressStatus) {
+        progressStatus.textContent = 'VALIDATING';
+        progressStatus.className = 'status-pill status-pending';
       }
-      if (opssageChecklist) opssageChecklist.innerHTML = '';
-      if (opssageProgressBar) opssageProgressBar.style.width = '0%';
-      if (opssageProgressLog) opssageProgressLog.textContent = 'Starting validation pipeline...';
+      if (checklistEl) checklistEl.innerHTML = '';
+      if (progressBarEl) progressBarEl.style.width = '10%';
+      if (progressLogEl) progressLogEl.textContent = 'Evaluating pre-remediation guardrails...';
+
+      appendAuditEntry('SENTINEL', `Validating ${scenario.actionLog.action}`, scenario.actionLog.pod, 'warn');
 
       let step = 0;
       const total = scenario.steps.length;
 
-      const runStep = () => {
+      const tick = () => {
         if (step >= total) {
-          if (opssageProgressStatus) {
-            opssageProgressStatus.textContent = 'COMPLETE';
-            opssageProgressStatus.className = 'status-pill status-completed';
+          queuedCount = Math.max(0, queuedCount - 1);
+          healedCount += 1;
+          if (kpiQueued) kpiQueued.textContent = `${queuedCount} Waiting`;
+          if (kpiHealed) kpiHealed.textContent = `${healedCount} Auto-Healed`;
+          if (progressStatus) {
+            progressStatus.textContent = 'RESOLVED';
+            progressStatus.className = 'status-pill status-completed';
           }
-          if (opssageProgressBar) opssageProgressBar.style.width = '100%';
-          if (opssageProgressLog) opssageProgressLog.textContent = scenario.result;
+          if (progressBarEl) progressBarEl.style.width = '100%';
+          if (progressLogEl) progressLogEl.textContent = scenario.result;
           if (statusEl) {
             statusEl.textContent = 'Resolved';
             statusEl.className = 'status-pill status-completed';
           }
-          if (opssageActionLogBody && scenario.actionLog) {
+          btn.textContent = 'Resolved';
+          if (actionLogBody && scenario.actionLog) {
             const row = document.createElement('tr');
             row.innerHTML = `
-              <td class="font-mono text-xs">${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC</td>
+              <td class="font-mono">${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false })} UTC</td>
               <td>${scenario.actionLog.alert}</td>
-              <td class="font-mono text-xs">${scenario.actionLog.action}</td>
-              <td><span class="foundation-badge m-0">${scenario.actionLog.pod}</span></td>
-              <td><span class="status-badge complete">Complete</span></td>
+              <td class="font-mono">${scenario.actionLog.action}</td>
+              <td class="font-mono">${scenario.actionLog.pod}</td>
+              <td><span class="status-pill status-completed">Complete</span></td>
               <td>No</td>
             `;
-            opssageActionLogBody.prepend(row);
+            actionLogBody.prepend(row);
           }
+          appendAuditEntry('SENTINEL', `Auto-Healed ${scenario.actionLog.action}`, '0 humans paged', 'ok');
           return;
         }
 
-        if (opssageChecklist) {
-          const item = document.createElement('div');
-          item.className = 'opssage-check-item';
-          item.innerHTML = `<span class="opssage-check-icon pending"></span><span>${scenario.steps[step]}</span>`;
-          opssageChecklist.appendChild(item);
-          setTimeout(() => {
-            item.querySelector('.opssage-check-icon')?.classList.replace('pending', 'done');
-          }, 400);
-        }
+        const item = document.createElement('div');
+        item.className = 'opssage-check-item';
+        item.innerHTML = `<span class="opssage-check-icon"></span><span>${scenario.steps[step]}</span>`;
+        checklistEl?.appendChild(item);
+        setTimeout(() => item.querySelector('.opssage-check-icon')?.classList.add('done'), 220);
 
         const pct = Math.round(((step + 1) / total) * 100);
-        if (opssageProgressBar) opssageProgressBar.style.width = `${pct}%`;
-        if (opssageProgressLog) opssageProgressLog.textContent = scenario.steps[step];
-        if (step >= 2 && opssageProgressStatus) {
-          opssageProgressStatus.textContent = 'EXECUTING';
-        }
+        if (progressBarEl) progressBarEl.style.width = `${pct}%`;
+        if (progressLogEl) progressLogEl.textContent = scenario.steps[step];
+        if (step >= 2 && progressStatus) progressStatus.textContent = 'REMEDIATING';
 
         step++;
-        setTimeout(runStep, 900);
+        setTimeout(tick, 700);
       };
 
-      setTimeout(runStep, 300);
+      setTimeout(tick, 220);
     });
   });
 }

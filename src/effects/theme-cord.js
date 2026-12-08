@@ -11,9 +11,7 @@ export function initThemeCord() {
   const navToggle = document.getElementById('theme-toggle');
 
   const getCurrentTheme = () => {
-    const explicit = document.documentElement.getAttribute('data-theme');
-    if (explicit === 'dark' || explicit === 'light') return explicit;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   };
 
   const syncLabels = (theme) => {
@@ -151,5 +149,7 @@ export function initThemeCord() {
     }
   });
 
-  return { toggle: () => switchThemeWithWipe(handle || navToggle) };
+  window.__toggleSiteTheme = (originEl) => switchThemeWithWipe(originEl || handle || navToggle);
+
+  return { toggle: (originEl) => switchThemeWithWipe(originEl || handle || navToggle) };
 }

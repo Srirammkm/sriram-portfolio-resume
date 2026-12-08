@@ -7,6 +7,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
 import { preview } from 'vite';
+import { calculateExperienceSummary } from '../src/experience-calc.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -48,11 +49,21 @@ function copyFile(src, dest) {
 }
 
 async function screenshotHtml(htmlPath, outPath, width, height, scale = 1) {
+  const resumeRaw = JSON.parse(fs.readFileSync(path.join(root, 'content', 'resume.json'), 'utf8'));
+  const exp = calculateExperienceSummary(resumeRaw.experience);
   const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
     await page.setViewport({ width, height, deviceScaleFactor: scale });
     await page.goto(`file://${htmlPath}`, { waitUntil: 'networkidle0' });
+    await page.evaluate((summary) => {
+      document.querySelectorAll('[data-exp-plus]').forEach((el) => {
+        el.textContent = summary.yearsPlus;
+      });
+      document.querySelectorAll('[data-exp-years-label]').forEach((el) => {
+        el.textContent = summary.yearsText;
+      });
+    }, exp);
     await page.screenshot({ path: outPath, type: 'png' });
     const pxW = width * scale;
     const pxH = height * scale;

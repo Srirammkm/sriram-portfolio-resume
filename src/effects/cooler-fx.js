@@ -65,10 +65,16 @@ function initHeroHiPill() {
     'pointermove',
     (e) => {
       const rect = stage.getBoundingClientRect();
-      tx = e.clientX - rect.left + 16;
-      ty = e.clientY - rect.top + 14;
-      const onControl = Boolean(e.target.closest('a, button, #hero-avatar-frame'));
-      active = !onControl;
+      const rawX = e.clientX - rect.left + 14;
+      const rawY = e.clientY - rect.top + 14;
+      tx = Math.min(Math.max(12, rawX), Math.max(12, rect.width - 48));
+      ty = Math.min(Math.max(12, rawY), Math.max(12, rect.height - 32));
+      const inBusyRegion = Boolean(
+        e.target.closest(
+          'a, button, #hero-avatar-frame, .hero-hud-row, .hero-headline-group, .hero-action-bar'
+        )
+      );
+      active = !inBusyRegion;
       if (active && rx === 0 && ry === 0) {
         rx = tx;
         ry = ty;

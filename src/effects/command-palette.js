@@ -48,17 +48,17 @@ export function initCommandPalette({
     },
     {
       group: 'Navigate',
-      title: 'Jump to Production Systems & Projects',
-      hint: 'RelayOps, Aether AI, AegisFlow, Sentinel, JsonQ',
-      icon: 'box',
-      action: () => scrollToSection('#sec-projects'),
-    },
-    {
-      group: 'Navigate',
       title: 'Jump to Career Architecture',
       hint: 'Salesforce · Thoughtworks · TCS',
       icon: 'git-branch',
       action: () => scrollToSection('#sec-experience'),
+    },
+    {
+      group: 'Navigate',
+      title: 'Jump to Production Systems & Projects',
+      hint: 'RelayOps, Aether AI, AegisFlow, Sentinel, JsonQ',
+      icon: 'box',
+      action: () => scrollToSection('#sec-projects'),
     },
     {
       group: 'Navigate',

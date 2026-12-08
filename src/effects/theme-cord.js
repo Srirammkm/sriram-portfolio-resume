@@ -11,7 +11,7 @@ export function initThemeCord() {
   const navToggle = document.getElementById('theme-toggle');
 
   const getCurrentTheme = () => {
-    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   };
 
   const syncLabels = (theme) => {
@@ -137,17 +137,6 @@ export function initThemeCord() {
   }
 
   navToggle?.addEventListener('click', () => switchThemeWithWipe(navToggle));
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('color-scheme')) {
-      const target = e.matches ? 'dark' : 'light';
-      document.documentElement.removeAttribute('data-theme');
-      const metaColor = document.querySelector('meta[name="color-scheme"]');
-      if (metaColor) metaColor.content = target;
-      syncLabels(target);
-      window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: target } }));
-    }
-  });
 
   window.__toggleSiteTheme = (originEl) => switchThemeWithWipe(originEl || handle || navToggle);
 

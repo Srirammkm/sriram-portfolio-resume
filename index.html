@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   
   <title>Sriram Manikanth | Systems Architect & DevOps SRE</title>
   <meta name="description" content="Sriram Manikanth, platform engineer who turns ops chaos into self-service. 6.3+ years building reliable automation, safer change, and interactive production-grade demos.">
@@ -36,11 +36,11 @@
   
   <script>
     {
-      const colorScheme = localStorage.getItem("color-scheme");
-      if (colorScheme) {
-        document.documentElement.setAttribute('data-theme', colorScheme);
-        document.querySelector('meta[name="color-scheme"]').content = colorScheme;
-      }
+      const stored = localStorage.getItem("color-scheme");
+      const theme = stored === "dark" || stored === "light" ? stored : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const metaColor = document.querySelector('meta[name="color-scheme"]');
+      if (metaColor) metaColor.content = theme;
     }
   </script>
   
@@ -288,7 +288,7 @@
           <div class="trust-strip-logos" aria-label="Companies, open source, and live stats">
             <span class="trust-logo-item"><img src="/assets/logos/salesforce.svg" alt="" width="15" height="15" /> Salesforce</span>
             <span class="trust-logo-item"><img src="/assets/logos/thoughtworks.svg" alt="" class="trust-logo-mark--thoughtworks" /> Thoughtworks</span>
-            <span class="trust-logo-item"><img src="/assets/logos/tcs.svg" alt="" width="18" height="14" /> TCS</span>
+            <span class="trust-logo-item"><img src="/assets/logos/tcs.svg" alt="" width="24" height="15" /> TCS</span>
             <a href="https://pypi.org/project/jsonQ/" class="trust-open-source" target="_blank" rel="noopener noreferrer">
               <span class="social-brand-icon" data-brand-icon="python"></span> OSS: JsonQ
             </a>
@@ -345,15 +345,262 @@
     </section>
 
     <!-- ================================================================
-         01 · PRODUCTION PLATFORMS BENTO + INTERACTIVE OPS LAB
+         01 · REDESIGNED CAREER ARCHITECTURE LEDGER
          ================================================================ -->
-    <section id="sec-projects" class="bp-section" aria-labelledby="projects-title" data-reveal data-sec-label="SEC 01 / SYSTEMS">
+    <section id="sec-experience" class="bp-section experience-panel" aria-labelledby="experience-title" data-reveal data-sec-label="SEC 01 / EXPERIENCE">
       <span class="bp-crosshair bp-crosshair--tl" aria-hidden="true">+</span>
       <span class="bp-crosshair bp-crosshair--tr" aria-hidden="true">+</span>
 
       <div class="bp-section-head">
         <div>
-          <span class="bp-index"><span class="hud-square"></span> [ 01 / PRODUCTION SYSTEMS ]</span>
+          <span class="bp-index"><span class="hud-square"></span> [ 01 / CAREER ARCHITECTURE ]</span>
+          <h2 id="experience-title" class="bp-section-title">6.3+ years building reliable production systems</h2>
+        </div>
+        <button id="reset-skills-btn" class="btn-text-link hidden" title="Clear active skill filter">
+          CLEAR FILTER ×
+        </button>
+      </div>
+
+      <!-- Interactive Proportional Career Span Arc -->
+      <div class="career-arc-bar" role="navigation" aria-label="Career tenure timeline switcher">
+        <button type="button" class="career-arc-seg is-active" data-role-target="role-sf-smts" style="--seg-weight: 1.4;">
+          <img src="/assets/logos/salesforce.svg" alt="" width="13" height="13" />
+          <span class="arc-title">SMTS · Now</span>
+          <span class="arc-dot"></span>
+        </button>
+        <button type="button" class="career-arc-seg" data-role-target="role-sf-sr" style="--seg-weight: 2.2;">
+          <img src="/assets/logos/salesforce.svg" alt="" width="13" height="13" />
+          <span class="arc-title">Sr. DevOps · 2y</span>
+        </button>
+        <button type="button" class="career-arc-seg" data-role-target="role-sf-l2" style="--seg-weight: 1.8;">
+          <img src="/assets/logos/salesforce.svg" alt="" width="13" height="13" />
+          <span class="arc-title">DevOps · 1.6y</span>
+        </button>
+        <button type="button" class="career-arc-seg" data-role-target="role-tw" style="--seg-weight: 1.0;">
+          <img src="/assets/logos/thoughtworks.svg" alt="" class="arc-tw-logo" />
+          <span class="arc-title">Thoughtworks · 9m</span>
+        </button>
+        <button type="button" class="career-arc-seg" data-role-target="role-tcs" style="--seg-weight: 1.4;">
+          <img src="/assets/logos/tcs.svg" alt="" width="22" height="14" />
+          <span class="arc-title">TCS · 1.3y</span>
+        </button>
+      </div>
+
+      <div class="timeline career-ledger">
+        <!-- ROLE 1: SMTS @ Salesforce -->
+        <article id="role-sf-smts" class="timeline-item career-row timeline-item--current spotlight-card">
+          <div class="career-rail">
+            <div class="career-company-badge">
+              <div class="company-logo-wrapper"><img src="/assets/logos/salesforce.svg" alt="Salesforce" class="company-logo-svg logo-salesforce" width="22" height="22" /></div>
+              <div>
+                <h4 class="job-company">Salesforce</h4>
+                <span class="career-date-pill is-live"><span class="live-dot-mini"></span> Mar 2026 — Present</span>
+              </div>
+            </div>
+            <h3 class="job-role">Senior Member of Technical Staff</h3>
+            <span class="career-loc">Bangalore, IN</span>
+            <div class="career-delta-card">
+              <span class="delta-kicker">PARADIGM SHIFT</span>
+              <p>Manual prod tickets → Slack self-service with Temporal &amp; LLM governance.</p>
+            </div>
+          </div>
+
+          <div class="career-stage">
+            <p class="career-headline">Leading ChatOps &amp; autonomous agent architecture across multi-tenant production clusters.</p>
+            <div class="career-skills-row">
+              <span class="career-skill-chip" data-skill-highlight="temporal">Temporal</span>
+              <span class="career-skill-chip" data-skill-highlight="slack">Slack</span>
+              <span class="career-skill-chip" data-skill-highlight="llm">OpenAI / LLMs</span>
+              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
+              <span class="career-skill-chip" data-skill-highlight="python">Python</span>
+              <span class="career-skill-chip" data-skill-highlight="gitops">GitOps</span>
+            </div>
+            <ul class="job-bullets">
+              <li data-skills="chatops temporal slack python llm sre devops">Architected and built <strong>RelayOps</strong>, a Slack-native ChatOps/self-service platform for automating production operations, featuring Temporal-backed workflows, a live Slack-administered RBAC engine, on-call automation, and AI-driven Root Cause Analysis.</li>
+              <li data-skills="llm azure-openai yaml temporal kubernetes gitops devops">Designed and implemented <strong>Aether AI</strong>, a manifest-driven AI agent platform that manages multi-tenant cloud infrastructure via natural-language Slack/Teams chat, leveraging YAML specs for auto-compilation into Temporal workers with LLM query generation and capability-level RBAC.</li>
+            </ul>
+            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="Inspect engineering scope">
+              <span>Inspect engineering scope</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- ROLE 2: Senior DevOps Engineer @ Salesforce -->
+        <article id="role-sf-sr" class="timeline-item career-row spotlight-card">
+          <div class="career-rail">
+            <div class="career-company-badge">
+              <div class="company-logo-wrapper"><img src="/assets/logos/salesforce.svg" alt="Salesforce" class="company-logo-svg logo-salesforce" width="22" height="22" /></div>
+              <div>
+                <h4 class="job-company">Salesforce</h4>
+                <span class="career-date-pill">Apr 2024 — Mar 2026</span>
+              </div>
+            </div>
+            <h3 class="job-role">Senior DevOps Engineer</h3>
+            <span class="career-loc">Bengaluru, IN</span>
+            <div class="career-delta-card">
+              <span class="delta-kicker">RELIABILITY OUTCOME</span>
+              <p>On-call alert automation &amp; ~50% faster governed emergency releases.</p>
+            </div>
+          </div>
+
+          <div class="career-stage">
+            <p class="career-headline">Built AI orchestration, self-remediating on-call workflows, and self-service operational portals.</p>
+            <div class="career-skills-row">
+              <span class="career-skill-chip" data-skill-highlight="ai-automation">AI Automation</span>
+              <span class="career-skill-chip" data-skill-highlight="temporal">Temporal</span>
+              <span class="career-skill-chip" data-skill-highlight="teams">MS Teams</span>
+              <span class="career-skill-chip" data-skill-highlight="ci/cd">CI/CD</span>
+              <span class="career-skill-chip" data-skill-highlight="sre">SRE &amp; DR</span>
+              <span class="career-skill-chip" data-skill-highlight="cost-management">FinOps</span>
+            </div>
+            <ul class="job-bullets">
+              <li data-skills="llm ai-automation temporal python devops">Designed and developed a scalable <strong>AI Agent Orchestration Platform</strong>, incorporating dynamic task chaining, parallel execution, intelligent data flow, and a central agent knowledge layer for improved automation accuracy and accelerated multi-step workflows.</li>
+              <li data-skills="ai-automation incident-management sre llm devops">Built <strong>Sentinel</strong>, an on-call alert automation system that validates incoming alerts against configured runbooks and executes remediations through AegisFlow, reducing pager load for repeat failure patterns.</li>
+              <li data-skills="teams collaboration chatops incident-management">Developed multiple <strong>Microsoft Teams bots</strong> to support team operations and streamline incident management processes.</li>
+              <li data-skills="python temporal devops sre">Created a <strong>self-service portal</strong> using Python and Temporal, enabling engineering teams to independently run scripts and perform operational tasks, reducing reliance on DevOps/Platform support.</li>
+              <li data-skills="ci/cd automation devops">Automated <strong>Emergency Bug Fix (EBF) deployments</strong>, optimizing the release process and achieving a 50% increase in deployment speed by minimizing manual intervention.</li>
+              <li data-skills="sre incident-management collaboration">Partnered with customers to diagnose and resolve critical production issues, ensuring high satisfaction and reliable service delivery.</li>
+              <li data-skills="sre incident-management resilience">Contributed to <strong>Disaster Recovery (DR) drills</strong>, driving process enhancements and reducing recovery times annually.</li>
+              <li data-skills="cost-management aws azure gcp architecture">Collaborated with the FinOps team to monitor and optimize infrastructure costs, implementing cost-efficient architectures that significantly lowered cloud expenses.</li>
+            </ul>
+            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 8 deliverables">
+              <span>View all 8 deliverables</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- ROLE 3: DevOps Engineer @ Salesforce -->
+        <article id="role-sf-l2" class="timeline-item career-row spotlight-card">
+          <div class="career-rail">
+            <div class="career-company-badge">
+              <div class="company-logo-wrapper"><img src="/assets/logos/salesforce.svg" alt="Salesforce" class="company-logo-svg logo-salesforce" width="22" height="22" /></div>
+              <div>
+                <h4 class="job-company">Salesforce</h4>
+                <span class="career-date-pill">Sep 2022 — Apr 2024</span>
+              </div>
+            </div>
+            <h3 class="job-role">DevOps Engineer</h3>
+            <span class="career-loc">Bengaluru, IN</span>
+            <div class="career-delta-card">
+              <span class="delta-kicker">PLATFORM FOUNDATION</span>
+              <p>Multi-cloud IaC &amp; GitOps rollout trimming routine manual toil by ~80%.</p>
+            </div>
+          </div>
+
+          <div class="career-stage">
+            <p class="career-headline">Scaled multi-cloud infrastructure across AWS, Azure, and GCP using Terraform, Chef, and Kubernetes.</p>
+            <div class="career-skills-row">
+              <span class="career-skill-chip" data-skill-highlight="aws">AWS</span>
+              <span class="career-skill-chip" data-skill-highlight="azure">Azure</span>
+              <span class="career-skill-chip" data-skill-highlight="gcp">GCP</span>
+              <span class="career-skill-chip" data-skill-highlight="terraform">Terraform</span>
+              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
+              <span class="career-skill-chip" data-skill-highlight="chef">Chef</span>
+              <span class="career-skill-chip" data-skill-highlight="bash">Bash</span>
+            </div>
+            <ul class="job-bullets">
+              <li data-skills="aws azure gcp devops architecture">Led the onboarding of a multi-cloud data platform service across <strong>AWS, Azure, and GCP</strong>, optimizing data management workflows.</li>
+              <li data-skills="gitops ci/cd devops">Collaborated with cross-functional teams to implement <strong>GitOps methodologies</strong>, enhancing version control and deployment accuracy.</li>
+              <li data-skills="kubernetes docker devops">Utilized <strong>Kubernetes</strong> to orchestrate containerized applications, improving scalability and resource utilization.</li>
+              <li data-skills="terraform IaC devops">Engineered infrastructure as code (IaC) using <strong>Terraform</strong> to ensure consistent and repeatable environment provisioning.</li>
+              <li data-skills="chef automation devops">Employed <strong>Chef</strong> for configuration management, automating software deployments and system configurations.</li>
+              <li data-skills="python bash automation devops">Developed <strong>Python and Bash scripts</strong> to automate routine tasks, reducing manual effort by 80%.</li>
+              <li data-skills="aws azure gcp migration devops">Played a key role in <strong>cloud migrations</strong>, ensuring minimal downtime and seamless data transition.</li>
+              <li data-skills="incident-management sre devops">Swiftly addressed production incidents, performing root cause analysis and implementing corrective actions.</li>
+              <li data-skills="devops automation">Contributed to the development of internal tools, streamlining team processes and enhancing productivity.</li>
+            </ul>
+            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 9 deliverables">
+              <span>View all 9 deliverables</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- ROLE 4: Infrastructure Consultant @ Thoughtworks -->
+        <article id="role-tw" class="timeline-item career-row spotlight-card">
+          <div class="career-rail">
+            <div class="career-company-badge">
+              <div class="company-logo-wrapper"><img src="/assets/logos/thoughtworks.svg" alt="Thoughtworks" class="company-logo-svg logo-thoughtworks" width="28" height="14" /></div>
+              <div>
+                <h4 class="job-company">Thoughtworks</h4>
+                <span class="career-date-pill">Dec 2021 — Aug 2022</span>
+              </div>
+            </div>
+            <h3 class="job-role">Infrastructure Consultant</h3>
+            <span class="career-loc">Bangalore, IN</span>
+          </div>
+
+          <div class="career-stage">
+            <p class="career-headline">Delivered Kubernetes deployments, hardened CI/CD pipelines, and AWS cloud cost optimizations.</p>
+            <div class="career-skills-row">
+              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
+              <span class="career-skill-chip" data-skill-highlight="ci/cd">CI/CD</span>
+              <span class="career-skill-chip" data-skill-highlight="python">Python</span>
+              <span class="career-skill-chip" data-skill-highlight="aws">AWS FinOps</span>
+            </div>
+            <ul class="job-bullets">
+              <li data-skills="python automation devops">Implemented automation solutions using <strong>Python</strong> to streamline infrastructure management tasks.</li>
+              <li data-skills="kubernetes docker devops">Managed application deployments within <strong>Kubernetes</strong> environments, ensuring smooth operations and scalability.</li>
+              <li data-skills="ci/cd devops">Designed and implemented robust <strong>CI/CD pipelines</strong> to accelerate software delivery and improve release reliability.</li>
+              <li data-skills="sre devops security">Conducted security vulnerability checks across infrastructure to maintain high security standards.</li>
+              <li data-skills="cost-management aws devops">Performed <strong>cost-cutting research</strong> for AWS cloud resources, identifying and implementing strategies to optimize expenditure.</li>
+            </ul>
+            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 5 deliverables">
+              <span>View all 5 deliverables</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- ROLE 5: Assistant System Engineer @ TCS -->
+        <article id="role-tcs" class="timeline-item career-row spotlight-card">
+          <div class="career-rail">
+            <div class="career-company-badge">
+              <div class="company-logo-wrapper"><img src="/assets/logos/tcs.svg" alt="Tata Consultancy Services" class="company-logo-svg logo-tcs" width="28" height="18" /></div>
+              <div>
+                <h4 class="job-company">Tata Consultancy Services</h4>
+                <span class="career-date-pill">Aug 2020 — Nov 2021</span>
+              </div>
+            </div>
+            <h3 class="job-role">Assistant System Engineer</h3>
+            <span class="career-loc">Chennai, IN</span>
+          </div>
+
+          <div class="career-stage">
+            <p class="career-headline">Containerized microservices with Docker &amp; automated cross-cloud IBM MQ testbeds via Ansible.</p>
+            <div class="career-skills-row">
+              <span class="career-skill-chip" data-skill-highlight="docker">Docker</span>
+              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
+              <span class="career-skill-chip" data-skill-highlight="ansible">Ansible</span>
+              <span class="career-skill-chip" data-skill-highlight="ci/cd">CI/CD</span>
+            </div>
+            <ul class="job-bullets">
+              <li data-skills="ci/cd devops">Integrated <strong>CI/CD pipelines</strong> to automate build, test, and deployment processes for microservices, enhancing workflow efficiency.</li>
+              <li data-skills="kubernetes docker devops">Configured and managed <strong>Kubernetes clusters</strong> for container orchestration and application deployment, ensuring reliable application performance.</li>
+              <li data-skills="ansible automation aws azure gcp">Automated preparation and configuration of testing platforms for <strong>IBM MQ</strong> software across cloud providers (AWS, Azure, IBM Cloud, GCP) and on-premise servers using Ansible, streamlining deployment processes.</li>
+              <li data-skills="docker containerization devops">Built microservices into <strong>Docker images</strong>, facilitating containerization and deployment.</li>
+            </ul>
+            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 4 deliverables">
+              <span>View all 4 deliverables</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 · PRODUCTION PLATFORMS BENTO + INTERACTIVE OPS LAB
+         ================================================================ -->
+    <section id="sec-projects" class="bp-section" aria-labelledby="projects-title" data-reveal data-sec-label="SEC 02 / SYSTEMS">
+      <span class="bp-crosshair bp-crosshair--tl" aria-hidden="true">+</span>
+      <span class="bp-crosshair bp-crosshair--tr" aria-hidden="true">+</span>
+
+      <div class="bp-section-head">
+        <div>
+          <span class="bp-index"><span class="hud-square"></span> [ 02 / PRODUCTION SYSTEMS ]</span>
           <h2 id="projects-title" class="bp-section-title">Platforms built for real teams, not slide decks</h2>
         </div>
         <span class="bp-section-note">Click any demo to launch the live interactive console</span>
@@ -604,253 +851,6 @@
       </section>
     </section>
 
-    <!-- ================================================================
-         02 · REDESIGNED CAREER ARCHITECTURE LEDGER
-         ================================================================ -->
-    <section id="sec-experience" class="bp-section experience-panel" aria-labelledby="experience-title" data-reveal data-sec-label="SEC 02 / EXPERIENCE">
-      <span class="bp-crosshair bp-crosshair--tl" aria-hidden="true">+</span>
-      <span class="bp-crosshair bp-crosshair--tr" aria-hidden="true">+</span>
-
-      <div class="bp-section-head">
-        <div>
-          <span class="bp-index"><span class="hud-square"></span> [ 02 / CAREER ARCHITECTURE ]</span>
-          <h2 id="experience-title" class="bp-section-title">6.3+ years building reliable production systems</h2>
-        </div>
-        <button id="reset-skills-btn" class="btn-text-link hidden" title="Clear active skill filter">
-          CLEAR FILTER ×
-        </button>
-      </div>
-
-      <!-- Interactive Proportional Career Span Arc -->
-      <div class="career-arc-bar" role="navigation" aria-label="Career tenure timeline switcher">
-        <button type="button" class="career-arc-seg is-active" data-role-target="role-sf-smts" style="--seg-weight: 1.4;">
-          <img src="/assets/logos/salesforce.svg" alt="" width="13" height="13" />
-          <span class="arc-title">SMTS · Now</span>
-          <span class="arc-dot"></span>
-        </button>
-        <button type="button" class="career-arc-seg" data-role-target="role-sf-sr" style="--seg-weight: 2.2;">
-          <img src="/assets/logos/salesforce.svg" alt="" width="13" height="13" />
-          <span class="arc-title">Sr. DevOps · 2y</span>
-        </button>
-        <button type="button" class="career-arc-seg" data-role-target="role-sf-l2" style="--seg-weight: 1.8;">
-          <img src="/assets/logos/salesforce.svg" alt="" width="13" height="13" />
-          <span class="arc-title">DevOps · 1.6y</span>
-        </button>
-        <button type="button" class="career-arc-seg" data-role-target="role-tw" style="--seg-weight: 1.0;">
-          <img src="/assets/logos/thoughtworks.svg" alt="" class="arc-tw-logo" />
-          <span class="arc-title">Thoughtworks · 9m</span>
-        </button>
-        <button type="button" class="career-arc-seg" data-role-target="role-tcs" style="--seg-weight: 1.4;">
-          <img src="/assets/logos/tcs.svg" alt="" width="14" height="11" />
-          <span class="arc-title">TCS · 1.3y</span>
-        </button>
-      </div>
-
-      <div class="timeline career-ledger">
-        <!-- ROLE 1: SMTS @ Salesforce -->
-        <article id="role-sf-smts" class="timeline-item career-row timeline-item--current">
-          <div class="career-rail">
-            <div class="career-company-badge">
-              <div class="company-logo-wrapper"><img src="/assets/logos/salesforce.svg" alt="Salesforce" class="company-logo-svg logo-salesforce" width="22" height="22" /></div>
-              <div>
-                <h4 class="job-company">Salesforce</h4>
-                <span class="career-date-pill is-live"><span class="live-dot-mini"></span> Mar 2026 — Present</span>
-              </div>
-            </div>
-            <h3 class="job-role">Senior Member of Technical Staff</h3>
-            <span class="career-loc">Bangalore, IN</span>
-            <div class="career-delta-card">
-              <span class="delta-kicker">PARADIGM SHIFT</span>
-              <p>Manual prod tickets → Slack self-service with Temporal &amp; LLM governance.</p>
-            </div>
-          </div>
-
-          <div class="career-stage spotlight-card">
-            <p class="career-headline">Leading ChatOps &amp; autonomous agent architecture across multi-tenant production clusters.</p>
-            <div class="career-skills-row">
-              <span class="career-skill-chip" data-skill-highlight="temporal">Temporal</span>
-              <span class="career-skill-chip" data-skill-highlight="slack">Slack</span>
-              <span class="career-skill-chip" data-skill-highlight="llm">OpenAI / LLMs</span>
-              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
-              <span class="career-skill-chip" data-skill-highlight="python">Python</span>
-              <span class="career-skill-chip" data-skill-highlight="gitops">GitOps</span>
-            </div>
-            <ul class="job-bullets">
-              <li data-skills="chatops temporal slack python llm sre devops">Architected and built <strong>RelayOps</strong>, a Slack-native ChatOps/self-service platform for automating production operations, featuring Temporal-backed workflows, a live Slack-administered RBAC engine, on-call automation, and AI-driven Root Cause Analysis.</li>
-              <li data-skills="llm azure-openai yaml temporal kubernetes gitops devops">Designed and implemented <strong>Aether AI</strong>, a manifest-driven AI agent platform that manages multi-tenant cloud infrastructure via natural-language Slack/Teams chat, leveraging YAML specs for auto-compilation into Temporal workers with LLM query generation and capability-level RBAC.</li>
-            </ul>
-            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="Inspect engineering scope">
-              <span>Inspect engineering scope</span>
-              <i data-lucide="chevron-down"></i>
-            </button>
-          </div>
-        </article>
-
-        <!-- ROLE 2: Senior DevOps Engineer @ Salesforce -->
-        <article id="role-sf-sr" class="timeline-item career-row">
-          <div class="career-rail">
-            <div class="career-company-badge">
-              <div class="company-logo-wrapper"><img src="/assets/logos/salesforce.svg" alt="Salesforce" class="company-logo-svg logo-salesforce" width="22" height="22" /></div>
-              <div>
-                <h4 class="job-company">Salesforce</h4>
-                <span class="career-date-pill">Apr 2024 — Mar 2026</span>
-              </div>
-            </div>
-            <h3 class="job-role">Senior DevOps Engineer</h3>
-            <span class="career-loc">Bengaluru, IN</span>
-            <div class="career-delta-card">
-              <span class="delta-kicker">RELIABILITY OUTCOME</span>
-              <p>On-call alert automation &amp; ~50% faster governed emergency releases.</p>
-            </div>
-          </div>
-
-          <div class="career-stage spotlight-card">
-            <p class="career-headline">Built AI orchestration, self-remediating on-call workflows, and self-service operational portals.</p>
-            <div class="career-skills-row">
-              <span class="career-skill-chip" data-skill-highlight="ai-automation">AI Automation</span>
-              <span class="career-skill-chip" data-skill-highlight="temporal">Temporal</span>
-              <span class="career-skill-chip" data-skill-highlight="teams">MS Teams</span>
-              <span class="career-skill-chip" data-skill-highlight="ci/cd">CI/CD</span>
-              <span class="career-skill-chip" data-skill-highlight="sre">SRE &amp; DR</span>
-              <span class="career-skill-chip" data-skill-highlight="cost-management">FinOps</span>
-            </div>
-            <ul class="job-bullets">
-              <li data-skills="llm ai-automation temporal python devops">Designed and developed a scalable <strong>AI Agent Orchestration Platform</strong>, incorporating dynamic task chaining, parallel execution, intelligent data flow, and a central agent knowledge layer for improved automation accuracy and accelerated multi-step workflows.</li>
-              <li data-skills="ai-automation incident-management sre llm devops">Built <strong>Sentinel</strong>, an on-call alert automation system that validates incoming alerts against configured runbooks and executes remediations through AegisFlow, reducing pager load for repeat failure patterns.</li>
-              <li data-skills="teams collaboration chatops incident-management">Developed multiple <strong>Microsoft Teams bots</strong> to support team operations and streamline incident management processes.</li>
-              <li data-skills="python temporal devops sre">Created a <strong>self-service portal</strong> using Python and Temporal, enabling engineering teams to independently run scripts and perform operational tasks, reducing reliance on DevOps/Platform support.</li>
-              <li data-skills="ci/cd automation devops">Automated <strong>Emergency Bug Fix (EBF) deployments</strong>, optimizing the release process and achieving a 50% increase in deployment speed by minimizing manual intervention.</li>
-              <li data-skills="sre incident-management collaboration">Partnered with customers to diagnose and resolve critical production issues, ensuring high satisfaction and reliable service delivery.</li>
-              <li data-skills="sre incident-management resilience">Contributed to <strong>Disaster Recovery (DR) drills</strong>, driving process enhancements and reducing recovery times annually.</li>
-              <li data-skills="cost-management aws azure gcp architecture">Collaborated with the FinOps team to monitor and optimize infrastructure costs, implementing cost-efficient architectures that significantly lowered cloud expenses.</li>
-            </ul>
-            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 8 deliverables">
-              <span>View all 8 deliverables</span>
-              <i data-lucide="chevron-down"></i>
-            </button>
-          </div>
-        </article>
-
-        <!-- ROLE 3: DevOps Engineer @ Salesforce -->
-        <article id="role-sf-l2" class="timeline-item career-row">
-          <div class="career-rail">
-            <div class="career-company-badge">
-              <div class="company-logo-wrapper"><img src="/assets/logos/salesforce.svg" alt="Salesforce" class="company-logo-svg logo-salesforce" width="22" height="22" /></div>
-              <div>
-                <h4 class="job-company">Salesforce</h4>
-                <span class="career-date-pill">Sep 2022 — Apr 2024</span>
-              </div>
-            </div>
-            <h3 class="job-role">DevOps Engineer</h3>
-            <span class="career-loc">Bengaluru, IN</span>
-            <div class="career-delta-card">
-              <span class="delta-kicker">PLATFORM FOUNDATION</span>
-              <p>Multi-cloud IaC &amp; GitOps rollout trimming routine manual toil by ~80%.</p>
-            </div>
-          </div>
-
-          <div class="career-stage spotlight-card">
-            <p class="career-headline">Scaled multi-cloud infrastructure across AWS, Azure, and GCP using Terraform, Chef, and Kubernetes.</p>
-            <div class="career-skills-row">
-              <span class="career-skill-chip" data-skill-highlight="aws">AWS</span>
-              <span class="career-skill-chip" data-skill-highlight="azure">Azure</span>
-              <span class="career-skill-chip" data-skill-highlight="gcp">GCP</span>
-              <span class="career-skill-chip" data-skill-highlight="terraform">Terraform</span>
-              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
-              <span class="career-skill-chip" data-skill-highlight="chef">Chef</span>
-              <span class="career-skill-chip" data-skill-highlight="bash">Bash</span>
-            </div>
-            <ul class="job-bullets">
-              <li data-skills="aws azure gcp devops architecture">Led the onboarding of a multi-cloud data platform service across <strong>AWS, Azure, and GCP</strong>, optimizing data management workflows.</li>
-              <li data-skills="gitops ci/cd devops">Collaborated with cross-functional teams to implement <strong>GitOps methodologies</strong>, enhancing version control and deployment accuracy.</li>
-              <li data-skills="kubernetes docker devops">Utilized <strong>Kubernetes</strong> to orchestrate containerized applications, improving scalability and resource utilization.</li>
-              <li data-skills="terraform IaC devops">Engineered infrastructure as code (IaC) using <strong>Terraform</strong> to ensure consistent and repeatable environment provisioning.</li>
-              <li data-skills="chef automation devops">Employed <strong>Chef</strong> for configuration management, automating software deployments and system configurations.</li>
-              <li data-skills="python bash automation devops">Developed <strong>Python and Bash scripts</strong> to automate routine tasks, reducing manual effort by 80%.</li>
-              <li data-skills="aws azure gcp migration devops">Played a key role in <strong>cloud migrations</strong>, ensuring minimal downtime and seamless data transition.</li>
-              <li data-skills="incident-management sre devops">Swiftly addressed production incidents, performing root cause analysis and implementing corrective actions.</li>
-              <li data-skills="devops automation">Contributed to the development of internal tools, streamlining team processes and enhancing productivity.</li>
-            </ul>
-            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 9 deliverables">
-              <span>View all 9 deliverables</span>
-              <i data-lucide="chevron-down"></i>
-            </button>
-          </div>
-        </article>
-
-        <!-- ROLE 4: Infrastructure Consultant @ Thoughtworks -->
-        <article id="role-tw" class="timeline-item career-row">
-          <div class="career-rail">
-            <div class="career-company-badge">
-              <div class="company-logo-wrapper"><img src="/assets/logos/thoughtworks.svg" alt="Thoughtworks" class="company-logo-svg logo-thoughtworks" width="28" height="14" /></div>
-              <div>
-                <h4 class="job-company">Thoughtworks</h4>
-                <span class="career-date-pill">Dec 2021 — Aug 2022</span>
-              </div>
-            </div>
-            <h3 class="job-role">Infrastructure Consultant</h3>
-            <span class="career-loc">Bangalore, IN</span>
-          </div>
-
-          <div class="career-stage spotlight-card">
-            <p class="career-headline">Delivered Kubernetes deployments, hardened CI/CD pipelines, and AWS cloud cost optimizations.</p>
-            <div class="career-skills-row">
-              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
-              <span class="career-skill-chip" data-skill-highlight="ci/cd">CI/CD</span>
-              <span class="career-skill-chip" data-skill-highlight="python">Python</span>
-              <span class="career-skill-chip" data-skill-highlight="aws">AWS FinOps</span>
-            </div>
-            <ul class="job-bullets">
-              <li data-skills="python automation devops">Implemented automation solutions using <strong>Python</strong> to streamline infrastructure management tasks.</li>
-              <li data-skills="kubernetes docker devops">Managed application deployments within <strong>Kubernetes</strong> environments, ensuring smooth operations and scalability.</li>
-              <li data-skills="ci/cd devops">Designed and implemented robust <strong>CI/CD pipelines</strong> to accelerate software delivery and improve release reliability.</li>
-              <li data-skills="sre devops security">Conducted security vulnerability checks across infrastructure to maintain high security standards.</li>
-              <li data-skills="cost-management aws devops">Performed <strong>cost-cutting research</strong> for AWS cloud resources, identifying and implementing strategies to optimize expenditure.</li>
-            </ul>
-            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 5 deliverables">
-              <span>View all 5 deliverables</span>
-              <i data-lucide="chevron-down"></i>
-            </button>
-          </div>
-        </article>
-
-        <!-- ROLE 5: Assistant System Engineer @ TCS -->
-        <article id="role-tcs" class="timeline-item career-row">
-          <div class="career-rail">
-            <div class="career-company-badge">
-              <div class="company-logo-wrapper"><img src="/assets/logos/tcs.svg" alt="Tata Consultancy Services" class="company-logo-svg logo-tcs" width="28" height="14" /></div>
-              <div>
-                <h4 class="job-company">Tata Consultancy Services</h4>
-                <span class="career-date-pill">Aug 2020 — Nov 2021</span>
-              </div>
-            </div>
-            <h3 class="job-role">Assistant System Engineer</h3>
-            <span class="career-loc">Chennai, IN</span>
-          </div>
-
-          <div class="career-stage spotlight-card">
-            <p class="career-headline">Containerized microservices with Docker &amp; automated cross-cloud IBM MQ testbeds via Ansible.</p>
-            <div class="career-skills-row">
-              <span class="career-skill-chip" data-skill-highlight="docker">Docker</span>
-              <span class="career-skill-chip" data-skill-highlight="kubernetes">Kubernetes</span>
-              <span class="career-skill-chip" data-skill-highlight="ansible">Ansible</span>
-              <span class="career-skill-chip" data-skill-highlight="ci/cd">CI/CD</span>
-            </div>
-            <ul class="job-bullets">
-              <li data-skills="ci/cd devops">Integrated <strong>CI/CD pipelines</strong> to automate build, test, and deployment processes for microservices, enhancing workflow efficiency.</li>
-              <li data-skills="kubernetes docker devops">Configured and managed <strong>Kubernetes clusters</strong> for container orchestration and application deployment, ensuring reliable application performance.</li>
-              <li data-skills="ansible automation aws azure gcp">Automated preparation and configuration of testing platforms for <strong>IBM MQ</strong> software across cloud providers (AWS, Azure, IBM Cloud, GCP) and on-premise servers using Ansible, streamlining deployment processes.</li>
-              <li data-skills="docker containerization devops">Built microservices into <strong>Docker images</strong>, facilitating containerization and deployment.</li>
-            </ul>
-            <button type="button" class="job-expand-btn" aria-expanded="false" data-expand-label="View all 4 deliverables">
-              <span>View all 4 deliverables</span>
-              <i data-lucide="chevron-down"></i>
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
       <!-- ================================================================
            03 · GITHUB ACTIVITY, SELF-HEALING CLUSTER MATRIX & SKILLS STACK
            ================================================================ -->
@@ -1095,8 +1095,8 @@
   <!-- Floating Bottom Navigation & Command Dock -->
   <nav id="bottom-dock" class="bottom-dock" aria-label="Section quick navigation">
     <a href="#sec-hero" class="dock-link is-active" data-scroll-target="#sec-hero">Overview</a>
-    <a href="#sec-projects" class="dock-link" data-scroll-target="#sec-projects">Systems</a>
     <a href="#sec-experience" class="dock-link" data-scroll-target="#sec-experience">Career</a>
+    <a href="#sec-projects" class="dock-link" data-scroll-target="#sec-projects">Systems</a>
     <a href="#sec-skills" class="dock-link" data-scroll-target="#sec-skills">GitHub &amp; Stack</a>
     <button type="button" class="dock-cmdk-btn" data-open-cmdk title="Command Palette (⌘K or /)" aria-label="Open Command Palette">
       <span>⌘K</span>

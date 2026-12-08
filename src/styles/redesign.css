@@ -21,7 +21,7 @@
   --bp-green: #10b981;
   --bp-amber: #f59e0b;
   --bp-red: #ef4444;
-  --bp-spotlight: rgba(217, 249, 157, 0.12);
+  --bp-spotlight: rgba(217, 249, 157, 0.08);
   --bp-nav-bg: rgba(7, 7, 9, 0.78);
   --bp-dock-bg: rgba(16, 16, 22, 0.82);
 
@@ -56,7 +56,7 @@
   --bp-green: #059669;
   --bp-amber: #d97706;
   --bp-red: #dc2626;
-  --bp-spotlight: rgba(5, 150, 105, 0.08);
+  --bp-spotlight: rgba(5, 150, 105, 0.045);
   --bp-nav-bg: rgba(246, 247, 248, 0.88);
   --bp-dock-bg: rgba(255, 255, 255, 0.92);
 
@@ -516,9 +516,9 @@ body.lab-fullscreen-open #avatar-enlarge-modal {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    420px circle at var(--mx, -200px) var(--my, -200px),
+    280px circle at var(--mx, -200px) var(--my, -200px),
     var(--bp-spotlight),
-    transparent 65%
+    transparent 68%
   );
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -1802,7 +1802,8 @@ body.lab-fullscreen-open #avatar-enlarge-modal {
 
 .career-ledger .job-bullets {
   margin: 0;
-  padding: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--bp-line);
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -3092,26 +3093,28 @@ html:not([data-theme="light"]) img[src*="thoughtworks.svg"] {
 }
 
 html:not([data-theme="light"]) img[src*="tcs.svg"] {
-  filter: brightness(1.65) contrast(1.15);
+  filter: brightness(1.06) saturate(1.06);
 }
 
 html[data-theme="light"] img[src*="tcs.svg"] {
-  filter: contrast(1.22);
+  filter: none;
 }
 
 .trust-logo-item img[src*="tcs.svg"] {
-  width: 32px;
-  height: 14px;
+  width: 24px;
+  height: 15px;
+  object-fit: contain;
 }
 
 .career-arc-seg img[src*="tcs.svg"] {
-  width: 26px;
-  height: 12px;
+  width: 22px;
+  height: 14px;
+  object-fit: contain;
 }
 
 .company-logo-svg[src*="tcs.svg"] {
   width: 28px;
-  height: 22px;
+  height: 18px;
   object-fit: contain;
 }
 
